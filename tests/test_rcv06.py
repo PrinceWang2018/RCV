@@ -163,8 +163,7 @@ class TestDesktop06(unittest.TestCase):
         self.assertEqual(__author__, 'Zixiang Wang')
         self.assertIn('Zixiang Wang', citation_text())
         self.assertIn(__version__, citation_text())
-        # the DOI of all versions; replaced by the record of the version once Zenodo has archived the release
-        self.assertIn('https://doi.org/10.5281/zenodo.24163503', citation_text())
+        self.assertIn('https://zenodo.org/records/24862270', citation_text())      # the Zenodo record of version 0.7.7
         self.assertNotIn('deep learning', (P.static_dir() / 'js' / 'welcome.js').read_text())
 
 
