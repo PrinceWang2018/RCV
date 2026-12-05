@@ -1,0 +1,5 @@
+# downloaded CASP17 tables, model archives, PDB entries and references (compare.py fetch); prediction runs
+cache/
+runs_*/
+runs_*.log
+__pycache__/

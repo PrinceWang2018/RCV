@@ -5,7 +5,7 @@ its prediction is compared with the lDDT the models really have against the expe
 target was used to train or to choose the model (training: tools/qa_model, 132 BGSU chains), and nothing in the
 engine is tuned on this table.
 
-    python benchmark/casp16/confidence_check.py --runs benchmark/casp16/runs_v076
+    python benchmark/casp16/confidence_check.py --runs benchmark/casp16/runs_v077
 
 Output: a table on stdout and benchmark/casp16/results/confidence_check.json. One core, a few minutes.
 """
@@ -51,7 +51,7 @@ def reference(tid, seq):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--runs', default=str(HERE / 'runs_v076'))
+    ap.add_argument('--runs', default=str(HERE / 'runs_v077'))
     ap.add_argument('--out', default=str(HERE / 'results' / 'confidence_check.json'))
     a = ap.parse_args()
     runs = Path(a.runs)

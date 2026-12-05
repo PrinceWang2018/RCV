@@ -21,7 +21,7 @@ const hexToLin = hex => {
 const SCHEMES = [['nucleotide', 'Nucleotide'], ['helix', 'Helices'], ['elements', 'Structure elements'], ['pairing', 'Base pairing'], ['pairfreq', 'Pairing frequency'], ['switching', 'Switching residues'], ['flexibility', 'Flexibility (RMSF)'], ['position', 'Position 5′→3′']];
 const REPS = [['cartoon', 'Cartoon'], ['cartoon+sticks', 'Cartoon + atoms'], ['sticks', 'Sticks'], ['ballstick', 'Ball & stick'], ['spacefill', 'Spheres']];
 
-const state = { conf: view.conf ?? 0, prev: null, scheme: SCHEMES.some(s => s[0] === view.colorScheme) ? view.colorScheme : 'nucleotide', playing: false, morph: null, metric: doc.metrics.some(m => m.key === view.metric) ? view.metric : doc.default_metric };
+const state = { conf: view.conf ?? 0, prev: null, scheme: SCHEMES.some(s => s[0] === view.colorScheme) ? view.colorScheme : 'pairing', playing: false, morph: null, metric: doc.metrics.some(m => m.key === view.metric) ? view.metric : doc.default_metric };
 const order = [...Array(ens.n).keys()].sort((a, b) => (ens.conformations[a].rank ?? a) - (ens.conformations[b].rank ?? b));
 if (state.conf >= ens.n) state.conf = order[0];
 

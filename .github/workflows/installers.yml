@@ -197,6 +197,6 @@ jobs:
           body: |
             RCV (RNA Conformation Viewer) ${{ github.ref_name }}, source code.
 
-            Installers for Windows, macOS and Linux, release notes and checksums: https://www.rnaconfviewer.com/#download
-            Changelog: https://github.com/PrinceWang2018/RNAconformer/blob/master/CHANGELOG.md
+            Installers for Windows, macOS and Linux, release notes and checksums: https://www.rnaconfviewer.com/download
+            Changelog: https://github.com/PrinceWang2018/RCV/blob/master/CHANGELOG.md
             Cite: https://doi.org/10.5281/zenodo.24163503

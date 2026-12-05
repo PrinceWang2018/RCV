@@ -1,0 +1,454 @@
+{
+ "targets": 34,
+ "cutoff": "2026-04-27",
+ "proxy_min_tm": 0.85,
+ "reference": {
+  "n": 5,
+  "targets": [
+   "R2304",
+   "R2305",
+   "R2306",
+   "R2307",
+   "R2456"
+  ],
+  "methods": {
+   "rcv": {
+    "label": "RCV 0.7.7 (physics + templates)",
+    "n": 5,
+    "mean_top1_tm": 0.229,
+    "mean_best5_tm": 0.257,
+    "median_top1_rmsd": 22.46,
+    "top1_tm_ge_0.45": 0,
+    "mean_top1_inf_wc": 0.778,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "rcv076": {
+    "label": "RCV 0.7.6",
+    "n": 5,
+    "mean_top1_tm": 0.229,
+    "mean_best5_tm": 0.257,
+    "median_top1_rmsd": 22.46,
+    "top1_tm_ge_0.45": 0,
+    "mean_top1_inf_wc": 0.778,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "DASLAB_AI_HHMI_SRV": {
+    "label": "Nucleo dynamic (Das lab, agentic)",
+    "n": 5,
+    "mean_top1_tm": 0.37,
+    "mean_best5_tm": 0.412,
+    "median_top1_rmsd": 18.58,
+    "top1_tm_ge_0.45": 2,
+    "mean_top1_inf_wc": 0.894,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "DASLAB_HHMI_BASE": {
+    "label": "Nucleo frozen (Das lab)",
+    "n": 5,
+    "mean_top1_tm": 0.387,
+    "mean_best5_tm": 0.39,
+    "median_top1_rmsd": 18.48,
+    "top1_tm_ge_0.45": 2,
+    "mean_top1_inf_wc": 0.89,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "Yang-Server": {
+    "label": "Yang-Server (trRosettaRNA2 + AF3 + Boltz-2 + Protenix)",
+    "n": 5,
+    "mean_top1_tm": 0.366,
+    "mean_best5_tm": 0.373,
+    "median_top1_rmsd": 18.41,
+    "top1_tm_ge_0.45": 1,
+    "mean_top1_inf_wc": 0.886,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "KAGGLE2_AYPY_HHMI": {
+    "label": "Kaggle Part 2, 2nd place (AyPy)",
+    "n": 5,
+    "mean_top1_tm": 0.32,
+    "mean_best5_tm": 0.338,
+    "median_top1_rmsd": 17.21,
+    "top1_tm_ge_0.45": 0,
+    "mean_top1_inf_wc": 0.9,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   },
+   "DASLAB_HHMI_PROTENX1": {
+    "label": "Protenix v1 (stock)",
+    "n": 5,
+    "mean_top1_tm": 0.322,
+    "mean_best5_tm": 0.339,
+    "median_top1_rmsd": 17.87,
+    "top1_tm_ge_0.45": 1,
+    "mean_top1_inf_wc": 0.908,
+    "rcv_mean_top1_tm_same_targets": 0.229
+   }
+  },
+  "casp_median_group_mean_top1_tm": 0.327,
+  "casp_median_server_mean_top1_tm": 0.328,
+  "casp_best_model1_mean_tm": 0.447,
+  "rcv_mean_fraction_of_groups_beaten": 0.145,
+  "rcv_mean_fraction_of_servers_beaten": 0.153,
+  "rcv_targets_with_template": [
+   "R2456"
+  ],
+  "rcv_wall_time_s": {
+   "median": 726,
+   "max": 924
+  }
+ },
+ "proxy": {
+  "n": 8,
+  "targets": [
+   "R2316",
+   "R2317",
+   "R2318",
+   "R2350",
+   "R2351",
+   "R2352",
+   "R2353",
+   "R2429"
+  ],
+  "methods": {
+   "rcv": {
+    "label": "RCV 0.7.7 (physics + templates)",
+    "n": 8,
+    "mean_top1_tm": 0.776,
+    "mean_best5_tm": 0.782,
+    "median_top1_rmsd": 7.49,
+    "top1_tm_ge_0.45": 7,
+    "mean_top1_inf_wc": 0.835,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "rcv076": {
+    "label": "RCV 0.7.6",
+    "n": 8,
+    "mean_top1_tm": 0.693,
+    "mean_best5_tm": 0.696,
+    "median_top1_rmsd": 9.03,
+    "top1_tm_ge_0.45": 6,
+    "mean_top1_inf_wc": 0.758,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "DASLAB_AI_HHMI_SRV": {
+    "label": "Nucleo dynamic (Das lab, agentic)",
+    "n": 8,
+    "mean_top1_tm": 0.922,
+    "mean_best5_tm": 0.925,
+    "median_top1_rmsd": 1.92,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.973,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "DASLAB_HHMI_BASE": {
+    "label": "Nucleo frozen (Das lab)",
+    "n": 8,
+    "mean_top1_tm": 0.914,
+    "mean_best5_tm": 0.921,
+    "median_top1_rmsd": 1.94,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.97,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "Yang-Server": {
+    "label": "Yang-Server (trRosettaRNA2 + AF3 + Boltz-2 + Protenix)",
+    "n": 8,
+    "mean_top1_tm": 0.898,
+    "mean_best5_tm": 0.909,
+    "median_top1_rmsd": 2.25,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.954,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "KAGGLE2_AYPY_HHMI": {
+    "label": "Kaggle Part 2, 2nd place (AyPy)",
+    "n": 8,
+    "mean_top1_tm": 0.9,
+    "mean_best5_tm": 0.909,
+    "median_top1_rmsd": 2.27,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.979,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "DASLAB_HHMI_PROTENX1": {
+    "label": "Protenix v1 (stock)",
+    "n": 8,
+    "mean_top1_tm": 0.822,
+    "mean_best5_tm": 0.836,
+    "median_top1_rmsd": 3.26,
+    "top1_tm_ge_0.45": 7,
+    "mean_top1_inf_wc": 0.953,
+    "rcv_mean_top1_tm_same_targets": 0.776
+   },
+   "Vfold": {
+    "label": "Vfold (human group)",
+    "n": 5,
+    "mean_top1_tm": 0.967,
+    "mean_best5_tm": 0.97,
+    "median_top1_rmsd": 1.85,
+    "top1_tm_ge_0.45": 5,
+    "mean_top1_inf_wc": 0.966,
+    "rcv_mean_top1_tm_same_targets": 0.923
+   }
+  },
+  "casp_median_group_mean_top1_tm": 0.774,
+  "casp_median_server_mean_top1_tm": 0.773,
+  "casp_best_model1_mean_tm": 0.936,
+  "rcv_mean_fraction_of_groups_beaten": 0.565,
+  "rcv_mean_fraction_of_servers_beaten": 0.541,
+  "rcv_targets_with_template": [
+   "R2317",
+   "R2318",
+   "R2350",
+   "R2351",
+   "R2352",
+   "R2353",
+   "R2429"
+  ],
+  "rcv_wall_time_s": {
+   "median": 897,
+   "max": 963
+  }
+ },
+ "scored": {
+  "n": 13,
+  "targets": [
+   "R2304",
+   "R2305",
+   "R2306",
+   "R2307",
+   "R2456",
+   "R2316",
+   "R2317",
+   "R2318",
+   "R2350",
+   "R2351",
+   "R2352",
+   "R2353",
+   "R2429"
+  ],
+  "methods": {
+   "rcv": {
+    "label": "RCV 0.7.7 (physics + templates)",
+    "n": 13,
+    "mean_top1_tm": 0.565,
+    "mean_best5_tm": 0.58,
+    "median_top1_rmsd": 9.41,
+    "top1_tm_ge_0.45": 7,
+    "mean_top1_inf_wc": 0.813,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "rcv076": {
+    "label": "RCV 0.7.6",
+    "n": 13,
+    "mean_top1_tm": 0.514,
+    "mean_best5_tm": 0.527,
+    "median_top1_rmsd": 16.11,
+    "top1_tm_ge_0.45": 6,
+    "mean_top1_inf_wc": 0.766,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "DASLAB_AI_HHMI_SRV": {
+    "label": "Nucleo dynamic (Das lab, agentic)",
+    "n": 13,
+    "mean_top1_tm": 0.71,
+    "mean_best5_tm": 0.727,
+    "median_top1_rmsd": 2.18,
+    "top1_tm_ge_0.45": 10,
+    "mean_top1_inf_wc": 0.942,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "DASLAB_HHMI_BASE": {
+    "label": "Nucleo frozen (Das lab)",
+    "n": 13,
+    "mean_top1_tm": 0.711,
+    "mean_best5_tm": 0.716,
+    "median_top1_rmsd": 2.5,
+    "top1_tm_ge_0.45": 10,
+    "mean_top1_inf_wc": 0.939,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "Yang-Server": {
+    "label": "Yang-Server (trRosettaRNA2 + AF3 + Boltz-2 + Protenix)",
+    "n": 13,
+    "mean_top1_tm": 0.694,
+    "mean_best5_tm": 0.703,
+    "median_top1_rmsd": 4.39,
+    "top1_tm_ge_0.45": 9,
+    "mean_top1_inf_wc": 0.928,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "KAGGLE2_AYPY_HHMI": {
+    "label": "Kaggle Part 2, 2nd place (AyPy)",
+    "n": 13,
+    "mean_top1_tm": 0.677,
+    "mean_best5_tm": 0.69,
+    "median_top1_rmsd": 3.98,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.948,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "DASLAB_HHMI_PROTENX1": {
+    "label": "Protenix v1 (stock)",
+    "n": 13,
+    "mean_top1_tm": 0.63,
+    "mean_best5_tm": 0.645,
+    "median_top1_rmsd": 4.02,
+    "top1_tm_ge_0.45": 8,
+    "mean_top1_inf_wc": 0.935,
+    "rcv_mean_top1_tm_same_targets": 0.565
+   },
+   "Vfold": {
+    "label": "Vfold (human group)",
+    "n": 5,
+    "mean_top1_tm": 0.967,
+    "mean_best5_tm": 0.97,
+    "median_top1_rmsd": 1.85,
+    "top1_tm_ge_0.45": 5,
+    "mean_top1_inf_wc": 0.966,
+    "rcv_mean_top1_tm_same_targets": 0.923
+   }
+  },
+  "casp_median_group_mean_top1_tm": 0.602,
+  "casp_median_server_mean_top1_tm": 0.602,
+  "casp_best_model1_mean_tm": 0.748,
+  "rcv_mean_fraction_of_groups_beaten": 0.403,
+  "rcv_mean_fraction_of_servers_beaten": 0.391,
+  "rcv_targets_with_template": [
+   "R2456",
+   "R2317",
+   "R2318",
+   "R2350",
+   "R2351",
+   "R2352",
+   "R2353",
+   "R2429"
+  ],
+  "rcv_wall_time_s": {
+   "median": 842,
+   "max": 963
+  }
+ },
+ "waiting": [
+  "R2301",
+  "R2302",
+  "R2308",
+  "R2314",
+  "R2315",
+  "R2322",
+  "R2323",
+  "R2326",
+  "R2327",
+  "R2328",
+  "R2329",
+  "R2330",
+  "R2341",
+  "R2345",
+  "R2365",
+  "R2387",
+  "R2390",
+  "R2428",
+  "R2452",
+  "R2454",
+  "R2457"
+ ],
+ "proxy_calibration": {
+  "R2316": {
+   "model": "GuijunLab-Complex model 4",
+   "official_tm": 0.8917,
+   "official_rmsd": 1.22,
+   "official_lddt": 0.882,
+   "calibration_models": 41,
+   "mean_error": 0.0166,
+   "mean_abs_error": 0.0288,
+   "max_abs_error": 0.1366,
+   "mean_abs_error_good_models": 0.0321
+  },
+  "R2317": {
+   "model": "DASLAB_HHMI_BASE model 1",
+   "official_tm": 0.878,
+   "official_rmsd": 1.898,
+   "official_lddt": 0.869,
+   "calibration_models": 45,
+   "mean_error": 0.0247,
+   "mean_abs_error": 0.0261,
+   "max_abs_error": 0.1218,
+   "mean_abs_error_good_models": 0.0282
+  },
+  "R2318": {
+   "model": "DASLAB_HHMI_BASE model 1",
+   "official_tm": 0.8703,
+   "official_rmsd": 1.972,
+   "official_lddt": 0.863,
+   "calibration_models": 45,
+   "mean_error": -0.0039,
+   "mean_abs_error": 0.0263,
+   "max_abs_error": 0.13,
+   "mean_abs_error_good_models": 0.0315
+  },
+  "R2350": {
+   "model": "DASLAB_AI_HHMI_SRV model 4",
+   "official_tm": 0.9869,
+   "official_rmsd": 1.108,
+   "official_lddt": 0.937,
+   "calibration_models": 84,
+   "mean_error": 0.0039,
+   "mean_abs_error": 0.0049,
+   "max_abs_error": 0.0165,
+   "mean_abs_error_good_models": 0.005
+  },
+  "R2351": {
+   "model": "KAGGLE2_AYPY_HHMI model 5",
+   "official_tm": 0.9832,
+   "official_rmsd": 1.306,
+   "official_lddt": 0.904,
+   "calibration_models": 85,
+   "mean_error": 0.0013,
+   "mean_abs_error": 0.0054,
+   "max_abs_error": 0.014,
+   "mean_abs_error_good_models": 0.0057
+  },
+  "R2352": {
+   "model": "deltafold model 4",
+   "official_tm": 0.9815,
+   "official_rmsd": 1.344,
+   "official_lddt": 0.829,
+   "calibration_models": 87,
+   "mean_error": 0.0041,
+   "mean_abs_error": 0.0051,
+   "max_abs_error": 0.016,
+   "mean_abs_error_good_models": 0.0055
+  },
+  "R2353": {
+   "model": "arosko model 1",
+   "official_tm": 0.9814,
+   "official_rmsd": 1.336,
+   "official_lddt": 0.919,
+   "calibration_models": 85,
+   "mean_error": -0.0154,
+   "mean_abs_error": 0.0156,
+   "max_abs_error": 0.0315,
+   "mean_abs_error_good_models": 0.0168
+  },
+  "R2429": {
+   "model": "Vfold model 2",
+   "official_tm": 0.9719,
+   "official_rmsd": 1.375,
+   "official_lddt": 0.864,
+   "calibration_models": 82,
+   "mean_error": -0.0428,
+   "mean_abs_error": 0.0517,
+   "max_abs_error": 0.1424,
+   "mean_abs_error_good_models": 0.0656
+  }
+ },
+ "verify": {
+  "models": 15,
+  "mean_abs_tm_difference": 0.0,
+  "max_abs_tm_difference": 0.0,
+  "per_target_mean_abs": {
+   "R2304": 0.0,
+   "R2305": 0.0,
+   "R2306": 0.0
+  }
+ }
+}

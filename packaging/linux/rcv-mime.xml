@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The .rcv file type (a ZIP archive whose first entry is "mimetype"), installed to /usr/share/mime/packages. -->
+<!-- The .rcv file type (a ZIP archive whose first entry is "mimetype") and the structure files RCV opens,
+     installed to /usr/share/mime/packages. rcv.desktop lists these types, so the desktop offers RCV for them
+     and uses it by default where no other program is set for the type. -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/vnd.rcv+zip">
     <comment>RCV conformational ensemble</comment>
     <sub-class-of type="application/zip"/>
     <glob pattern="*.rcv"/>
     <icon name="rcv"/>
+  </mime-type>
+  <mime-type type="chemical/x-pdb">
+    <comment>PDB structure</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.pdb" weight="60"/>
+    <glob pattern="*.ent" weight="60"/>
+    <magic priority="60">
+      <match type="string" offset="0" value="HEADER    "/>
+      <match type="string" offset="0" value="ATOM  "/>
+      <match type="string" offset="0" value="REMARK "/>
+      <match type="string" offset="0" value="CRYST1"/>
+      <match type="string" offset="0" value="MODEL "/>
+    </magic>
+  </mime-type>
+  <mime-type type="chemical/x-cif">
+    <comment>mmCIF structure</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.cif" weight="60"/>
+  </mime-type>
+  <mime-type type="chemical/x-mmcif">
+    <comment>mmCIF structure</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.mmcif" weight="60"/>
   </mime-type>
 </mime-info>

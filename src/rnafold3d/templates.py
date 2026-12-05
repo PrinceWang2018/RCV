@@ -246,6 +246,50 @@ def align_segments(query, target, min_score=24, depth=3):
     return score, out
 
 
+# A part of the query that the collinear alignment leaves out may be the same template in another order: a
+# circularly permuted construct, a domain moved to another place of the chain. Such a block is taken only on
+# strong local evidence, the rule the CASP17 template-based groups converged on (Nucleo, post-CASP: identity
+# >= 0.9 over >= 25 aligned nucleotides); a looser rule adds wrong parts more often than right ones.
+REARRANGED_MIN_ALIGNED = 25
+REARRANGED_MIN_IDENTITY = 0.9
+
+
+def rearranged_blocks(query, target, aln, min_aligned=REARRANGED_MIN_ALIGNED, min_identity=REARRANGED_MIN_IDENTITY,
+                      rounds=4):
+    """Alignment `aln` extended by blocks in any order along the template: every query stretch of >= min_aligned
+    residues that `aln` does not cover is aligned to the template residues `aln` does not use, and the block is
+    added when it has >= min_aligned aligned residues of which >= min_identity are identical.
+    Returns (aligned positions sorted by query index, number of blocks added)."""
+    aln = [(int(a), int(b)) for a, b in aln]
+    if not aln:
+        return aln, 0
+    t = CODE[np.frombuffer(target.encode(), np.uint8)]
+    added = 0
+    for _ in range(rounds):
+        used = np.zeros(len(target), bool)
+        used[[b for _, b in aln]] = True
+        if (~used).sum() < min_aligned:
+            break
+        new = []
+        for s0, e0 in uncovered_segments(len(query), aln, min_aligned, max_gap=0):
+            q = CODE[np.frombuffer(query[s0:e0].encode(), np.uint8)]
+            S = _score_rows(q)[:, t]
+            S[:, used] = -10 ** 6
+            _score, block = _sw_matrix(S)
+            if len(block) < min_aligned:
+                continue
+            if sum(query[s0 + a] == target[b] for a, b in block) < min_identity * len(block):
+                continue
+            block = [(a + s0, b) for a, b in block]
+            used[[b for _, b in block]] = True
+            new += block
+            added += 1
+        if not new:
+            break
+        aln = sorted(aln + new)
+    return aln, added
+
+
 def evalue(score, m, n_db):
     return K_KA * m * n_db * math.exp(-LAMBDA * score)
 
@@ -269,6 +313,13 @@ TWILIGHT_MAX = 60               # chains tested per query
 STRUCT_WEIGHT, UNPAIRED_WEIGHT = 3, 1
 STRUCT_MIN_COVERAGE, STRUCT_MIN_PAIRS, STRUCT_MIN_COMPAT, STRUCT_MIN_IDENTITY = 0.6, 10, 0.9, 0.45
 STRUCT_LENGTH_RATIO = (0.6, 1.6)
+# 2.6.0, both measured with benchmark/template_selection.py before they were switched on (CHANGELOG 0.7.7):
+STRUCT_SEGMENTS = False         # structure-aware alignment in several collinear segments (_sw_segments)
+STRUCT_SEGMENT_SCORE = 40       # score a further segment needs
+SNAP_HELICES = False            # template helices moved to the register the query can pair in (snap_helices)
+RELEASE_ORPHANS = False         # residues whose template pair did not transfer fold by the query's own energy
+COMPLETE_HELICES = False        # holes and ends of template helices paired when the query can and the template is near
+PAIR_C4 = (11.5, 18.5)          # C4'-C4' distance (A) of two paired nucleotides: 14.5-15.5 in an A-form helix
 
 
 def pair_profile(query, temperature=37.0):
@@ -298,7 +349,7 @@ def chain_states(lib, k):
     return st
 
 
-def align_structure(query, profile, tseq, states):
+def align_structure(query, profile, tseq, states, segments=None):
     """Local alignment scored by sequence and by secondary structure: the pairing direction of every template
     residue against the query's pairing probabilities (finds homologs whose sequences have diverged)."""
     q = CODE[np.frombuffer(query.encode(), np.uint8)]
@@ -307,7 +358,159 @@ def align_structure(query, profile, tseq, states):
     w = np.where(states == 2, UNPAIRED_WEIGHT, STRUCT_WEIGHT)
     S += np.rint(w[None, :] * (2.0 * profile[:, states] - 1.0)).astype(np.int64)
     S[:, t == SEP] = -10 ** 6
-    return _sw_matrix(S)
+    if not (STRUCT_SEGMENTS if segments is None else segments):
+        return _sw_matrix(S)
+    return _sw_segments(S, STRUCT_SEGMENT_SCORE, 3)
+
+
+def _sw_segments(S, min_score, depth):
+    """Collinear local alignments of a score matrix: the best one, then the regions before and after it (as
+    align_segments does for sequences). A relative whose two domains are joined by a linker of another length or
+    sequence is aligned in both domains instead of in the better one only."""
+    score, aln = _sw_matrix(S)
+    if not aln or depth <= 0:
+        return score, aln
+    (q0, t0), (q1, t1) = aln[0], aln[-1]
+    out = list(aln)
+    if q0 >= 8 and t0 >= 8:
+        s, left = _sw_segments(S[:q0, :t0], min_score, depth - 1)
+        if s >= min_score:
+            out = left + out
+    if S.shape[0] - q1 - 1 >= 8 and S.shape[1] - t1 - 1 >= 8:
+        s, right = _sw_segments(S[q1 + 1:, t1 + 1:], min_score, depth - 1)
+        if s >= min_score:
+            out += [(a + q1 + 1, b + t1 + 1) for a, b in right]
+    return score, out
+
+
+# Helix registers. A sequence alignment of two relatives with 60-85% identical residues is often shifted by one
+# to three positions on one strand of a helix (an insertion in a loop moves everything after it). The template's
+# base pairs then fall on query residues that cannot pair: the pairs are lost, and with them the helix. Helices
+# are what relatives conserve (compensating changes keep the pairs), so each template helix is moved, as a
+# block, to the nearby register in which the query can form it.
+SNAP_WINDOW = 3                 # positions a strand may move from where the alignment puts it
+SNAP_PAIR = {'GC': 3, 'CG': 3, 'AU': 2, 'UA': 2, 'GU': 1, 'UG': 1}
+SNAP_MISMATCH = -3
+SNAP_SHIFT_COST = 1.0           # per position moved: the alignment is right unless the pairs say otherwise
+# The correction is for remote homologs (structure_hits), whose alignment rests on weak sequence evidence. For a
+# template that sequence alone proves the alignment is the better witness: there the correction changed as many
+# first templates for the worse as for the better (116 library chains, docs/CASP17.md section 5.2).
+SNAP_SEQUENCE_HITS = False
+
+
+def template_helices(tpairs, min_len=3):
+    """Helices of a template: runs of consecutive pairs [(a, b), (a + 1, b - 1), ...] with a < b, >= min_len pairs."""
+    ps = sorted((min(int(a), int(b)), max(int(a), int(b))) for a, b in tpairs)
+    have, seen, out = set(ps), set(), []
+    for a, b in ps:
+        if (a, b) in seen:
+            continue
+        h = [(a, b)]
+        while (h[-1][0] + 1, h[-1][1] - 1) in have:
+            h.append((h[-1][0] + 1, h[-1][1] - 1))
+        seen.update(h)
+        if len(h) >= min_len:
+            out.append(h)
+    return out
+
+
+def snap_helices(query, tseq, tpairs, aln, window=SNAP_WINDOW):
+    """Alignment with the template's helices moved to registers the query can pair in.
+
+    For every template helix (longest first) the two strands are placed as blocks at the offsets the alignment
+    gives near them, shifted by up to `window` positions each; the placement with the best pairing score in the
+    query (G-C 3, A-U 2, G-U 1, mismatch -3, minus 1 per position shifted) is taken when it pairs more of the
+    helix than the alignment did and at least 80% of it. Other aligned positions are kept where they do not
+    contradict the moved helices. Returns (aligned positions sorted by query index, number of helices moved)."""
+    aln = [(int(a), int(b)) for a, b in aln]
+    if len(aln) < 2:
+        return aln, 0
+    n, m = len(query), len(tseq)
+    t2q = {b: a for a, b in aln}
+    ts = np.array(sorted(t2q))
+    offs = np.array([t2q[t] - t for t in ts])
+
+    def offsets(lo, hi):
+        """Offsets (query - template) the alignment has within 12 template positions of [lo, hi], nearest first."""
+        near = (ts >= lo - 12) & (ts <= hi + 12)
+        if not near.any():
+            return []
+        d = np.maximum(0, np.maximum(lo - ts[near], ts[near] - hi))
+        seen, out = set(), []
+        for k in np.argsort(d, kind='stable'):
+            o = int(offs[near][k])
+            if o not in seen:
+                seen.add(o)
+                out.append(o)
+        return out[:3]
+
+    def paired(qa, qb):
+        return sum(query[a] + query[b] in SNAP_PAIR for a, b in zip(qa, qb))
+
+    fixed = {}                       # template residue -> query residue, for the helices moved or confirmed
+    used_q = set()
+    moved = 0
+
+    def consistent(pairs):
+        for t, q in pairs:
+            if q in used_q:
+                return False
+            for t2, q2 in fixed.items():
+                if (t < t2) != (q < q2):
+                    return False
+        return True
+
+    for h in sorted(template_helices(tpairs), key=len, reverse=True):
+        ta = [a for a, _ in h]                       # 5' strand, ascending
+        tb = [b for _, b in h]                       # 3' strand, descending
+        cur_a = [t2q.get(t) for t in ta]
+        cur_b = [t2q.get(t) for t in tb]
+        now = sum(1 for a, b in zip(cur_a, cur_b)
+                  if a is not None and b is not None and query[a] + query[b] in SNAP_PAIR)
+        if now == len(h):
+            pairs = list(zip(ta, cur_a)) + list(zip(tb, cur_b))
+            if consistent(pairs):                    # already right: keep it in place
+                fixed.update(pairs)
+                used_q.update(q for _, q in pairs)
+            continue
+        best = None
+        for oa in offsets(ta[0], ta[-1]):
+            for ob in offsets(tb[-1], tb[0]):
+                for sa in range(-window, window + 1):
+                    for sb in range(-window, window + 1):
+                        qa = [t + oa + sa for t in ta]
+                        qb = [t + ob + sb for t in tb]
+                        if qa[0] < 0 or qb[0] >= n or qb[-1] - qa[-1] < 4:
+                            continue
+                        sc = sum(SNAP_PAIR.get(query[a] + query[b], SNAP_MISMATCH) for a, b in zip(qa, qb)) \
+                            - SNAP_SHIFT_COST * (abs(sa) + abs(sb))
+                        if best is None or sc > best[0]:
+                            best = (sc, qa, qb)
+        if best is None:
+            continue
+        _sc, qa, qb = best
+        if paired(qa, qb) <= now or paired(qa, qb) < 0.8 * len(h):
+            continue
+        pairs = list(zip(ta, qa)) + list(zip(tb, qb))
+        if len({q for _, q in pairs}) < len(pairs) or not consistent(pairs):
+            continue
+        if any(t2q.get(t) != q for t, q in pairs):
+            moved += 1
+        fixed.update(pairs)
+        used_q.update(q for _, q in pairs)
+    if not moved:
+        return sorted(aln), 0
+    out = {t: q for t, q in fixed.items()}
+    ft = np.array(sorted(fixed))
+    fq = np.array([fixed[t] for t in ft])
+    for q, t in aln:
+        if t in out or q in used_q:
+            continue
+        k = int(np.searchsorted(ft, t))              # between the fixed neighbours in the template and in the query
+        if (k > 0 and q <= fq[k - 1]) or (k < len(ft) and q >= fq[k]):
+            continue
+        out[t] = q
+    return sorted((q, t) for t, q in out.items()), moved
 
 
 def _hit(query, lib, k, score, aln, e, how='sequence'):
@@ -329,7 +532,35 @@ def _hit(query, lib, k, score, aln, e, how='sequence'):
             'template_pairs': len(tpairs), 'found_by': how}
 
 
-def structure_hits(query, lib, per, allowed_classes_seen, profile, max_hits=8):
+REFINE_STEPS = ('segments', 'snap', 'complete', 'release')
+
+
+def refine_steps(value):
+    """Steps of the handling of related templates that a setting switches on (PredictConfig.template_refine).
+
+    None: the module switches decide (STRUCT_SEGMENTS, SNAP_HELICES, COMPLETE_HELICES, RELEASE_ORPHANS).
+    False, '', 'off': none (engine 2.5.0). True, 'all': all four. Otherwise names joined by '+':
+    'segments' (alignment of a relative in several segments), 'snap' (helix registers), 'complete' (helix
+    completion), 'release' (residues that lost their template pair fold by the query's energy)."""
+    if value is None:
+        return None
+    if value is True:
+        return frozenset(REFINE_STEPS)
+    if not value:
+        return frozenset()
+    v = str(value).strip().lower()
+    if v in ('all', 'true', 'on'):
+        return frozenset(REFINE_STEPS)
+    if v in ('off', 'none', 'false'):
+        return frozenset()
+    steps = frozenset(x for x in v.replace(',', '+').split('+') if x)
+    unknown = steps - set(REFINE_STEPS)
+    if unknown:
+        raise ValueError(f"template_refine: unknown step(s) {sorted(unknown)}; known: {', '.join(REFINE_STEPS)}")
+    return steps
+
+
+def structure_hits(query, lib, per, allowed_classes_seen, profile, max_hits=8, refine=None):
     """Remote homologs: chains with a weak sequence match (E <= 10) whose secondary structure fits the query.
 
     Each candidate is aligned by sequence and structure together (align_structure); it is kept when the
@@ -352,9 +583,13 @@ def structure_hits(query, lib, per, allowed_classes_seen, profile, max_hits=8):
         if lib.class_of[k] in seen or not (STRUCT_LENGTH_RATIO[0] * m <= lens[k] <= STRUCT_LENGTH_RATIO[1] * m):
             continue
         tested += 1
-        score, aln = align_structure(query, profile, lib.chain_seq(k), chain_states(lib, k))
+        steps = refine_steps(refine)
+        score, aln = align_structure(query, profile, lib.chain_seq(k), chain_states(lib, k),
+                                     segments=None if steps is None else 'segments' in steps)
         if not aln:
             continue
+        if SNAP_HELICES if steps is None else 'snap' in steps:
+            aln, _moved = snap_helices(query, lib.chain_seq(k), lib.chain_pairs(k), aln)
         h = _hit(query, lib, k, per[k], aln, e, 'sequence + structure')
         h['structure_score'] = int(score)
         if (h['coverage'] < STRUCT_MIN_COVERAGE or h['pairs_mapped'] < STRUCT_MIN_PAIRS
@@ -369,13 +604,21 @@ def structure_hits(query, lib, per, allowed_classes_seen, profile, max_hits=8):
 
 
 def search(query, lib: Library | None = None, cutoff=None, exclude=(), max_hits=5, max_evalue=1e-3,
-           min_coverage=0.45, scan=None, structure=False, profile=None):
+           min_coverage=0.45, scan=None, structure=False, profile=None, rearranged=True, refine=None):
     """Significant template hits (best first), one per non-redundant class.
 
     A hit needs E <= max_evalue, or E <= 10 x max_evalue when it covers >= 60% of the query (a full-length
     homolog with scattered differences, e.g. a tRNA of another species), and must cover >= 45% of the query
     (a template that covers less does not define the fold; parts are added by segment_hits).
-    structure=True also returns remote homologs confirmed by their secondary structure (structure_hits)."""
+    structure=True also returns remote homologs confirmed by their secondary structure (structure_hits).
+    rearranged=True adds the parts of the same template that follow in another order (rearranged_blocks);
+    the hit then has 'rearranged' = number of such blocks.
+    refine: the structure-aware alignment in several segments ('segments') and helix registers of remote homologs
+    corrected ('snap'), see refine_steps; None takes the module switches (STRUCT_SEGMENTS, SNAP_HELICES), False
+    is engine 2.5.0."""
+    steps = refine_steps(refine)
+    snap = SNAP_HELICES if steps is None else 'snap' in steps
+    segments = None if steps is None else 'segments' in steps
     lib = lib or load_library()
     if lib is None:
         return []
@@ -399,7 +642,13 @@ def search(query, lib: Library | None = None, cutoff=None, exclude=(), max_hits=
         score, aln = align_segments(query, lib.chain_seq(k))
         if not aln:
             continue
+        blocks = 0
+        if rearranged:
+            aln, blocks = rearranged_blocks(query, lib.chain_seq(k), aln)
+        if snap and SNAP_SEQUENCE_HITS and not blocks:
+            aln, _moved = snap_helices(query, lib.chain_seq(k), lib.chain_pairs(k), aln)
         h = _hit(query, lib, k, score, aln, evalue(score, m, n_db))
+        h['rearranged'] = blocks
         if h['coverage'] < min_coverage or (e > max_evalue and h['coverage'] < FULL_LENGTH_COVERAGE):
             if structure:
                 seen.discard(cls)           # the structure-aware alignment may still confirm it
@@ -418,12 +667,17 @@ def search(query, lib: Library | None = None, cutoff=None, exclude=(), max_hits=
                 qs = sorted(a for a, _ in h['aligned'])
                 if any(s > qs[0] and e <= qs[-1] for s, e in uncovered_segments(m, h['aligned'], 20)):
                     continue            # a different RNA inserted in a shared scaffold: segment_hits covers it
-                score, aln = align_structure(query, profile, lib.chain_seq(k), chain_states(lib, k))
+                if h.get('rearranged'):
+                    continue            # the structure-aware alignment is collinear and would lose the blocks
+                score, aln = align_structure(query, profile, lib.chain_seq(k), chain_states(lib, k), segments=segments)
+                if snap and SNAP_SEQUENCE_HITS:
+                    aln, _moved = snap_helices(query, lib.chain_seq(k), lib.chain_pairs(k), aln)
                 g = _hit(query, lib, k, h['score'], aln, h['evalue'], 'sequence, aligned with structure')
                 if (g['coverage'] > h['coverage'] and g['pairs_compatible'] > h['pairs_compatible']
                         and g['pairs_compatible'] >= STRUCT_MIN_COMPAT * g['pairs_mapped']):
                     hits[x] = g
-            hits += structure_hits(query, lib, per, {h['class'] for h in hits}, profile, max_hits=max_hits)
+            hits += structure_hits(query, lib, per, {h['class'] for h in hits}, profile, max_hits=max_hits,
+                                   refine=refine)
     return hits
 
 
@@ -473,8 +727,50 @@ def _drop_short_hairpins(pairs, min_loop=3):
     return out
 
 
-def hypothesis(query, hit, lib: Library | None = None, temperature=37.0, dmax=30.0, extra=()):
+def complete_helices(query, pairs, xyz_of):
+    """Template pairs plus the pairs that continue them: (i + 1, j - 1) or (i - 1, j + 1) next to a pair is added
+    when the two query residues are free and can pair, and either the template has them at pairing distance
+    (PAIR_C4) or the pair fills a hole of one position in a helix. xyz_of: query residue -> template C4'.
+
+    The base pairs of a template come from its coordinates. In a model built into a 5-8 A map, or where a base is
+    disordered, every second pair of a helix can be missing; without this step the residues in the holes would be
+    forced to stay unpaired."""
+    have = set(pairs)
+    used = {x for p in have for x in p}
+    n = len(query)
+    frontier = list(have)
+    while frontier:
+        i, j = frontier.pop()
+        for a, b in ((i + 1, j - 1), (i - 1, j + 1)):
+            if a < 0 or b >= n or b - a <= 3 or a in used or b in used or query[a] + query[b] not in CANON:
+                continue
+            hole = (2 * a - i, 2 * b - j) in have
+            near = False
+            if a in xyz_of and b in xyz_of:
+                d = float(np.linalg.norm(xyz_of[a] - xyz_of[b]))
+                near = PAIR_C4[0] <= d <= PAIR_C4[1]
+                if not near and not hole:
+                    continue
+                if hole and d > PAIR_C4[1] + 3.0:
+                    continue
+            elif not hole:
+                continue
+            have.add((a, b))
+            used.update((a, b))
+            frontier.append((a, b))
+    return sorted(have)
+
+
+def hypothesis(query, hit, lib: Library | None = None, temperature=37.0, dmax=30.0, extra=(), release=None,
+               complete=None):
     """Secondary structure, crossing-pair restraints, distance restraints and torsions from one hit.
+
+    release (default: RELEASE_ORPHANS): a query residue aligned to a template residue that is paired in the
+    template, but whose pair did not come across (its partner is not aligned, or the two query residues cannot
+    pair, or the pair is the lone remnant of a template helix), is an "orphan": the alignment is wrong or the RNA
+    differs there. Without release such residues are forced to be unpaired and follow the template in 3D, which
+    destroys helices the query forms by itself. With release they fold by the query's own energy and take no
+    restraints, torsions or atoms from the template; the template still shapes everything it explains.
 
     extra: further hits for parts of the query the first hit does not cover (alignments already in query
     numbering, see segment_hits). Each part contributes its own base pairs, restraints, torsions and atoms;
@@ -499,9 +795,42 @@ def hypothesis(query, hit, lib: Library | None = None, temperature=37.0, dmax=30
                 if query[i] + query[j] in CANON and i not in used and j not in used and j - i > 3:
                     pairs.append((i, j))
                     used.update((i, j))
+    release = RELEASE_ORPHANS if release is None else release
+    if COMPLETE_HELICES if complete is None else complete:
+        xyz_of = {}
+        for k, aln in parts:
+            X = lib.chain_xyz(k)
+            xyz_of.update({a: X[b] for a, b in aln if not np.isnan(X[b, 0])})
+        pairs = complete_helices(query, pairs, xyz_of)
+    orphans = set()
+    if release:
+        # the lone remnant of a template helix is not a helix: its residues are orphans too
+        tp_sets = [{(min(int(a), int(b)), max(int(a), int(b))) for a, b in lib.chain_pairs(k)} for k, _ in parts]
+        have = set(pairs)
+        keep = []
+        for i, j in pairs:
+            stacked = (i - 1, j + 1) in have or (i + 1, j - 1) in have
+            lone_in_template = False
+            for (k, aln), tp in zip(parts, tp_sets):
+                q2t = dict(aln)
+                if i in q2t and j in q2t:
+                    a, b = sorted((q2t[i], q2t[j]))
+                    lone_in_template = (a - 1, b + 1) not in tp and (a + 1, b - 1) not in tp
+                    break
+            if stacked or lone_in_template:
+                keep.append((i, j))
+        pairs = keep
     nested, crossing = nested_subset(pairs)
     nested = _drop_short_hairpins(nested)
     n = len(query)
+    if release:
+        paired_q = {x for p in nested for x in p} | {x for p in crossing for x in p}
+        for k, aln in parts:
+            paired_t = {int(x) for p in lib.chain_pairs(k) for x in p}
+            orphans |= {a for a, b in aln if b in paired_t and a not in paired_q}
+        parts = [(k, [(a, b) for a, b in aln if a not in orphans]) for k, aln in parts]
+        parts = [(k, aln) for k, aln in parts if aln]
+        covered -= orphans
     energy = None
     try:                                   # fold the residues the templates do not cover, template pairs enforced
         import RNA
@@ -560,6 +889,7 @@ def hypothesis(query, hit, lib: Library | None = None, temperature=37.0, dmax=30
                 group[a] = g
     dbn = pairs_to_dotbracket(n, nested, offset=0)
     return {'dbn': dbn, 'pairs': nested, 'restraints': crossing, 'energy_kcal_mol': energy,
+            'released': sorted(orphans),
             'distance_restraints': restraints, 'torsions': torsions,
             'template_atoms': {'names': list(lib.atoms), 'atoms': atoms, 'group': group}}
 
@@ -589,7 +919,7 @@ def uncovered_segments(n, aligned, min_len=20, max_gap=3):
 
 
 def segment_hits(query, hit, lib, cutoff=None, exclude=(), min_len=20, max_evalue=0.05, min_identity=0.85,
-                 min_aligned=20):
+                 min_aligned=20, rearranged=True, refine=None):
     """Templates for the parts of the query that `hit` leaves uncovered (e.g. an insert in a scaffold):
     one ranked hit per uncovered segment of >= min_len nt, alignments shifted to query numbering.
 
@@ -598,7 +928,8 @@ def segment_hits(query, hit, lib, cutoff=None, exclude=(), min_len=20, max_evalu
     out = []
     for s, e in uncovered_segments(len(query), hit['aligned'], min_len):
         sub = query[s:e]
-        found = search(sub, lib, cutoff=cutoff, exclude=exclude, max_hits=8, max_evalue=max_evalue, min_coverage=0.4)
+        found = search(sub, lib, cutoff=cutoff, exclude=exclude, max_hits=8, max_evalue=max_evalue, min_coverage=0.4,
+                       rearranged=rearranged, refine=refine)
         found = [h for h in found if h['class'] != hit['class'] and h['identity'] >= min_identity
                  and len(h['aligned']) >= min_aligned]
         if not found:

@@ -386,8 +386,10 @@ def main(argv=None):
     p.add_argument('--template-cutoff', default='', metavar='YYYY-MM-DD',
                    help='only use templates released before this date (blind benchmarks)')
     p.add_argument('--template-exclude', default='', metavar='PDB,PDB', help='PDB ids never used as templates')
-    p.add_argument('--pseudoknots', choices=('auto', 'off'), default='off',
-                   help='also try a 2D with one crossing helix when it is more stable than the nested MFE (default off)')
+    p.add_argument('--pseudoknots', choices=('contacts', 'auto', 'off'), default=PredictConfig.pseudoknots,
+                   help='also try a 2D with one crossing helix when it is more stable than the nested MFE: "contacts" asks '
+                        'only that its paired nucleotides are near each other, "auto" asks for base-pair geometry '
+                        '(default %(default)s)')
     p.add_argument('--fragments', choices=('auto', 'off'), default='auto',
                    help='graft hairpin-loop and junction fragments of library structures with a matching sequence (default auto)')
     p.add_argument('--domains', choices=('auto', 'off'), default='off',

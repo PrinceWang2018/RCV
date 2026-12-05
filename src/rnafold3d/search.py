@@ -74,10 +74,18 @@ CENTRAL_HBOND = {('G', 'C'): ('N1', 'N3'), ('C', 'G'): ('N3', 'N1'), ('A', 'U'):
                  ('U', 'A'): ('N3', 'N1'), ('G', 'U'): ('N1', 'O2'), ('U', 'G'): ('O2', 'N1')}
 
 
+# Two nucleotides "in contact": C1'-C1' at most 12 A, the definition under which the CASP17 winner (Nucleo) feeds
+# base pairs, pseudoknots included, to its network. A Watson-Crick pair has 10.5 A.
+CONTACT_MAX = 12.0
+
+
 class Scorer:
     def __init__(self, model: FoldModel, weights: ScoreWeights = ScoreWeights(), prior: TorsionPrior | None = None,
-                 restraints=(), pull_restraints=(), distance_restraints=None):
+                 restraints=(), pull_restraints=(), distance_restraints=None, restraint_mode='pair'):
         self.m = model
+        # 'pair': a restrained pair must have base-pair geometry (C1'-C1' 10.5 A and its central hydrogen bond);
+        # 'contact': the two nucleotides must only be near each other (C1'-C1' <= CONTACT_MAX, one-sided)
+        self.restraint_contact = restraint_mode == 'contact'
         self.w = weights
         self.prior = prior or TorsionPrior(model.geom)
         I = model.idx
@@ -372,6 +380,9 @@ class Scorer:
             ia, ib = rs['c1']
             if pres[ia] and pres[ib]:
                 d = float(np.linalg.norm(x[ia] - x[ib]))
+                if self.restraint_contact:
+                    e_rs += max(0.0, d - CONTACT_MAX) ** 2
+                    continue
                 e_rs += max(0.0, abs(d - 10.5) - 0.7) ** 2
                 if rs['hb'] is not None:
                     d = float(np.linalg.norm(x[rs['hb'][0]] - x[rs['hb'][1]]))
@@ -387,7 +398,7 @@ class Scorer:
                         pts.append(0.5 * (x[pa] + x[pb]))
                         allow += al
                 d = float(np.linalg.norm(pts[0] - pts[1]))
-                e_rs += 0.25 * max(0.0, d - 10.5 - allow) ** 2
+                e_rs += 0.25 * max(0.0, d - (CONTACT_MAX if self.restraint_contact else 10.5) - allow) ** 2
         e_pull = 0.0
         if self.pull and self.pull_scale:
             e_pull = self.pull_energy()

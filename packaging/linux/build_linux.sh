@@ -61,7 +61,7 @@ install -m 644 LICENSE packaging/THIRD-PARTY-NOTICES.txt "$STAGE/usr/share/doc/r
 cat > "$STAGE/usr/share/doc/rcv/copyright" <<EOF
 RCV - RNA Conformation Viewer $VERSION
 Copyright (C) 2026 Zixiang Wang <princewang2018@gmail.com>
-Website: https://www.rnaconfviewer.com/   Source: https://github.com/PrinceWang2018/RNAconformer
+Website: https://www.rnaconfviewer.com/   Source: https://github.com/PrinceWang2018/RCV
 
 RCV is free software under the GNU General Public License version 3 (see LICENSE in this folder).
 /opt/rcv also contains Python, NumPy, SciPy, ViennaRNA and other software under their own licences; they are

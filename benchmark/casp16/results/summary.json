@@ -2,10 +2,10 @@
  "targets": 15,
  "methods": {
   "rcv": {
-   "label": "RCV 0.7.6 (physics + templates)",
+   "label": "RCV 0.7.7 (physics + templates)",
    "n": 15,
    "mean_top1_tm": 0.501,
-   "mean_best5_tm": 0.527,
+   "mean_best5_tm": 0.53,
    "median_top1_rmsd": 6.02,
    "median_best5_rmsd": 5.87,
    "top1_tm_ge_0.45": 9,
@@ -109,7 +109,7 @@
  "casp_best_model1_mean_tm": 0.588,
  "rcv_mean_fraction_of_groups_beaten": 0.622,
  "rcv_wall_time_s": {
-  "median": 119,
-  "max": 460
+  "median": 135,
+  "max": 492
  }
 }

@@ -135,8 +135,15 @@ if sys.platform == 'darwin':
             'CFBundleDocumentTypes': [
                 {'CFBundleTypeName': 'RCV conformational ensemble', 'CFBundleTypeRole': 'Editor',
                  'LSItemContentTypes': ['org.rcv.ensemble'], 'LSHandlerRank': 'Owner'},
-                {'CFBundleTypeName': 'RNA structure', 'CFBundleTypeRole': 'Viewer',
-                 'LSItemContentTypes': ['public.data'], 'CFBundleTypeExtensions': ['pdb', 'cif', 'mmcif', 'ent']}],
+                # PDB and mmCIF files open in RCV by default (rank Default: unless another program owns the type or
+                # the user chose one in Finder > Get Info > Open with)
+                {'CFBundleTypeName': 'RNA structure', 'CFBundleTypeRole': 'Viewer', 'LSHandlerRank': 'Default',
+                 'LSItemContentTypes': ['org.rcv.structure'], 'CFBundleTypeExtensions': ['pdb', 'cif', 'mmcif', 'ent']}],
+            'UTImportedTypeDeclarations': [
+                {'UTTypeIdentifier': 'org.rcv.structure', 'UTTypeDescription': 'Macromolecular structure (PDB or mmCIF)',
+                 'UTTypeConformsTo': ['public.data', 'public.text'],
+                 'UTTypeTagSpecification': {'public.filename-extension': ['pdb', 'ent', 'cif', 'mmcif'],
+                                            'public.mime-type': ['chemical/x-pdb', 'chemical/x-cif', 'chemical/x-mmcif']}}],
             'UTExportedTypeDeclarations': [
                 {'UTTypeIdentifier': 'org.rcv.ensemble', 'UTTypeDescription': 'RCV conformational ensemble',
                  'UTTypeConformsTo': ['public.data', 'public.zip-archive'],

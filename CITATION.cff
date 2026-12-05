@@ -5,11 +5,11 @@ title: "RCV: RNA Conformation Viewer"
 authors:
   - family-names: Wang
     given-names: Zixiang
-version: 0.7.6
-date-released: 2026-11-21
+version: 0.7.7
+date-released: 2026-12-05
 doi: 10.5281/zenodo.24163503
 url: "https://doi.org/10.5281/zenodo.24163503"
-repository-code: "https://github.com/PrinceWang2018/RNAconformer"
+repository-code: "https://github.com/PrinceWang2018/RCV"
 license: GPL-3.0-only
 keywords:
   - RNA 3D structure

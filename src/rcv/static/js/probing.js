@@ -5,7 +5,7 @@
 import { el, svg, fmt } from './util.js';
 import { icon } from './icons.js';
 import { dialog, field, select, toast, tooltip, tipRow } from './ui.js';
-import { registerScheme, sampleRamp, ORANGE_RAMP } from './colors.js';
+import { registerScheme, sampleRamp, ORANGE_RAMP, DEFAULT_SCHEME } from './colors.js';
 
 const MISSING = '#c4c2ba';
 export const reactivityColor = v => (v === null || v === undefined ? MISSING : sampleRamp(['#f4f2ec', ...ORANGE_RAMP], Math.min(1, Math.max(0, v / 1.5))));
@@ -124,7 +124,7 @@ export class Probing {
     ens.probing = null;
     for (const key of ['probe_auc', 'probe_weight']) this.app.dropMetric(ens, key);
     if (ens.conditions) ens.conditions.useProbing = false;
-    if (this.app.state.colorScheme === 'reactivity' && this.app.ens === ens) this.app.setColorScheme('nucleotide');
+    if (this.app.state.colorScheme === 'reactivity' && this.app.ens === ens) this.app.setColorScheme(DEFAULT_SCHEME);
     if (!quiet) this.app.emit('values');
     this.app.emit('probing', ens);
   }

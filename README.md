@@ -42,22 +42,22 @@ riboswitch, modified nucleotides, Z-RNA, molecular visualization, bioinformatics
 
 ## Download
 
-Desktop installers for **RCV 0.7.6**. Python, the prediction engine, ViennaRNA, the demo data and the user guide
+Desktop installers for **RCV 0.7.7**. Python, the prediction engine, ViennaRNA, the demo data and the user guide
 are included; nothing else needs to be installed.
 
 | Platform | Installer | Notes |
 |---|---|---|
-| **Linux**: Debian, Ubuntu, Linux Mint | [RCV-0.7.6-Linux-amd64.deb](https://www.rnaconfviewer.com/download/v0.7.6/RCV-0.7.6-Linux-amd64.deb) | Ubuntu 20.04, Debian 11 or newer; adds the `rcv` command and a menu entry |
-| **Linux**: Fedora, RHEL, Rocky, AlmaLinux, openSUSE | [RCV-0.7.6-Linux-x86_64.rpm](https://www.rnaconfviewer.com/download/v0.7.6/RCV-0.7.6-Linux-x86_64.rpm) | Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer |
-| **Windows** 10/11 (64-bit) | [RCV-0.7.6-Windows-x64-Setup.exe](https://www.rnaconfviewer.com/download/v0.7.6/RCV-0.7.6-Windows-x64-Setup.exe) | Start-menu entries and optional `.rcv` file association |
+| **Linux**: Debian, Ubuntu, Linux Mint | [RCV-0.7.7-Linux-amd64.deb](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-amd64.deb) | Ubuntu 20.04, Debian 11 or newer; adds the `rcv` command and a menu entry |
+| **Linux**: Fedora, RHEL, Rocky, AlmaLinux, openSUSE | [RCV-0.7.7-Linux-x86_64.rpm](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Linux-x86_64.rpm) | Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer |
+| **Windows** 10/11 (64-bit) | [RCV-0.7.7-Windows-x64-Setup.exe](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-Windows-x64-Setup.exe) | Start-menu entries; `.rcv` and structure files (`.pdb`, `.cif`) open with RCV (both optional) |
 | **Windows** 10/11 (64-bit) | [Microsoft Store](https://www.rnaconfviewer.com/store) | Signed by Microsoft, installs without a SmartScreen prompt, updated by the Store |
-| **macOS** 14+ (Apple Silicon) | [RCV-0.7.6-macOS-arm64.dmg](https://www.rnaconfviewer.com/download/v0.7.6/RCV-0.7.6-macOS-arm64.dmg) | Macs with an M-series chip (M1 and later) |
-| **macOS** 14+ (Intel) | [RCV-0.7.6-macOS-x86_64.dmg](https://www.rnaconfviewer.com/download/v0.7.6/RCV-0.7.6-macOS-x86_64.dmg) | Intel-based Macs |
+| **macOS** 14+ (Apple Silicon) | [RCV-0.7.7-macOS-arm64.dmg](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-arm64.dmg) | Macs with an M-series chip (M1 and later) |
+| **macOS** 14+ (Intel) | [RCV-0.7.7-macOS-x86_64.dmg](https://www.rnaconfviewer.com/download/v0.7.7/RCV-0.7.7-macOS-x86_64.dmg) | Intel-based Macs |
 
 <a href="https://www.rnaconfviewer.com/store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get RCV from the Microsoft Store"></a>
 
-Checksums ([SHA256SUMS.txt](https://www.rnaconfviewer.com/download/v0.7.6/SHA256SUMS.txt)), release notes and
-earlier versions: [www.rnaconfviewer.com](https://www.rnaconfviewer.com/#download). To run from source instead, see
+Checksums ([SHA256SUMS.txt](https://www.rnaconfviewer.com/download/v0.7.7/SHA256SUMS.txt)), release notes and
+earlier versions: [www.rnaconfviewer.com](https://www.rnaconfviewer.com/download). To run from source instead, see
 [Install](#install).
 
 ## Features
@@ -66,9 +66,11 @@ earlier versions: [www.rnaconfviewer.com](https://www.rnaconfviewer.com/#downloa
 
 * **Prediction from sequence** — paste a sequence or a multi-sequence FASTA (batch): template search in a
   built-in library of 3,964 PDB RNA chains, 2D hypotheses from the templates and ViennaRNA, all-atom 3D models
-  folded by physics, validated and ranked.
+  folded by physics, validated and ranked. *(0.7.7)* A template is also used when its parts follow in another
+  order in your sequence (a circular permutation), and remote relatives are aligned by their helices.
 * **Open any structure** — NMR ensembles, MD snapshots, models of any predictor (PDB/mmCIF; several files of one
-  RNA open as one ensemble), AlphaFold Server results, or *Fetch from the PDB*.
+  RNA open as one ensemble), AlphaFold Server results, or *Fetch from the PDB*. *(0.7.7)* Structure files open
+  in RCV with a double-click after installation.
 * **Linked 3D and 2D** — the secondary structure of the shown conformation, with shared colours, hover and
   selection, morphing in step with the 3D view.
 * **Pull to switch** — drag a residue: the structure moves to the nearest stable computed conformation;
@@ -202,7 +204,8 @@ Runs are deterministic for a given seed and package version (independent of work
 
 ## Comparison with leading predictors (CASP16)
 
-CASP16 (2024) is the latest community-wide blind test of RNA 3D structure prediction. RCV 0.7.6 predicted its
+CASP16 (2024) is a community-wide blind test of RNA 3D structure prediction, and the most recent one whose
+experimental structures are public (for CASP17 see [below](#casp17-2026)). RCV 0.7.7 predicted its
 15 single-chain RNA targets up to 250 nt from the sequence (5 models, *thorough* sampling, 1–8 minutes per target,
 median 2, on a laptop CPU with 16 cores, Intel Core Ultra 9 285H, no GPU), using as templates only structures released
 before 2024-05-01, the start of the CASP16 season. RCV's models and the models submitted to CASP16 by AlphaFold 3, the
@@ -214,7 +217,8 @@ alt="TM-score of model 1 per CASP16 RNA target for RCV, AlphaFold 3 and the best
 
 | Method | Mean TM-score, model 1 | Mean TM-score, best of 5 | Median RMSD, model 1 (Å) | Correct global fold (TM ≥ 0.45) | Base pairs right (INF-WC) |
 |---|---|---|---|---|---|
-| **RCV 0.7.6, physics + templates, no deep learning** | **0.501** | **0.527** | 6.0 | 9 of 15 | 0.81 |
+| **RCV 0.7.7, physics + templates, no deep learning** | **0.501** | **0.530** | 6.0 | 9 of 15 | 0.81 |
+| RCV 0.7.6 | 0.501 | 0.527 | 6.0 | 9 of 15 | 0.81 |
 | RCV 0.7.5 | 0.495 | 0.527 | 7.8 | 8 of 15 | 0.81 |
 | RCV 0.7.3 | 0.490 | 0.511 | 10.7 | 8 of 15 | 0.83 |
 | RCV 0.7.2, physics only | 0.251 | 0.283 | 15.3 | 0 of 15 | 0.75 |
@@ -224,7 +228,7 @@ alt="TM-score of model 1 per CASP16 RNA target for RCV, AlphaFold 3 and the best
 | GuangzhouRNA-human | 0.526 | 0.548 | 5.8 | 9 of 15 | 0.93 |
 
 **What it means.** With templates, RCV's first model is on average as accurate as AlphaFold 3's (0.501 vs
-0.480; best of 5 0.527 vs 0.501) and has the right global fold on 9 of 15 targets (AlphaFold 3: 8; 0.7.2: none);
+0.480; best of 5 0.530 vs 0.501) and has the right global fold on 9 of 15 targets (AlphaFold 3: 8; 0.7.2: none);
 the two expert groups remain ahead. Where a related structure exists (9 targets) RCV's models follow it closely:
 0.65 on average (AlphaFold 3 0.60), e.g. ZTP riboswitch R1263 0.93 (0.66), CVB3 cloverleaf R1211 0.67 (0.43); RCV
 is behind on R1203, R1261/R1262 and the tRNA R1271, where the closest earlier structure differs more. On the 6
@@ -235,7 +239,11 @@ engine without these fragments the change in mean model-1 TM-score is +0.006 (95
 last step of a template model, the fit onto the template, is repeated with the offending residues released
 instead of given up: model 1 0.495 → 0.501 (95% interval −0.000 to +0.017; the tRNA R1271 0.39 → 0.47, the
 other targets unchanged), median RMSD 7.8 → 6.0 Å. The 15 targets took 38 minutes in
-all (0.7.5: 41); side by side on one target, a 0.7.6 run takes 5–13 % longer than a 0.7.5 run.
+all (0.7.5: 41); side by side on one target, a 0.7.6 run takes 5–13 % longer than a 0.7.5 run. In 0.7.7 (engine
+2.6.0) templates are also used when their parts follow in another order, and remote relatives are aligned by
+their helices; no CASP16 target has such a template, so CASP16 is the check that nothing else changed (model 1
+0.501, best of five 0.527 → 0.530). Where the rules apply: 13 library chains permuted in silico, model 1 0.378 →
+0.680; the 25 library chains whose template changes, 0.429 → 0.478; CASP17 below.
 
 **RNAs that move.** Three CASP16 RNAs were solved in several conformations (R1203: 2, R1255: 10, R1256: 30).
 How well the five models cover all of them, and the size, hardware and features of RCV next to AlphaFold 3,
@@ -247,6 +255,23 @@ alt="RCV next to deep-learning RNA structure predictors: download size, time per
 Per-target tables and method notes: [benchmark/casp16/results](benchmark/casp16/results/README.md),
 [ENSEMBLES.md](benchmark/casp16/results/ENSEMBLES.md). Reproduce: `python benchmark/casp16/compare.py fetch --models &&
 python benchmark/casp16/compare.py run && python benchmark/casp16/compare.py evaluate` (needs ViennaRNA and US-align).
+
+### CASP17 (2026)
+
+CASP17 published its results on 30 November 2026 but not yet the experimental structures. RCV 0.7.7 is scored
+on the 13 single-chain RNA targets for which that is possible today (`benchmark/casp17/`, templates released
+before 27 April 2026): five against their PDB entry, exactly as CASP scored the groups, and eight against the
+best submitted model as a stand-in (an estimate, error 0.005–0.05 TM).
+
+| Mean TM-score, model 1 | RCV 0.7.7 | RCV 0.7.6 | Median CASP17 group | Nucleo (Das lab) |
+|---|---|---|---|---|
+| 5 targets with a PDB entry: four designed RNAs without a template, one ribozyme | 0.229 | 0.229 | 0.327 | 0.387 |
+| 8 targets with a stand-in reference, all with a template | 0.776 | 0.693 | 0.774 | 0.914 |
+
+With a template RCV is at the level of the median group; without one it is behind it. Two of the three
+targets that improved in 0.7.7 are the ones on which the changes were found, so the gain is not a blind
+result; CASP16, re-run as the untouched check, is unchanged (0.501). What the leading methods did, the
+physical rules behind it and what RCV took from it: [docs/CASP17.md](docs/CASP17.md).
 
 ## Benchmark
 
@@ -315,13 +340,14 @@ packaging/  PyInstaller spec, Windows (Inno Setup), macOS (.app/.dmg) and Linux 
   legacy M1-M4 guide-site modules (core, topology, assembly, closure, energy, sampling, atomistic, ...)
 tools/      calibrate_geometry.py, refine_aform.py, loop_reach.py (parameter derivation),
             build_template_library.py (PDB RNA library);
-            viewer_smoketest.py + viewer_harness/ (GUI test scenarios)
+            viewer_smoketest.py + viewer_harness/ (GUI test scenarios),
+            doc_screenshots.py (retakes docs/images from those scenarios)
 benchmark/  manifest, dataset builder, runner, legacy baseline, data/ (raw mmCIF git-ignored),
-            dev_templates.py (template development benchmark), casp16/ (CASP16 comparison),
+            dev_templates.py (template development benchmark), casp16/ and casp17/ (CASP comparisons),
             screening/ (redocking, pocket sites and enrichment; they download their own data)
 schemas/    ensemble manifest JSON schema (viewer contract)
 tests/      legacy suite + test_v2_engine.py + test_app.py + test_pull_engine.py + test_rcv05.py + test_rcv06*.py
-            + test_rcv07.py + test_v072.py … test_v076.py + test_v076_audit.py (0.7.6 audit fixes)
+            + test_rcv07.py + test_v072.py … test_v077.py + test_v076_audit.py (0.7.6 audit fixes)
             + test_components.py (PDB chemical components) + test_zrna.py + test_screening.py
             (+ js/*.mjs: unit tests of the browser modules, run under Node.js)
 docs/       RCV.md (user guide), PLUGINS.md (plugin developer guide), V2_STATUS.md, images/

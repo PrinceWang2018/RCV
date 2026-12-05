@@ -13,7 +13,7 @@ data**, and read a per-nucleotide **confidence** from a small optional neural ne
 cores, the 3D view uses your GPU; no data leave the machine (except *Fetch from the PDB*, which downloads an entry
 only when you ask for it). RCV does not check for updates and never downloads or installs programs.
 
-Version 0.7.6, 2026-11-21. Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
+Version 0.7.7, 2026-12-05. Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
 software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
 ![Viewer: TAR ensemble with the sequence bar, the 2D window and the Switch tab](images/rcv_viewer.png)
@@ -22,7 +22,7 @@ software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
 ## 1. Install and start
 
-**Desktop installers** — download them from **[www.rnaconfviewer.com](https://www.rnaconfviewer.com/#download)**.
+**Desktop installers** — download them from **[www.rnaconfviewer.com](https://www.rnaconfviewer.com/download)**.
 They include Python, the engine, ViennaRNA and the demo data (licences of the bundled software:
 `THIRD-PARTY-NOTICES.txt`); nothing else needs to be installed.
 
@@ -30,6 +30,10 @@ They include Python, the engine, ViennaRNA and the demo data (licences of the bu
   French, Italian, Japanese, Korean, Portuguese or Russian, installs RCV for you or for all users and adds
   Start-menu entries: **RCV**, **RCV with demo ensembles**, **RCV User Guide**, **What is new in RCV** and the
   **Plugin Developer Guide**; a desktop shortcut and opening `.rcv` files with a double-click are options.
+  *(0.7.7)* Structure files (`.pdb`, `.cif`, `.mmcif`, `.ent`) open in RCV with a double-click as well; this
+  option is ticked in Setup and can be unticked. RCV is also listed under *Open with* for these files and for
+  `.zip` (AlphaFold Server results). The Store version and the Linux packages register the same file types;
+  on Linux the file manager offers RCV for them (it stays your choice which program is the default).
   The installer is not code-signed yet, so Windows SmartScreen may warn: choose *More info ▸ Run anyway*.
 * **Windows, Microsoft Store** *(0.7.6)* — the same program, signed by Microsoft and installed, updated and
   removed by the Store ([www.rnaconfviewer.com/store](https://www.rnaconfviewer.com/store)). Settings and plugins
@@ -51,7 +55,7 @@ To build the installers yourself, see `packaging/README.md`.
 analysis; optional `pip install pywebview` for a native window):
 
 ```bash
-cd RNAconformer
+cd RCV
 pip install -e .                 # or: export PYTHONPATH=src
 rcv                              # start page
 rcv tar.rcv                      # open an .rcv file (with its saved view)
@@ -101,7 +105,7 @@ Command-line tools (no window) — the same tools are in the **Tools** menu of t
 
 **Updates.** RCV does not contact any server to look for new versions and never downloads or runs an installer.
 Copies installed from the **Microsoft Store** are updated by the Store; for the other installers, download the new
-version from [www.rnaconfviewer.com](https://www.rnaconfviewer.com/#download) and install it over the old one
+version from [www.rnaconfviewer.com](https://www.rnaconfviewer.com/download) and install it over the old one
 (settings, plugins and projects are kept). *(0.7.6: the update check of 0.7.5 was removed.)*
 
 Settings, logs and plugins live in `%APPDATA%\RCV`, `~/Library/Application Support/RCV` or `~/.local/share/rcv`;
@@ -191,6 +195,22 @@ Run time grows with length and sampling: on an 8-core laptop a 29-nt hairpin wit
    diverge. In a test on 916 RNAs of the library (each one searched against the structures released before it)
    this raised the agreement of the first template with the true structure from 0.416 to 0.428 on average, and
    of templates whose alignment was extended from 0.57 to 0.66 (`benchmark/template_selection.py`).
+   *(0.7.7)* **A template in another order.** When a part of your sequence is not covered, the unused part of
+   the same template is tried in any order; it is taken when at least 25 nucleotides align with at least 90%
+   identity. A circularly permuted construct, or a domain moved to another place in the chain, gets the whole
+   template, and the parts are placed against each other as in it. The note of the template then says
+   "1 part(s) in another order".
+   *(0.7.7)* **Remote relatives are aligned by their helices.** The alignment of a relative by sequence and
+   secondary structure continues before and after its best segment, so a relative whose domains are joined
+   by a different linker is aligned in all of them. For a relative that sequence alone does not prove, each
+   template helix whose pairs fall on nucleotides that cannot pair is moved by up to three positions to the
+   place where your sequence can form it. On the library RNAs whose template this changes (25 of 40–140 nt),
+   the agreement of the first model with the true structure rose from 0.43 to 0.48 (TM-score); the others
+   are unchanged. Two further steps were tested and are not switched on because the 3D models did not gain
+   (`docs/CASP17.md`, section 5.2).
+   Both can be switched off from the command line of a benchmark (`template_rearranged`, `template_refine`);
+   with both off the engine gives the results of 0.7.6. What CASP17 showed about templates, and how these
+   rules follow from it, is in `docs/CASP17.md`.
 2. **3D model from a template.** The template gives the base pairs, distance restraints between the aligned
    nucleotides, starting torsions and atom positions. The fold-tree search satisfies the restraints, loops are
    closed in the template's shape, and a final Cartesian refinement moves every atom onto the template while
@@ -215,7 +235,8 @@ Run time grows with length and sampling: on an 8-core laptop a 29-nt hairpin wit
 *(0.7.5, command line only)* Two experimental options, off by default because they did not improve the
 benchmark: `rnafold3d predict --pseudoknots auto` adds a 2D hypothesis with one crossing helix (an H-type
 pseudoknot or kissing loop) when it is more stable than the nested structure — the 2D is often right, but the
-crossing helix rarely forms in the 3D models yet; `--domains auto` folds the domains of chains of 240 nt or more
+crossing helix rarely forms in the 3D models yet (*0.7.7:* `--pseudoknots contacts` asks only that the paired
+nucleotides of that helix are near each other; on 14 test RNAs neither form changed the accuracy); `--domains auto` folds the domains of chains of 240 nt or more
 separately and assembles them. `--fragments off` switches the loop fragments off.
 
 **Your own data in the prediction** *(0.7.4, Advanced settings)*. *Probing data*: a file with SHAPE or DMS
@@ -965,13 +986,18 @@ simulating it).
 
 * Representations: Cartoon, Cartoon + atoms, Sticks, Ball & stick, Spheres — globally (toolbar `1`–`5`) or per
   residue from the console (`show sticks, …`, `show spheres, …`, `hide cartoon, …`).
+* *(0.7.7)* A new installation colours the RNA by **Base pairing** (paired, pseudoknot, unpaired), which shows
+  the fold at a glance; before, it was Nucleotide. If you never chose a scheme, the change applies to you too,
+  once; a scheme you chose is kept. Color ▸ Nucleotide brings the former view back.
 * Colour schemes: Nucleotide, Helices, **Structure elements** (stem, hairpin loop, internal loop, bulge,
   multibranch loop, pseudoknot, exterior), Base pairing, **Pairing frequency** (fraction of conformations in
   which a residue is paired), **Switching residues** (partner changes across the ensemble), Flexibility (RMSF),
   Displacement from previous, Position, Nucleotide classic, Uniform, and **Mutation sensitivity** after a
   switch scan. Custom colours from the console go on top of any scheme. Every scheme has a legend.
-* Styles: Studio, Illustrative, Glossy, Depth cue, Plain. Backgrounds: white, paper, grey, slate, dark,
-  black, custom. Light and dark interface.
+* Styles: Studio, Illustrative, Glossy, Depth cue, Plain. Backgrounds: white, paper, ice blue, navy, dark,
+  black, custom (0.7.7: ice blue and navy replace light gray and slate; a gray you had chosen stays as a
+  custom colour). Light and dark interface: since 0.7.7 white panels with pale blue headers under a navy title
+  band, and a dark blue instead of a neutral black for the dark interface.
 * **Palettes** (Color ▸ Palettes and custom colours…): RCV, **Okabe–Ito** and **Tol bright / muted**
   (colour-blind safe), Pastel and **Grayscale** for print, plus your own. The active palette drives helix,
   structure-element and nucleotide colours, the paint tool, annotations, measurements and the plot studio, so a
@@ -1186,7 +1212,8 @@ conformers) and the RNA is rigid.
 
 ## 19. Desktop builds
 
-See `packaging/README.md` (PyInstaller recipe; Windows build script with Inno Setup, `.rcv` file association;
+See `packaging/README.md` (PyInstaller recipe; Windows build script with Inno Setup, the `.rcv` and structure
+file associations;
 the MSIX package for the Microsoft Store, `packaging/windows/build_msix.ps1`; macOS `.app`/`.dmg` with the
 `.rcv` document type; Linux `.deb`/`.rpm`). Windows and macOS builds must be made on those systems; the
 GitHub workflow `.github/workflows/installers.yml` builds all of them (Windows x64 and MSIX, macOS Apple

@@ -24,7 +24,18 @@ PAGES = [('index.html', ROOT / 'docs' / 'RCV.md', 'User guide'),
          ('plugins.html', ROOT / 'docs' / 'PLUGINS.md', 'Plugin developer guide'),
          ('changelog.html', ROOT / 'CHANGELOG.md', 'What is new')]
 LINKS = {'RCV.md': 'index.html', 'PLUGINS.md': 'plugins.html', 'CHANGELOG.md': 'changelog.html'}
-GITHUB = 'https://github.com/PrinceWang2018/RNAconformer/blob/master/'
+GITHUB = 'https://github.com/PrinceWang2018/RCV/blob/master/'
+# Addresses of the pages on the website. Cloudflare serves guide/plugins.html at guide/plugins and redirects the
+# .html address (307), so the website pages link to and declare (rel=canonical) the address without .html; a
+# search engine then indexes one address per page instead of reporting redirects and duplicates.
+SITE_URLS = {'index.html': './', 'plugins.html': 'plugins', 'changelog.html': 'changelog'}
+SITE_BASE = 'https://www.rnaconfviewer.com/guide/'
+
+
+def site_links(text):
+    """Replace the links between the pages by their website addresses (with or without an #anchor)."""
+    return re.sub(r'href="(index|plugins|changelog)\.html(?=["#])',
+                  lambda m: 'href="' + SITE_URLS[m.group(1) + '.html'], text)
 
 
 def slugify(text):
@@ -176,14 +187,19 @@ def page(title, body, toc, current, site):
     else:
         nav += f'<a href="{WEBSITE}" target="_blank" rel="noopener">Website</a>'
     side = ''.join(f'<a class="l{lvl}" href="#{sid}">{html.escape(text)}</a>' for lvl, sid, text in toc)
-    return f"""<!doctype html>
+    canonical = ''
+    if site:
+        url = SITE_BASE + SITE_URLS[current].lstrip('./')
+        canonical = f'<link rel="canonical" href="{url}"><meta name="description" content="RCV (RNA Conformation Viewer): {html.escape(title)}">'
+    text = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} – RCV {__version__}</title><link rel="icon" href="images/icon.svg"><style>{CSS}</style></head>
+<title>{html.escape(title)} – RCV {__version__}</title>{canonical}<link rel="icon" href="images/icon.svg"><style>{CSS}</style></head>
 <body><header><img src="images/icon.svg" alt=""><b>RCV</b><span style="color:var(--muted)">RNA Conformation Viewer {__version__}</span><nav>{nav}</nav></header>
 <div class="wrap"><aside>{side}</aside><main>{body}</main></div>
 <footer>© 2026 Zixiang Wang · RCV is free software under the GPL-3.0 license · <a href="{WEBSITE}">{WEBSITE.split('//')[1].rstrip('/')}</a></footer>
 </body></html>
 """
+    return site_links(text) if site else text
 
 
 def build(out, site=False):

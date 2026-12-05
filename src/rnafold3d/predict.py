@@ -36,7 +36,7 @@ from .search import Scorer, ScoreWeights, AnnealConfig, anneal, fit_restraints, 
 from .structure_io import write_pdb, write_mmcif
 
 ENGINE = 'rnafold3d-v2-foldtree'
-ENGINE_VERSION = '2.5.0'
+ENGINE_VERSION = '2.6.0'
 KCAL_TO_KT_37C = 1.0 / (0.0019872 * 310.15)
 
 
@@ -71,13 +71,23 @@ class PredictConfig:
     template_share: float = 0.7      # fraction of trajectories for template hypotheses when hits exist
     motifs: str = 'auto'             # junction geometry from non-homologous library structures ('off': none)
     template_structure: bool = True  # also accept remote homologs confirmed by their secondary structure
+    template_rearranged: bool = True  # also use parts of a template that follow in another order in the query (a
+                                      # circular permutation): >= 25 aligned nt at >= 90% identity (False: as 2.5.0)
+    template_refine: object = 'segments+snap'   # templates of relatives (2.6.0, templates.refine_steps): steps joined
+                                      # by '+'. On: 'segments' (structure-aware alignment in several segments) and
+                                      # 'snap' (helix registers of remote homologs). Tested and off: 'complete'
+                                      # (template helices completed), 'release' (residues that lost their template
+                                      # pair fold by the query's energy). True or 'all': all four; False or 'off': 2.5.0
     template_fit_attempts: int = 4   # fits onto the template atoms: after a fit that fails validation, the residues
                                      # with the problems are released and the fit repeated; models whose fit was
                                      # rejected rank after the others (1: one fit, order by score, as up to 2.4.0)
     domains: str = 'off'             # 'auto': chains >= 240 nt fold their domains separately, then assemble them
                                      # (experimental: worse than the whole-chain search in benchmark/long_rna.py)
-    pseudoknots: str = 'off'         # 'auto': 2D hypothesis with a crossing helix (pseudoknots.py) when it beats the
-                                     # MFE (no gain on top of fragments in benchmark/dev_templates.py, slower)
+    pseudoknots: str = 'off'         # a 2D hypothesis with one crossing helix (pseudoknots.py) when it beats the MFE.
+                                     # 'auto': the helix as base-pair and A-form distance restraints, its loops built
+                                     # from the start (2.3.0; no gain on top of fragments in dev_templates.py, slower).
+                                     # 'contacts' (2.6.0): its pairs only have to be near each other (C1'-C1' <= 12 A),
+                                     # the way the CASP17 winner feeds pseudoknots to its network
     fragments: str = 'auto'          # motif fragments (hairpin loops, junction strands) grafted as torsions ('off': none)
     # experimental and evolutionary information for the 2D hypotheses (sequence-only predictions)
     reactivities: tuple = ()         # SHAPE-like reactivity per nucleotide (None = missing), see ss.read_reactivities
@@ -309,12 +319,14 @@ def _run_trajectory(job):
         prior = TorsionPrior(model.geom)
         scorer = Scorer(model, weights, prior, restraints=hyp.get('restraints', ()),
                         pull_restraints=cfg.get('pull_restraints') or (),
-                        distance_restraints=hyp.get('distance_restraints'))
+                        distance_restraints=hyp.get('distance_restraints'),
+                        restraint_mode=hyp.get('restraint_mode') or 'pair')
         # stage 1: global arrangement; short closure loops explicit, long loops and hairpins implicit
         short = {L.id for L in model.loop_linkers if L.kind == 'closure' and L.n <= cfg.get('short_loop_max', 4)}
         # pseudoknot helix (pseudoknots.py): loops holding one of its strands are explicit from the start, so that the
         # fit and the search can bring the two strands together; its residues start from A-form torsions
-        pk_res = {int(r) for p in (hyp.get('restraints') or ()) for r in p} if not hyp.get('torsions') else set()
+        pk_res = {int(r) for p in (hyp.get('restraints') or ()) for r in p} \
+            if not hyp.get('torsions') and hyp.get('restraint_mode') != 'contact' else set()
         short |= {L.id for L in model.loop_linkers if any(r in pk_res for r in L.loop)}
         model.set_active_loops(short)
         model.sample_torsions(rng)
@@ -515,7 +527,7 @@ def select_diverse(cands, n_models, threshold):
 # ---------------------------------------------------------------------------- templates
 def _template_hypotheses(seq, config, say, lib, scan, meta):
     """Search the built-in structure library; one 2D/3D hypothesis per significant hit."""
-    from .templates import search, hypothesis, rank_templates, segment_hits
+    from .templates import search, hypothesis, rank_templates, segment_hits, refine_steps
     meta = {**meta, 'mode': config.templates, 'cutoff': config.template_cutoff or None,
             'excluded': list(config.template_exclude), 'library': lib.version if lib else None}
     if lib is None:
@@ -523,7 +535,8 @@ def _template_hypotheses(seq, config, say, lib, scan, meta):
         return [], [], meta
     t0 = time.time()
     hits = search(seq, lib, cutoff=config.template_cutoff or None, exclude=config.template_exclude,
-                  max_hits=max(8, config.max_templates), scan=scan, structure=config.template_structure)
+                  max_hits=max(8, config.max_templates), scan=scan, structure=config.template_structure,
+                  rearranged=config.template_rearranged, refine=config.template_refine)
     n_found = len(hits)
     hits = rank_templates(seq, hits, lib, config.max_templates)
     meta['search_time_s'] = round(time.time() - t0 + meta.get('scan_time_s', 0.0), 2)
@@ -533,11 +546,15 @@ def _template_hypotheses(seq, config, say, lib, scan, meta):
     for rank, h in enumerate(hits):
         # the best template may leave a part uncovered (an insert in a scaffold): add templates for that part
         extra = segment_hits(seq, h, lib, cutoff=config.template_cutoff or None,
-                             exclude=config.template_exclude) if rank == 0 else []
-        hy = hypothesis(seq, h, lib, config.temperature, extra=extra)
+                             exclude=config.template_exclude, rearranged=config.template_rearranged,
+                             refine=config.template_refine) if rank == 0 else []
+        steps = refine_steps(config.template_refine)
+        hy = hypothesis(seq, h, lib, config.temperature, extra=extra, release='release' in steps,
+                        complete='complete' in steps)
         label = '+'.join(f"{x['pdb']}_{x['chain']}" for x in (h, *extra))
         say(f"  template {h['pdb']}_{h['chain']} E={h['evalue']:.2g} identity {h['identity']:.0%} coverage {h['coverage']:.0%} "
-            f"pairs {h['pairs_compatible']}/{h['pairs_mapped']} [{h.get('found_by', 'sequence')}] '{h['title'][:60]}'")
+            f"pairs {h['pairs_compatible']}/{h['pairs_mapped']} [{h.get('found_by', 'sequence')}"
+            + (f", {h['rearranged']} part(s) in another order" if h.get('rearranged') else '') + f"] '{h['title'][:60]}'")
         for x in extra:
             say(f"  template {x['pdb']}_{x['chain']} E={x['evalue']:.2g} identity {x['identity']:.0%} coverage "
                 f"{len(x['aligned']) / len(seq):.0%} pairs {x['pairs_compatible']}/{x['pairs_mapped']} '{x['title'][:60]}'")
@@ -549,8 +566,12 @@ def _template_hypotheses(seq, config, say, lib, scan, meta):
                                                 'evalue', 'identity', 'segment')} for x in extra]
             info['coverage'] = round(len({a for x in (h, *extra) for a, _ in x['aligned']}) / len(seq), 3)
         info['label'] = label
+        if h.get('rearranged'):
+            info['rearranged'] = int(h['rearranged'])
         info['aligned_residues'] = sum(len(x['aligned']) for x in (h, *extra))
         info['distance_restraints'] = len(hy['distance_restraints']['i'])
+        if hy.get('released'):
+            info['released_residues'] = len(hy['released'])   # left to the query's own folding
         out.append(info)
         e = hy['energy_kcal_mol']
         hyps.append({'id': '', 'dbn': hy['dbn'], 'pairs': hy['pairs'], 'energy_kcal_mol': e,
@@ -857,6 +878,10 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
                        'template_coverage': (h.get('template') or {}).get('coverage'),
                        'mod_pairs': [(i - 1, j - 1) for i, j in h.get('modification_pairs', ())],
                        'z_pairs': h.get('z_pairs') or []}
+            pk = bool(h.get('restraints')) and h.get('source', '').startswith('vienna_pseudoknot')
+            contacts = pk and config.pseudoknots == 'contacts'
+            if contacts:
+                hyp_job['restraint_mode'] = 'contact'          # the crossing pairs only have to be near each other
             if motif_mask is not None and not h.get('template'):
                 from .motifs import junction_restraints
                 tors = {} if config.fragments != 'off' else None
@@ -872,7 +897,7 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
                     used = used + hused
                     if tors:
                         hyp_job['fragment_torsions'] = tors
-                if h.get('restraints') and h.get('source', '').startswith('vienna_pseudoknot'):
+                if pk and not contacts:
                     from .pseudoknots import helix_restraints
                     from .fragments import merge_restraints
                     dr = merge_restraints(dr, helix_restraints(seq, h['restraints']))

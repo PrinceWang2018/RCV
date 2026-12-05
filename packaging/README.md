@@ -14,11 +14,11 @@ Silicon and Intel need separate builds, or a CI runner of each kind) and the Lin
 | `rcv.spec` | PyInstaller recipe (one-folder build; `.app` bundle on macOS) |
 | `requirements-desktop.txt` | build environment (Python 3.12, ViennaRNA 2.7.2 wheel, pywebview, PyInstaller, certifi for *Fetch from the PDB*, fontTools for embedding the figure font in PDFs) |
 | `build_windows.ps1` | Windows: venv → PyInstaller → frozen-engine self-test → Inno Setup installer |
-| `windows/RCV.iss` | Inno Setup script (Start-menu entry, optional desktop shortcut, optional `.rcv` file association, uninstaller) |
+| `windows/RCV.iss` | Inno Setup script (Start-menu entry, optional desktop shortcut, file associations — `.rcv` and, since 0.7.7, the structure files `.pdb`, `.cif`, `.mmcif`, `.ent`; both ticked by default — uninstaller) |
 | `windows/build_msix.ps1`, `windows/msix/` | Windows: MSIX package for the Microsoft Store (manifest template `AppxManifest.xml.in`, Store/tile icons in `Assets/` drawn by `make_assets.py`) |
 | `macos/build_macos.sh` | macOS: venv → PyInstaller `.app` → self-test → `.dmg` with an *Applications* link and the user guide (optional signing and notarisation) |
 | `linux/build_linux.sh` | Linux: venv → PyInstaller → self-test (engine, tools, server) → `.deb` (dpkg-deb) and `.rpm` (rpmbuild) |
-| `linux/rcv-rpm.spec`, `linux/rcv.desktop`, `linux/rcv-mime.xml`, `linux/icons/` | RPM recipe, menu entry (with *RCV with demo ensembles* and *RCV User Guide*), `.rcv` file type, icons 16–512 px |
+| `linux/rcv-rpm.spec`, `linux/rcv.desktop`, `linux/rcv-mime.xml`, `linux/icons/` | RPM recipe, menu entry (with *RCV with demo ensembles* and *RCV User Guide*), the `.rcv` file type and the structure file types (PDB, mmCIF) that open in RCV, icons 16–512 px |
 | `make_docs.py` | user guide, plugin guide and changelog as web pages (installers: Start menu / disk image; website: `--site`) |
 | `THIRD-PARTY-NOTICES.txt` | licences and credits of the bundled software (ViennaRNA, Python, NumPy, SciPy, …), installed next to RCV |
 | `../.github/workflows/installers.yml` | builds all installers on GitHub (Windows x64 and its MSIX package, macOS Apple Silicon, macOS Intel, Linux `.deb` and `.rpm`) and test-installs the Linux packages |
@@ -154,9 +154,15 @@ the downloads, which feeds the website's *Statistics* tab.
   same build passes all 42 GUI scenarios (`python tools/viewer_smoketest.py --app <unpacked>/opt/rcv/RCV`).
 * Not yet verified: the macOS app on a real Mac (window, file dialogs), the pywebview window and its native
   Open/Save dialogs, the Linux menu entry on a desktop, double-clicking `.rcv` files, code signing.
-* macOS: double-clicking an `.rcv` file in Finder starts RCV, but pywebview does not pass the file to the app
-  (Apple-event handling); open it with File ▸ Open until that is added. Windows and Linux pass it on the
-  command line.
+* macOS: double-clicking an `.rcv`, PDB or mmCIF file in Finder starts RCV, but pywebview does not pass the file
+  to the app (Apple-event handling); open it with File ▸ Open until that is added. Windows and Linux pass it on
+  the command line.
+* File associations (0.7.7): RCV opens `.rcv`, `.pdb`, `.ent`, `.cif` and `.mmcif` by default. Windows Setup: two
+  ticked boxes (clear them to keep the current programs); a program the user chose before in Windows
+  (*Open with ▸ Always*) stays, as Windows does not let an installer replace that choice, and RCV is then in the
+  *Open with* list. Store package: Windows asks once per file type. Linux: `rcv.desktop` lists the types; RCV is
+  the default where no other program is set for them (`xdg-mime default rcv.desktop chemical/x-pdb` sets it
+  for one user). macOS: the bundle declares the types with rank *Default*. Not verified on real installs yet.
 * `tools/viewer_smoketest.py --app PATH` runs the GUI scenarios against a built RCV program instead of the
   source, for checking an installer build.
 

@@ -3,7 +3,7 @@ import { el, $, $$, Emitter, clamp, easeInOut, fmt, fmtVal, loadPref, savePref, 
 import { icon } from './icons.js';
 import { Ensemble, toPDB, DOC_SCHEMAS } from './ensemble.js';
 import { Viewer, STYLES } from './viewer/viewer.js';
-import { SCHEMES, BACKGROUNDS, residueColors, legend as schemeLegend } from './colors.js';
+import { SCHEMES, DEFAULT_SCHEME, BACKGROUNDS, residueColors, legend as schemeLegend } from './colors.js';
 import { tooltip, tipRow, toast, menuBar, popupMenu, busy } from './ui.js';
 import { EnergyPanel } from './panels/energy.js';
 import { EnsembleList, ConformationList, Timeline } from './panels/conformations.js';
@@ -91,6 +91,14 @@ class App extends Emitter {
     super();
     this.api = new Api();
     this.prefs = loadPref('prefs', {});
+    // 0.7.7: the 3D view is coloured by base pairing by default. Preferences written by earlier versions hold the
+    // old default ('nucleotide') whether or not the user chose it, so it is replaced once; a scheme chosen after
+    // that is kept like every other preference.
+    if (!this.prefs.schemeDefault077) {
+      if (!this.prefs.colorScheme || this.prefs.colorScheme === 'nucleotide') this.prefs.colorScheme = DEFAULT_SCHEME;
+      this.prefs.schemeDefault077 = true;
+      savePref('prefs', this.prefs);
+    }
     this.ensembles = new Map();
     this.ens = null;
     this.order = [];
@@ -103,7 +111,7 @@ class App extends Emitter {
     this.state = {
       conf: 0, prev: null, metric: null,
       orderMode: this.prefs.orderMode || 'rank',
-      colorScheme: this.prefs.colorScheme || 'nucleotide',
+      colorScheme: this.prefs.colorScheme || DEFAULT_SCHEME,
       uniformColor: this.prefs.uniformColor || '#5b7a99',
       selection: new Set(),
       ghosts: false, putty: false,
@@ -827,7 +835,7 @@ class App extends Emitter {
     const dark = this.isDarkBackground();
     vp.style.background = this.viewer.settings.background;
     vp.style.color = dark ? '#f0efec' : '#141414';
-    vp.style.setProperty('--hud-sub', dark ? '#c3c2b7' : '#52514e');
+    vp.style.setProperty('--hud-sub', dark ? '#b4c0d2' : '#3c4b61');
   }
   _backgroundMenu(btn) {
     popupMenu(btn, [

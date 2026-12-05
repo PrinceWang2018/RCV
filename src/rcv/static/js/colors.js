@@ -85,6 +85,9 @@ export function structureElements(n, pairs) {
   return out;
 }
 
+// Colour scheme of a new installation (0.7.7: base pairing; before: nucleotide).
+export const DEFAULT_SCHEME = 'pairing';
+
 export const SCHEMES = [
   { id: 'nucleotide', label: 'Nucleotide' },
   { id: 'helix', label: 'Helices' },
@@ -248,8 +251,8 @@ export function legend(ens, scheme, ctx) {
 export const BACKGROUNDS = [
   { id: 'white', label: 'White', color: '#ffffff' },
   { id: 'paper', label: 'Paper', color: '#f7f6f2' },
-  { id: 'mist', label: 'Light gray', color: '#e9ebee' },
-  { id: 'slate', label: 'Slate', color: '#2b2f36' },
+  { id: 'ice', label: 'Ice blue', color: '#eef4fb' },
+  { id: 'navy', label: 'Navy', color: '#111b2e' },
   { id: 'dark', label: 'Dark', color: '#151514' },
   { id: 'black', label: 'Black', color: '#000000' },
 ];

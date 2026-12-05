@@ -1,5 +1,128 @@
 # Changelog
 
+## Package 0.7.7 — 2026-12-05 — RCV · RNA Conformation Viewer (engine rnafold3d 2.6.0)
+
+What CASP17 (results of 30 November 2026) showed about RNA structure prediction, and what RCV takes from it:
+`docs/CASP17.md` is the summary of the leading methods (Nucleo of the Das lab first) and of the physical rules
+behind their gains; `benchmark/casp17/` scores RCV on the CASP17 targets. Structure files open in RCV from the
+file manager, the RNA is coloured by base pairing by default, and the interface has a new theme.
+
+### Added
+- **`docs/CASP17.md`: what the best CASP17 methods did and why it worked.** The ranking computed from the
+  official tables; Nucleo (Das lab, first and second) with the gain of each of its parts as its paper measures
+  them (RNA alignments, self-distillation on chemical-probing data, a fleet of decorrelated models, strict
+  templates, an agent that curates and often removes templates, base pairs and pseudoknots as contacts,
+  physical admissibility as a gate); the other leading groups (the Kaggle template pipelines, RNAPro,
+  Yang-Server, Vfold, LaRNAl); eight physical rules that these methods share; what RCV adopts, what was
+  tested and not adopted, and what RCV does not have.
+- **CASP17 benchmark** (`benchmark/casp17/`, `compare.py`: `fetch`, `run`, `verify`, `proxy`, `evaluate`,
+  `paired`). 34 single-chain RNA targets up to 400 nt, templates released before 27 April 2026.
+  - CASP17 has published scores and all submitted models but not the experimental structures. Five targets
+    have a PDB entry (R2304–R2307, R2456); RCV is scored against it with US-align exactly as CASP scored the
+    groups (`verify`: official TM-score and RMSD of 15 submitted models reproduced, largest difference 0.000).
+  - For eight targets the best submitted model has an official TM-score of at least 0.85 and stands in for
+    the experiment (`proxy`). The error of this estimate is measured on the other groups' models, whose real
+    score is known: mean absolute error 0.005–0.05 TM. The results table keeps the two kinds apart.
+  - The other 21 targets cannot be scored yet; the table gives the field's official numbers and RCV's
+    template for each. `fetch` looks for the references first, so the benchmark completes itself when CASP
+    releases them.
+  - Result (`benchmark/casp17/results/README.md`), mean TM-score of model 1: the 5 targets with a PDB entry
+    (four designed RNAs without a template, one ribozyme) 0.229, as 0.7.6 (median CASP17 group 0.327, Nucleo
+    0.387); the 8 targets with a stand-in reference, all with a template, 0.776 (0.7.6: 0.693; median group
+    0.774, Nucleo 0.914). Paired over the 13: +0.051 (95% interval +0.000 to +0.115), from three targets:
+    R2429 0.44 → 0.80, R2351 0.74 → 0.94, R2318 0.54 → 0.64. R2429 and R2318 are the targets on which the two
+    template rules of this version were found, so their gain is not a blind result.
+  - CASP16 re-run as the untouched check (`benchmark/casp16/runs_v077`): model 1 0.501 as in 0.7.6, best of
+    five 0.527 → 0.530.
+- **Engine 2.6.0: templates in another order** (`templates.rearranged_blocks`,
+  `PredictConfig.template_rearranged`, on). A part of the query that the alignment to a template leaves
+  uncovered is matched to the unused part of the same template in any order, when at least 25 nucleotides
+  align with at least 90% identity. Circularly permuted constructs and domains moved along the chain get the
+  whole template, with the distances between the parts. Before, the second part could only come in as a
+  separate template (another chain of the library): each part was right in itself, but nothing placed them
+  against each other.
+  - Leave-one-out over 300 library chains: fired once, for a true rearranged construct (7LJY against 7JNH:
+    no template → 84% covered); no false block.
+  - In-silico circular permutations of 13 library chains that have a template of the same molecule
+    (`benchmark/template_permuted.py`; cut in a hairpin loop, ends joined by 3–6 A): TM-score of model 1
+    0.378 → 0.680 (+0.302, 95% interval +0.224 to +0.372), best of five 0.421 → 0.698; 12 chains better,
+    none worse, same run time. One chain of 188 nt did not gain (0.169 with and without): its template is
+    found whole, but all models built from it fail the geometry checks, so the kept models are
+    template-free. That is a limit of the model building, not of the search.
+- **Engine 2.6.0: remote relatives aligned by their helices** (`PredictConfig.template_refine`, default
+  `'segments+snap'`; `templates.py`). Two steps: the structure-aware alignment of a relative continues before
+  and after its best segment (`_sw_segments`), and for a template that sequence alone does not prove, a
+  helix whose pairs fall on nucleotides that cannot pair is moved by up to three positions per strand to the
+  register in which the query forms it (`snap_helices`).
+  - Structure library, leave-one-out, 916 chains (`benchmark/template_selection.py`): queries with a template
+    657 → 661; value of the first template 0.428 → 0.431 (+0.002, 95% interval +0.000 to +0.005; 17 better,
+    6 worse). The rule changes the first template of about 3% of the queries.
+  - 3D models of the 25 library chains (40–140 nt) whose first template or alignment the rule changes
+    (`benchmark/template_models.py`): TM-score of model 1 0.429 → 0.478 (+0.048, 95% interval +0.004 to
+    +0.098; 11 better, 3 worse), best of five 0.451 → 0.504. Four of them get a template they did not have.
+    The scope of the second step was chosen on the alignments of these same chains. On the standard 48 chains
+    with a template: 0.605 → 0.607 (+0.002, +0.000 to +0.006; 2 better, none worse).
+  - **Tested and not switched on** (available as `template_refine='all'`): *helix completion*
+    (`complete_helices`) and *release* of residues whose template pair did not come across
+    (`hypothesis(release=True)`, count in `released_residues`). They improve the secondary structure built
+    from a template (916 library chains, F1 against the experimental pairs 0.811 → 0.835; templates below
+    85% identity 0.798 → 0.842) but not the 3D models: 48 chains with a template, model 1 0.605 → 0.602
+    (−0.004, −0.011 to +0.003) with all four steps; where completion acted alone −0.010 (13 chains), release
+    alone −0.033 (2 chains).
+  - **Tested and not switched on:** the register correction for templates found by sequence
+    (`templates.SNAP_SEQUENCE_HITS`). First-template value on 60 such chains −0.004 (17 better, 16 worse),
+    on 33 sequence templates extended by structure −0.012 (3 better, 11 worse); 3D models of 40 affected
+    chains with the correction everywhere 0.569 → 0.576 (+0.007, −0.016 to +0.032; 10 better, 12 worse).
+  - `template_refine=False` and `template_rearranged=False` give engine 2.5.0 exactly (test
+    `test_setting_and_2_5_0_behaviour`; the search results of the library benchmark with both off are
+    byte-identical to those of 0.7.4).
+- **Pseudoknot as contacts** (`--pseudoknots contacts`, `PredictConfig.pseudoknots='contacts'`, off). The
+  crossing helix of the pseudoknot hypothesis asks only that its paired nucleotides are within 12 Å
+  (C1′–C1′), the form in which Nucleo gives base pairs to its network, instead of exact base-pair geometry.
+  **Not switched on: no measurable gain.** 14 library chains for which a crossing helix is proposed
+  (`benchmark/pseudoknot_models.py`, no templates; the proposed helix is in the experiment for 7 of them):
+  model 1 TM-score 0.245 without the hypothesis, 0.249 with contacts (+0.005, 95% interval −0.017 to +0.025;
+  3 better, 3 worse), 0.252 with the base-pair restraints of 0.7.5 (+0.007, −0.015 to +0.027). In the three
+  designed CASP17 RNAs whose pseudoknot the hypothesis finds, the models become as compact as the experiment
+  (radius of gyration 28 → 24 Å; experiment 23 Å) but not more accurate (TM-score 0.23 either way), and the
+  crossing helix itself does not form.
+- Development benchmarks: `benchmark/template_permuted.py` (library chains circularly permuted in silico) and
+  `benchmark/pseudoknot_models.py` (library chains for which a crossing helix is proposed).
+- `tools/doc_screenshots.py`: the screenshots of the documentation (`docs/images`) retaken from the GUI test
+  scenarios, with the regions they show. Seven of the eight pictures were from October 2026 (before the
+  engine selector, the modified-nucleotide editor and this version's theme) and are replaced.
+
+
+### Changed
+- **Structure files open in RCV with a double-click** (installers). Before, only `.rcv` files could be linked
+  to RCV, and only as an option.
+  - Windows Setup: a second task under *File types*, ticked by default, makes RCV the program for `.pdb`,
+    `.cif`, `.mmcif` and `.ent` (the formats RCV reads, `rcv.data.STRUCT_EXT`). Unticking it leaves the files
+    with their present program. RCV is listed under *Open with* for these and for `.zip` (AlphaFold Server
+    results) in either case. Uninstalling removes the entries. The `.rcv` task is unchanged.
+  - Microsoft Store package: the same four file types are declared in the manifest. Windows asks the user
+    which program to use the first time; a Store app cannot take a file type over.
+  - Linux `.deb`/`.rpm`: the desktop entry lists `chemical/x-pdb`, `chemical/x-cif` and `chemical/x-mmcif`, and
+    the package defines these types for systems that do not know them. The file manager offers RCV; the
+    default program stays the user's choice.
+  - macOS: RCV is declared the default program for the four types. **Not done:** a file double-clicked in
+    Finder still starts RCV without opening the file (the window toolkit does not pass the request on;
+    `argv_emulation` is not enabled because it could not be tested here). Drag the file onto the window.
+  - Tests: `tests/test_v077.py` (`TestStructureFileAssociation`). The installers themselves are built by the
+    GitHub workflow and were not built or run for this entry.
+- **Colour by base pairing is the default** (paired, pseudoknot, unpaired) instead of by nucleotide: the fold
+  is visible before anything is clicked. A stored preference that is still the former default is changed once;
+  a scheme the user chose is kept; documents exported as HTML follow. `colors.js` (`DEFAULT_SCHEME`), `app.js`.
+- **Interface theme.** White panels and page instead of the warm gray page behind them; pale blue header strips
+  for panel titles, tabs and the status bar; a navy title band in the colour of the logo; cool ink for text
+  and lines; corners of 4–6 px instead of 6–14 px; cards separated by a line instead of a soft shadow. The
+  start page has no colour wash; its two cards have a header strip and numbered badges in navy. Dark
+  interface: dark blue instead of neutral black. The accent colour and the colours of plots and structures
+  are unchanged. Text on every surface keeps a contrast of at least 4.5:1
+  (`test_text_contrast_of_the_theme`). The same colours in pages exported as HTML.
+- Viewport backgrounds: *Ice blue* and *Navy* replace *Light gray* and *Slate* (translated in the ten
+  languages); a gray chosen before stays as a custom colour.
+
 ## Package 0.7.6 — 2026-11-21 — RCV · RNA Conformation Viewer (engine rnafold3d 2.5.0)
 
 Modified nucleotides in the prediction from sequence: 2D and 3D structures of RNA with m6A, pseudouridine,

@@ -1,0 +1,10 @@
+{
+ "models": 15,
+ "mean_abs_tm_difference": 0.0,
+ "max_abs_tm_difference": 0.0,
+ "per_target_mean_abs": {
+  "R2304": 0.0,
+  "R2305": 0.0,
+  "R2306": 0.0
+ }
+}

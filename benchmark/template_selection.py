@@ -21,6 +21,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src'))
 
+SEARCH = {}          # extra arguments of templates.search (set by --collinear)
 FEATURES = ('pdb', 'chain', 'evalue', 'identity', 'coverage', 'pairs_mapped', 'pairs_compatible', 'template_pairs',
             'found_by', 'resolution', 'method', 'template_length', 'consensus', 'rank_score')
 
@@ -57,21 +58,41 @@ def one(k):
     out = {'query': f"{m['pdb']}_{m['chain']}", 'length': len(q), 'release': m['release'], 'title': m['title'][:60]}
     for label, structure in (('sequence', False), ('structure', True)):
         hits = T.search(q, lib, cutoff=m['release'], exclude=(m['pdb'],), max_hits=8, scan=scan,
-                        structure=structure, profile=profile)
+                        structure=structure, profile=profile, **SEARCH)
         hits = T.rank_templates(q, hits, lib, n=len(hits)) if hits else []
         rows = []
-        for h in hits:
+        truth = {(min(int(x), int(y)), max(int(x), int(y))) for x, y in lib.chain_pairs(k)}
+        for rank, h in enumerate(hits):
             Y = lib.chain_xyz(h['chain_index'])
             aln = [(a, b) for a, b in h['aligned'] if not np.isnan(X[a, 0])]
             tm = tm_aligned(np.array([X[a] for a, _ in aln]), np.array([Y[b] for _, b in aln]), len(q)) if aln else 0.0
-            rows.append({**{f: h.get(f) for f in FEATURES}, 'tm': round(tm, 4)})
+            row = {**{f: h.get(f) for f in FEATURES}, 'tm': round(tm, 4), 'rearranged': h.get('rearranged', 0)}
+            if rank == 0 and structure and truth:
+                # the 2D the engine would build from this template, against the experimental pairs of the query:
+                # as it is (residues that lost their template pair forced unpaired) and with those residues released
+                for name, comp, rel in (('f1', False, False), ('f1_complete', True, False), ('f1_release', False, True),
+                                        ('f1_both', True, True)):
+                    hy = T.hypothesis(q, h, lib, release=rel, complete=comp)
+                    got = {tuple(sorted(p)) for p in hy['pairs']} | {tuple(sorted(p)) for p in hy['restraints']}
+                    tp = len(got & truth)
+                    row[name] = round(2 * tp / (len(got) + len(truth)), 4) if got else 0.0
+                    row[name + '_ppv'] = round(tp / len(got), 4) if got else 0.0
+            rows.append(row)
         out[label] = rows
     return out
 
 
 def cmd_run(a):
     import multiprocessing as mp
+    from rnafold3d import templates as T
     from rnafold3d.templates import load_library
+    if a.collinear:
+        SEARCH['rearranged'] = False
+    for kv in filter(None, (a.set or '').split(',')):     # switches of rnafold3d.templates, e.g. SNAP_HELICES=1
+        k, v = kv.split('=', 1)
+        cur = getattr(T, k)
+        setattr(T, k, bool(int(v)) if isinstance(cur, bool) else type(cur)(v))
+        print(f'templates.{k} = {getattr(T, k)!r}', flush=True)
     lib = load_library()
     ks = [k for k, m in enumerate(lib.meta) if (m['release'] or '') >= a.since and a.min_len <= m['length'] <= a.max_len
           and np.isnan(lib.chain_xyz(k)[:, 0]).mean() < 0.2]
@@ -120,6 +141,8 @@ def main():
     r.add_argument('--max-len', type=int, default=250)
     r.add_argument('--limit', type=int, default=0, help='use about this many queries (evenly spaced)')
     r.add_argument('--workers', type=int, default=14)
+    r.add_argument('--set', default='', help='switches of rnafold3d.templates, NAME=value,... (e.g. SNAP_HELICES=1)')
+    r.add_argument('--collinear', action='store_true', help='search(rearranged=False): as engine 2.5.0')
     r.add_argument('--out', default=str(ROOT / 'benchmark' / 'runs' / 'template_selection' / 'run.json'))
     r.set_defaults(fn=cmd_run)
     p = sub.add_parser('report')

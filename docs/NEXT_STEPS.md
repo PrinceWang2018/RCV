@@ -216,6 +216,11 @@ larger half of the work.
 
 ## 2. Engine accuracy (rnafold3d)
 
+**Waiting on others (added 2026-12-05):** 21 of the 34 CASP17 RNA targets cannot be scored until CASP
+releases the experimental structures; no date is announced. What to do then is listed in
+`docs/CASP17.md`, section 6. Look at https://predictioncenter.org/download_area/CASP17/targets/ from
+mid-December 2026.
+
 Each one is measured on the same two benchmarks as 0.7.4 (`benchmark/template_selection.py`,
 `benchmark/dev_templates.py`) with CASP16 kept as the blind check.
 

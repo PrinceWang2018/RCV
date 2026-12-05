@@ -62,6 +62,20 @@
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
+        <!-- structure files (PDB, mmCIF) open in RCV as well; Windows asks the user once which program to use -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="rcvstructure">
+            <uap:DisplayName>RNA 3D structure</uap:DisplayName>
+            <uap:Logo>Assets\FileIcon.png</uap:Logo>
+            <uap:InfoTip>RNA 3D structure (PDB or mmCIF)</uap:InfoTip>
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="chemical/x-pdb">.pdb</uap:FileType>
+              <uap:FileType ContentType="chemical/x-pdb">.ent</uap:FileType>
+              <uap:FileType ContentType="chemical/x-cif">.cif</uap:FileType>
+              <uap:FileType ContentType="chemical/x-mmcif">.mmcif</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
       </Extensions>
     </Application>
   </Applications>

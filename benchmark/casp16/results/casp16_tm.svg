@@ -10,8 +10,8 @@
 <rect class="bg" width="760" height="538" rx="8"/>
 <text class="t1" x="24" y="32" font-size="17" font-weight="bold">CASP16 RNA targets: TM-score of model 1</text>
 <text class="t2" x="24" y="52" font-size="12.5">Scored with US-align as in CASP16; higher is better.</text>
-<circle class="rcv m" cx="30.0" cy="74.0" r="5.5"><title>RCV 0.7.6</title></circle>
-<text class="t1" x="42" y="78" font-size="12.5">RCV 0.7.6</text>
+<circle class="rcv m" cx="30.0" cy="74.0" r="5.5"><title>RCV 0.7.7</title></circle>
+<text class="t1" x="42" y="78" font-size="12.5">RCV 0.7.7</text>
 <path class="af3 m" d="M123.9 67.5 L130.4 74.0 L123.9 80.5 L117.4 74.0 Z"><title>AlphaFold 3</title></path>
 <text class="t1" x="135.9" y="78" font-size="12.5">AlphaFold 3</text>
 <path class="best m" d="M232.0 67.5 L238.5 79.0 L225.5 79.0 Z"><title>Best CASP16 group</title></path>
@@ -35,75 +35,75 @@
 <line class="span" x1="566.8" x2="696.4" y1="105.0" y2="105.0"/>
 <path class="best m" d="M696.4 98.5 L702.9 110.0 L689.9 110.0 Z"><title>R1263 Best CASP16 group: TM-score 0.93</title></path>
 <path class="af3 m" d="M566.8 98.5 L573.3 105.0 L566.8 111.5 L560.3 105.0 Z"><title>R1263 AlphaFold 3: TM-score 0.66</title></path>
-<circle class="rcv m" cx="696.4" cy="105.0" r="5.5"><title>R1263 RCV 0.7.6 (template 4XWF_A): TM-score 0.93</title></circle>
+<circle class="rcv m" cx="696.4" cy="105.0" r="5.5"><title>R1263 RCV 0.7.7 (template 4XWF_A): TM-score 0.93</title></circle>
 <text class="t1" x="238" y="135.0" font-size="12" text-anchor="end">R1264 · ZTP riboswitch · 64 nt</text>
 <line class="span" x1="553.8" x2="631.1" y1="131.0" y2="131.0"/>
 <path class="best m" d="M631.1 124.5 L637.6 136.0 L624.6 136.0 Z"><title>R1264 Best CASP16 group: TM-score 0.79</title></path>
 <path class="af3 m" d="M553.8 124.5 L560.3 131.0 L553.8 137.5 L547.3 131.0 Z"><title>R1264 AlphaFold 3: TM-score 0.63</title></path>
-<circle class="rcv m" cx="629.2" cy="131.0" r="5.5"><title>R1264 RCV 0.7.6 (template 4XWF_A): TM-score 0.79</title></circle>
+<circle class="rcv m" cx="629.2" cy="131.0" r="5.5"><title>R1264 RCV 0.7.7 (template 4XWF_A): TM-score 0.79</title></circle>
 <text class="t1" x="238" y="161.0" font-size="12" text-anchor="end">R1261 · ZTP riboswitch · 89 nt</text>
 <line class="span" x1="544.7" x2="597.5" y1="157.0" y2="157.0"/>
 <path class="best m" d="M597.5 150.5 L604.0 162.0 L591.0 162.0 Z"><title>R1261 Best CASP16 group: TM-score 0.72</title></path>
 <path class="af3 m" d="M555.3 150.5 L561.8 157.0 L555.3 163.5 L548.8 157.0 Z"><title>R1261 AlphaFold 3: TM-score 0.64</title></path>
-<circle class="rcv m" cx="544.7" cy="157.0" r="5.5"><title>R1261 RCV 0.7.6 (template 5BTP_B): TM-score 0.61</title></circle>
+<circle class="rcv m" cx="544.7" cy="157.0" r="5.5"><title>R1261 RCV 0.7.7 (template 5BTP_B): TM-score 0.61</title></circle>
 <text class="t1" x="238" y="187.0" font-size="12" text-anchor="end">R1203 · HIV-1 RRE stem-loop II · 134 nt</text>
 <line class="span" x1="480.9" x2="594.2" y1="183.0" y2="183.0"/>
 <path class="best m" d="M594.2 176.5 L600.7 188.0 L587.7 188.0 Z"><title>R1203 Best CASP16 group: TM-score 0.72</title></path>
 <path class="af3 m" d="M534.2 176.5 L540.7 183.0 L534.2 189.5 L527.7 183.0 Z"><title>R1203 AlphaFold 3: TM-score 0.59</title></path>
-<circle class="rcv m" cx="480.9" cy="183.0" r="5.5"><title>R1203 RCV 0.7.6 (template 7LYF_A+1I9F_A): TM-score 0.48</title></circle>
+<circle class="rcv m" cx="480.9" cy="183.0" r="5.5"><title>R1203 RCV 0.7.7 (template 7LYF_A+1I9F_A): TM-score 0.48</title></circle>
 <text class="t1" x="238" y="213.0" font-size="12" text-anchor="end">R1271 · tRNA · 77 nt</text>
 <line class="span" x1="477.5" x2="593.7" y1="209.0" y2="209.0"/>
 <path class="best m" d="M593.7 202.5 L600.2 214.0 L587.2 214.0 Z"><title>R1271 Best CASP16 group: TM-score 0.72</title></path>
 <path class="af3 m" d="M542.3 202.5 L548.8 209.0 L542.3 215.5 L535.8 209.0 Z"><title>R1271 AlphaFold 3: TM-score 0.61</title></path>
-<circle class="rcv m" cx="477.5" cy="209.0" r="5.5"><title>R1271 RCV 0.7.6 (template 7LJ3_B): TM-score 0.47</title></circle>
+<circle class="rcv m" cx="477.5" cy="209.0" r="5.5"><title>R1271 RCV 0.7.7 (template 7LJ3_B): TM-score 0.47</title></circle>
 <text class="t1" x="238" y="239.0" font-size="12" text-anchor="end">R1262 · ZTP riboswitch + AICA · 89 nt</text>
 <line class="span" x1="541.8" x2="585.0" y1="235.0" y2="235.0"/>
 <path class="best m" d="M585.0 228.5 L591.5 240.0 L578.5 240.0 Z"><title>R1262 Best CASP16 group: TM-score 0.70</title></path>
 <path class="af3 m" d="M563.4 228.5 L569.9 235.0 L563.4 241.5 L556.9 235.0 Z"><title>R1262 AlphaFold 3: TM-score 0.65</title></path>
-<circle class="rcv m" cx="541.8" cy="235.0" r="5.5"><title>R1262 RCV 0.7.6 (template 5BTP_B): TM-score 0.61</title></circle>
+<circle class="rcv m" cx="541.8" cy="235.0" r="5.5"><title>R1262 RCV 0.7.7 (template 5BTP_B): TM-score 0.61</title></circle>
 <text class="t1" x="238" y="265.0" font-size="12" text-anchor="end">R1211 · CVB3 cloverleaf · 90 nt</text>
 <line class="span" x1="458.8" x2="578.8" y1="261.0" y2="261.0"/>
 <path class="best m" d="M578.8 254.5 L585.3 266.0 L572.3 266.0 Z"><title>R1211 Best CASP16 group: TM-score 0.69</title></path>
 <path class="af3 m" d="M458.8 254.5 L465.3 261.0 L458.8 267.5 L452.3 261.0 Z"><title>R1211 AlphaFold 3: TM-score 0.43</title></path>
-<circle class="rcv m" cx="570.2" cy="261.0" r="5.5"><title>R1211 RCV 0.7.6 (template 8DP3_R): TM-score 0.67</title></circle>
+<circle class="rcv m" cx="570.2" cy="261.0" r="5.5"><title>R1211 RCV 0.7.7 (template 8DP3_R): TM-score 0.67</title></circle>
 <text class="t1" x="238" y="291.0" font-size="12" text-anchor="end">R1221s3 · RNase P substrate · 86 nt</text>
 <line class="span" x1="529.8" x2="563.0" y1="287.0" y2="287.0"/>
 <path class="best m" d="M563.0 280.5 L569.5 292.0 L556.5 292.0 Z"><title>R1221s3 Best CASP16 group: TM-score 0.65</title></path>
 <path class="af3 m" d="M529.8 280.5 L536.3 287.0 L529.8 293.5 L523.3 287.0 Z"><title>R1221s3 AlphaFold 3: TM-score 0.58</title></path>
-<circle class="rcv m" cx="555.3" cy="287.0" r="5.5"><title>R1221s3 RCV 0.7.6 (template 7UO1_C): TM-score 0.64</title></circle>
+<circle class="rcv m" cx="555.3" cy="287.0" r="5.5"><title>R1221s3 RCV 0.7.7 (template 7UO1_C): TM-score 0.64</title></circle>
 <text class="t1" x="238" y="317.0" font-size="12" text-anchor="end">R1224s3 · RNase P substrate · 86 nt</text>
 <line class="span" x1="533.7" x2="561.5" y1="313.0" y2="313.0"/>
 <path class="best m" d="M561.5 306.5 L568.0 318.0 L555.0 318.0 Z"><title>R1224s3 Best CASP16 group: TM-score 0.65</title></path>
 <path class="af3 m" d="M533.7 306.5 L540.2 313.0 L533.7 319.5 L527.2 313.0 Z"><title>R1224s3 AlphaFold 3: TM-score 0.59</title></path>
-<circle class="rcv m" cx="552.9" cy="313.0" r="5.5"><title>R1224s3 RCV 0.7.6 (template 7UO1_C): TM-score 0.63</title></circle>
+<circle class="rcv m" cx="552.9" cy="313.0" r="5.5"><title>R1224s3 RCV 0.7.7 (template 7UO1_C): TM-score 0.63</title></circle>
 <text class="t1" x="238" y="343.0" font-size="12" text-anchor="end">R1293 · translation enhancer motif · 82 nt</text>
 <line class="span" x1="360.4" x2="487.1" y1="339.0" y2="339.0"/>
 <path class="best m" d="M487.1 332.5 L493.6 344.0 L480.6 344.0 Z"><title>R1293 Best CASP16 group: TM-score 0.49</title></path>
 <path class="af3 m" d="M428.6 332.5 L435.1 339.0 L428.6 345.5 L422.1 339.0 Z"><title>R1293 AlphaFold 3: TM-score 0.37</title></path>
-<circle class="rcv m" cx="360.4" cy="339.0" r="5.5"><title>R1293 RCV 0.7.6 (no template): TM-score 0.23</title></circle>
+<circle class="rcv m" cx="360.4" cy="339.0" r="5.5"><title>R1293 RCV 0.7.7 (no template): TM-score 0.23</title></circle>
 <text class="t1" x="238" y="369.0" font-size="12" text-anchor="end">R1212 · Fanzor2 ωRNA · 247 nt</text>
 <line class="span" x1="361.8" x2="423.3" y1="365.0" y2="365.0"/>
 <path class="best m" d="M423.3 358.5 L429.8 370.0 L416.8 370.0 Z"><title>R1212 Best CASP16 group: TM-score 0.36</title></path>
 <path class="af3 m" d="M361.8 358.5 L368.3 365.0 L361.8 371.5 L355.3 365.0 Z"><title>R1212 AlphaFold 3: TM-score 0.23</title></path>
-<circle class="rcv m" cx="367.6" cy="365.0" r="5.5"><title>R1212 RCV 0.7.6 (no template): TM-score 0.24</title></circle>
+<circle class="rcv m" cx="367.6" cy="365.0" r="5.5"><title>R1212 RCV 0.7.7 (no template): TM-score 0.24</title></circle>
 <text class="t1" x="238" y="395.0" font-size="12" text-anchor="end">R1205 · xrRNA · 59 nt</text>
 <line class="span" x1="383.4" x2="422.8" y1="391.0" y2="391.0"/>
 <path class="best m" d="M422.8 384.5 L429.3 396.0 L416.3 396.0 Z"><title>R1205 Best CASP16 group: TM-score 0.36</title></path>
 <path class="af3 m" d="M414.2 384.5 L420.7 391.0 L414.2 397.5 L407.7 391.0 Z"><title>R1205 AlphaFold 3: TM-score 0.34</title></path>
-<circle class="rcv m" cx="383.4" cy="391.0" r="5.5"><title>R1205 RCV 0.7.6 (no template): TM-score 0.28</title></circle>
+<circle class="rcv m" cx="383.4" cy="391.0" r="5.5"><title>R1205 RCV 0.7.7 (no template): TM-score 0.28</title></circle>
 <text class="t1" x="238" y="421.0" font-size="12" text-anchor="end">R1296 · HIV-1 RRE stem-loop II · 72 nt</text>
 <line class="span" x1="398.3" x2="421.8" y1="417.0" y2="417.0"/>
 <path class="best m" d="M421.8 410.5 L428.3 422.0 L415.3 422.0 Z"><title>R1296 Best CASP16 group: TM-score 0.36</title></path>
 <path class="af3 m" d="M420.4 410.5 L426.9 417.0 L420.4 423.5 L413.9 417.0 Z"><title>R1296 AlphaFold 3: TM-score 0.35</title></path>
-<circle class="rcv m" cx="398.3" cy="417.0" r="5.5"><title>R1296 RCV 0.7.6 (no template): TM-score 0.31</title></circle>
+<circle class="rcv m" cx="398.3" cy="417.0" r="5.5"><title>R1296 RCV 0.7.7 (no template): TM-score 0.31</title></circle>
 <text class="t1" x="238" y="447.0" font-size="12" text-anchor="end">R1288 · SAMURI ribozyme · 58 nt</text>
 <line class="span" x1="368.6" x2="415.1" y1="443.0" y2="443.0"/>
 <path class="best m" d="M415.1 436.5 L421.6 448.0 L408.6 448.0 Z"><title>R1288 Best CASP16 group: TM-score 0.34</title></path>
 <path class="af3 m" d="M368.6 436.5 L375.1 443.0 L368.6 449.5 L362.1 443.0 Z"><title>R1288 AlphaFold 3: TM-score 0.25</title></path>
-<circle class="rcv m" cx="385.4" cy="443.0" r="5.5"><title>R1288 RCV 0.7.6 (no template): TM-score 0.28</title></circle>
+<circle class="rcv m" cx="385.4" cy="443.0" r="5.5"><title>R1288 RCV 0.7.7 (no template): TM-score 0.28</title></circle>
 <text class="t1" x="238" y="473.0" font-size="12" text-anchor="end">R1209 · HIV-1 RRE stem-loop II · 72 nt</text>
 <line class="span" x1="372.9" x2="413.2" y1="469.0" y2="469.0"/>
 <path class="best m" d="M413.2 462.5 L419.7 474.0 L406.7 474.0 Z"><title>R1209 Best CASP16 group: TM-score 0.34</title></path>
 <path class="af3 m" d="M372.9 462.5 L379.4 469.0 L372.9 475.5 L366.4 469.0 Z"><title>R1209 AlphaFold 3: TM-score 0.26</title></path>
-<circle class="rcv m" cx="412.7" cy="469.0" r="5.5"><title>R1209 RCV 0.7.6 (no template): TM-score 0.34</title></circle>
+<circle class="rcv m" cx="412.7" cy="469.0" r="5.5"><title>R1209 RCV 0.7.7 (no template): TM-score 0.34</title></circle>
 </svg>

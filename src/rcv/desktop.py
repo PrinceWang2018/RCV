@@ -174,7 +174,7 @@ def run_webview(url, state, on_closed):
     import webview
     bridge = Bridge(state)
     window = webview.create_window(APP_NAME, url, js_api=bridge, width=1560, height=980, min_size=(1000, 660),
-                                   background_color='#f3f2ee', text_select=True)
+                                   background_color='#ffffff', text_select=True)
     bridge._window = window
     state.shell = 'webview'
     window.events.closed += on_closed
