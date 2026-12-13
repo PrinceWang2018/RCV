@@ -1883,6 +1883,20 @@
   "suboptimal with probing data": "プロービングデータを用いた準最適",
   "consensus of your alignment": "アラインメントのコンセンサス",
   "with a pseudoknot": "シュードノットあり",
-  "Z-RNA form of {0} ({1})": "{0} の Z-RNA 型（{1}）"
+  "Z-RNA form of {0} ({1})": "{0} の Z-RNA 型（{1}）",
+  "RNA–protein docking": "RNA–タンパク質ドッキング",
+  "RNA–protein docking (experimental)…": "RNA–タンパク質ドッキング（実験的）…",
+  "Docking needs the local RCV engine.": "ドッキングにはローカルの RCV エンジンが必要です。",
+  "Open or predict an RNA first.": "まず RNA を開くか予測してください。",
+  "Reliability (predicted lDDT)": "信頼度（予測 lDDT）",
+  "Reliability: how much of this model to trust": "信頼度：このモデルのどこを信用できるか",
+  "Colour 3D by reliability": "信頼度で 3D を色付け",
+  "Loops and free ends": "ループと自由末端",
+  "Start the docking": "ドッキングを開始",
+  "Choose a protein structure…": "タンパク質構造を選択…",
+  "Which conformation the protein binds": "タンパク質が結合する立体配座",
+  "Footprint on the sequence": "配列上のフットプリント",
+  "Does the protein make this RNA more defined?": "タンパク質はこの RNA をより定まったものにするか？",
+  "Poses of that conformation": "その立体配座のポーズ"
  }
 }

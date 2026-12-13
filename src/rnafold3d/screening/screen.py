@@ -5,11 +5,10 @@ what a conformational switch asks for is the *difference* between two pockets of
 
     selectivity = score(B) − score(A)
 
-positive when the compound fits A better, which is what stabilises A and blocks the transition to B. The
-number is a **ranking**, not an affinity, and not a probability that anything will happen at the bench: it
-picks a few hundred compounds out of a hundred thousand to try. Two compounds with the same selectivity are
-ranked by the worse of their two scores, because a compound that binds neither state selectively is of no
-use — that is `sort_key` below, and it is the order every list in RCV shows.
+A positive value ranks the compound as a better fit to A. Experiment is needed to establish whether it
+stabilises either state. For a matched site, A's box follows the lining nucleotides into B. Each receptor
+scores the retained poses from both searches, and the reported pose uses that state's input coordinates.
+Two compounds with the same selectivity are ranked by the worse of their two scores.
 
 What the score cannot see, and what the caller has to keep in view:
 
@@ -19,8 +18,7 @@ What the score cannot see, and what the caller has to keep in view:
 * `strain` is the compound's own internal cost in the kept pose. A good score with a high strain is a pose
   holding the compound in a shape it would not take by itself; the table shows it for that reason.
 * A compound that cannot be placed at all (too big for the box, no pose found) gets `None` for that state,
-  and is reported rather than dropped: a compound that fits A and *cannot* be placed in B at all is the
-  strongest selectivity there is, and is also the most likely to be an artefact of a too-small box.
+  and is reported without a selectivity value. Such rows sort after compounds scored in both states.
 
 The weights of the scoring function are the ones measured in `docs/SCREENING_STATUS.md`, and under the
 plan's rule they may only ever be tuned against the enrichment benchmark, never against the selectivity
@@ -36,6 +34,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from ..geomutil import kabsch
 from . import dock as D
 from . import grid as G
 from . import score as S
@@ -60,6 +59,10 @@ class Site:
     residues: tuple = ()
     cropped: bool = False       # the pocket was wider than MAX_SIZE and only its centre is screened
 
+    # For a site transferred from A to B, xyz_b = xyz_a @ rotation.T + translation.
+    # The docking boxes share A's axes. Public centres and ligand poses use each input's axes.
+    from_a: tuple | None = field(default=None, repr=False, compare=False)
+
     def __post_init__(self):
         if self.size > MAX_SIZE:
             self.size, self.cropped = MAX_SIZE, True
@@ -81,9 +84,58 @@ class Site:
         return cls(centre=tuple((lo + hi) / 2), size=float((hi - lo).max()) + 2 * pad, label=label,
                    residues=tuple(residues))
 
+    def fixed_partner(self):
+        """Use the same box in the common input coordinate frame for a paired search."""
+        return Site(self.centre, self.size, 'the same box', cropped=self.cropped,
+                    from_a=(np.eye(3), np.zeros(3)))
+
+    def follow(self, anchors_a, anchors_b, residues):
+        """Carry this search box with its lining atoms, including its offset from their centroid."""
+        a, b = np.asarray(anchors_a, float), np.asarray(anchors_b, float)
+        if a.shape != b.shape or not len(a):
+            raise ValueError('the pocket has no corresponding set of lining atoms in both states')
+        if np.array_equal(a, b):
+            rotation, translation = np.eye(3), np.zeros(3)
+        elif min(np.linalg.matrix_rank(x - x.mean(0)) for x in (a, b)) < 2:
+            # Too few independent anchors to determine an orientation.
+            rotation, translation = np.eye(3), b.mean(0) - a.mean(0)
+        else:
+            rotation, translation = kabsch(a, b)
+        centre = np.asarray(self.centre) @ rotation.T + translation
+        return Site(tuple(centre), self.size, 'the same nucleotides', tuple(residues),
+                    self.cropped, (rotation, translation))
+
     def as_dict(self):
-        return {'centre': [round(float(c), 2) for c in self.centre], 'size': round(float(self.size), 1),
-                'label': self.label, 'residues': list(self.residues), 'cropped': bool(self.cropped)}
+        result = {'centre': [round(float(c), 2) for c in self.centre], 'size': round(float(self.size), 1),
+                  'label': self.label, 'residues': list(self.residues), 'cropped': bool(self.cropped)}
+        if self.from_a is not None:
+            result['axes'] = self.from_a[0].T.tolist()  # grid x, y, z directions in this input's coordinates
+        return result
+
+
+def match_pdb_site(site, rec_a, rec_b):
+    """Match pocket atoms across PDB inputs even when rows or residues are missing or reordered."""
+    ids_a, ids_b = rec_a.residue_keys, rec_b.residue_keys
+    # Renumbered copies of one complete chain still have a residue-by-residue correspondence.
+    # Prefer PDB IDs for differing sequences, missing residues, or reordered records.
+    if set(ids_a) != set(ids_b) and len(ids_a) == len(ids_b):
+        names_a = [rec_a.resname[i] for i in np.unique(rec_a.residue, return_index=True)[1]]
+        names_b = [rec_b.resname[i] for i in np.unique(rec_b.residue, return_index=True)[1]]
+        if names_a == names_b and all(len({chain for chain, num in ids}) == 1 for ids in (ids_a, ids_b)):
+            ids_b = ids_a
+    keys_b = {(ids_b[r], name, resname): i for i, (r, name, resname)
+              in enumerate(zip(rec_b.residue, rec_b.name, rec_b.resname))}
+    source, target = [], []
+    for i in np.flatnonzero(np.isin(rec_a.residue, site.residues)):
+        key = (ids_a[rec_a.residue[i]], rec_a.name[i], rec_a.resname[i])
+        j = keys_b.get(key)
+        if j is not None:
+            source.append(i)
+            target.append(j)
+    if not target:
+        raise ValueError('no matching PDB pocket atoms in state B; use corresponding chain and residue IDs '
+                         'or select independent sites with --own-pocket')
+    return site.follow(rec_a.xyz[source], rec_b.xyz[target], np.unique(rec_b.residue[target]).tolist())
 
 
 @dataclass
@@ -167,6 +219,7 @@ class Screen:
         self.weights = dict(S.WEIGHTS, **(weights or {}))
         self.spacing = float(spacing)
         self.grid = {}
+        self.search_rec = dict(self.rec)
 
     @property
     def states(self):
@@ -176,7 +229,12 @@ class Screen:
         """Build the grid of every state (seconds, and the memory the screen then holds)."""
         for k in self.states:
             if k not in self.grid:
-                self.grid[k] = G.Grid.for_pocket(self.rec[k], centre=self.site[k].centre,
+                centre = self.site[k].centre
+                if k == 'b' and self.site[k].from_a is not None:
+                    rotation, translation = self.site[k].from_a
+                    self.search_rec[k] = self.rec[k].with_coordinates((self.rec[k].xyz - translation) @ rotation)
+                    centre = self.site['a'].centre
+                self.grid[k] = G.Grid.for_pocket(self.search_rec[k], centre=centre,
                                                  size=self.site[k].size, spacing=self.spacing)
         return self
 
@@ -198,19 +256,38 @@ class Screen:
             row.error = f'{len(mol)} atoms: too big for a small-molecule screen'
             return row
         self.prepare()
+        paired = 'b' in self.states and self.site['b'].from_a is not None
+        searches = {}
         for k in self.states:
             try:
-                poses = D.dock(mol, self.grid[k], receptor=self.rec[k], weights=self.weights,
-                               exhaustiveness=self.exhaustiveness, seed=self.seed, n_poses=self.n_poses)
+                docker = D.Docker(mol, self.grid[k], self.weights)
+                poses = docker.run(self.exhaustiveness, self.seed, self.n_poses, self.search_rec[k],
+                                   inside_only=paired)
+                searches[k] = docker, poses
             except Exception as err:                       # noqa: BLE001 - one compound must not stop a run
                 row.error = f'{type(err).__name__}: {err}'
+        for k, (docker, poses) in searches.items():
+            value, xyz = (poses[0].score, poses[0].xyz) if poses else (math.inf, None)
+            other = 'b' if k == 'a' else 'a'
+            if paired and other in searches:
+                # Both searches use the same physical box. Test the other state's retained poses here too.
+                for pose in searches[other][1]:
+                    try:
+                        exact = docker.exact_score(pose.xyz, self.search_rec[k])
+                    except Exception as err:               # preserve a successful local search
+                        row.error = f'{type(err).__name__}: {err}'
+                        continue
+                    if exact < value:
+                        value, xyz = exact, pose.xyz
+            if xyz is None:
                 continue
-            if not poses:
-                continue
-            setattr(row, f'score_{k}', float(poses[0].score))
-            setattr(row, f'strain_{k}', float(S.strain(poses[0].xyz, mol)))
+            setattr(row, f'score_{k}', float(value))
+            setattr(row, f'strain_{k}', float(S.strain(xyz, mol)))
             if keep_poses:
-                row.poses[k] = poses[0].xyz.tolist()
+                if paired and k == 'b':
+                    rotation, translation = self.site[k].from_a
+                    xyz = xyz @ rotation.T + translation
+                row.poses[k] = xyz.tolist()
         if row.score_a is None and row.score_b is None and not row.error:
             row.error = 'no pose fits the box'
         row.seconds = time.time() - t0

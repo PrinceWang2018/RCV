@@ -434,14 +434,18 @@ def _loop_score(model, L, prior):
     return 30.0 * float(np.sum(ov ** 2)) + 2.0 * len(ov) + 40.0 * severe, e_tor, int(len(ov))
 
 
-def relax_loop(model, L, rng, prior, steps=150, sigma=20.0, tol=0.03, close_at='p'):
-    """Monte Carlo in loop torsion space with CCD re-closure after every move."""
+def relax_loop(model, L, rng, prior, steps=150, sigma=20.0, tol=0.03, close_at='p', extra=None):
+    """Monte Carlo in loop torsion space with CCD re-closure after every move.
+
+    extra: optional callable giving a score of the whole model that the moves must respect as well (the template
+    restraints of a template model: without it the loop is relaxed by its clashes and torsions alone and leaves
+    the shape the template gave it)."""
     frozen = {(L.b, 'beta'), (L.b, 'gamma')} if close_at == 'p' else set()
     free = [(r, nm) for r, nm in loop_torsion_residues(L) if (r, nm) not in frozen and nm != 'chi'
             and not (close_at == 'p' and r == L.b and nm != 'alpha')]
     tor0, puck0 = model.tor.copy(), model.puck.copy()
     cl, et, n_cl = _loop_score(model, L, prior)
-    cur = cl + et
+    cur = cl + et + (float(extra()) if extra is not None else 0.0)
     best = (cur, tor0.copy(), n_cl)
     for step in range(steps):
         T = 3.0 * (0.2 / 3.0) ** (step / max(1, steps - 1))
@@ -454,7 +458,7 @@ def relax_loop(model, L, rng, prior, steps=150, sigma=20.0, tol=0.03, close_at='
         saved = model.tor.copy()
         gap = _apply(model, L, tor, model.puck)
         cl, et, n_cl = _loop_score(model, L, prior)
-        new = cl + et + 100.0 * gap
+        new = cl + et + 100.0 * gap + (float(extra()) if extra is not None else 0.0)
         if new <= cur or rng.random() < math.exp(-(new - cur) / T):
             cur = new
             if new < best[0]:
@@ -580,12 +584,15 @@ def _rotate_base(model, m, base_ids, k, delta):
     model.tor[m, _T['chi']] = (model.tor[m, _T['chi']] + delta + 180) % 360 - 180
 
 
-def final_relief(model, rng, prior, relax_steps=120):
+def final_relief(model, rng, prior, relax_steps=120, extra=None):
     """Post-closure clash relief with every atom present.
 
     Only moves that cannot break other loops are used: closure loops are relaxed with CCD
     re-closure, tail torsions are rotated (tails are chain ends), and loop glycosidic angles
     are re-chosen. Tree-linker backbone torsions are not touched here (they carry stems).
+
+    extra: optional callable, a score of the whole model added to the score of the loop and tail moves (the
+    template restraints of a template model, so that the relief does not undo the fit to the template).
     """
     report = {'relaxed_loops': 0, 'tail_steps': 0}
     for L in model.linkers:
@@ -594,7 +601,7 @@ def final_relief(model, rng, prior, relax_steps=120):
         n_cl, _ = _loop_clashes(model, L)
         if n_cl:
             close_at = getattr(L, 'close_at', 'p' if L.n >= 1 else 'c5')
-            relax_loop(model, L, rng, prior, steps=relax_steps, close_at=close_at)
+            relax_loop(model, L, rng, prior, steps=relax_steps, close_at=close_at, extra=extra)
             report['relaxed_loops'] += 1
     tails = [L for L in model.linkers if L.kind in ('tail5', 'tail3')]
     for L in tails:
@@ -607,7 +614,7 @@ def final_relief(model, rng, prior, relax_steps=120):
         def tail_score():
             _, _, ov = model.atom_clashes(subset=sub)
             e = sum(float(prior(model.dofs[k].name, model.tor[model.dofs[k].res, TOR[model.dofs[k].name]])) for k in ks)
-            return 30.0 * float(np.sum(ov ** 2)) + 2.0 * len(ov) + e
+            return 30.0 * float(np.sum(ov ** 2)) + 2.0 * len(ov) + e + (float(extra()) if extra is not None else 0.0)
         cur = tail_score()
         for step in range(200):
             k = ks[rng.integers(len(ks))]
@@ -626,14 +633,20 @@ def final_relief(model, rng, prior, relax_steps=120):
     return report
 
 
-def finish_closure(model, L, rng, prior, tol=0.03, **fallback):
+def finish_closure(model, L, rng, prior, tol=0.03, keep_closed=False, **fallback):
     """Close an explicit (already sampled) loop exactly with CCD from its current torsions;
     fall back to regrowth (close_linker, with `fallback` as its keyword arguments: e.g. a restrained closure that
     starts from the current torsions for a loop holding a pseudoknot strand or a fragment) if CCD does not
-    converge or leaves severe clashes."""
+    converge or leaves severe clashes. `relax_extra` among them is not for close_linker: it is the extra score
+    of the relaxation tried before (relax_loop).
+
+    keep_closed: when CCD closes the loop but close contacts stay, and growing it again fails (a loop that only
+    just spans its two ends has no other conformation), keep the closed loop with its contacts; the later steps
+    (relief, Cartesian refinement, validation) deal with them or reject the model."""
     close_at = getattr(L, 'close_at', 'p')
     frozen = {(L.b, 'beta'), (L.b, 'gamma')} if close_at == 'p' else set()
     start_cb = model.chainbreak(L)
+    strained = None
     ok, rmsd, tor = ccd_close(model, L, model.tor, model.puck, tol=tol, close_at=close_at, frozen=frozen)
     report = {'a': L.a + 1, 'b': L.b + 1, 'n': L.n, 'kind': L.kind,
               'closure_point': "O3'-P" if close_at == 'p' else "O5'-C5'",
@@ -649,7 +662,7 @@ def finish_closure(model, L, rng, prior, tol=0.03, **fallback):
             report.update({'closed': True, 'method': 'ccd_from_search', 'gap_rmsd': round(gap, 4), 'clashes': n_cl,
                            'torsion_energy': round(e_tor, 2), 'relaxed': False})
             return report
-        relax_loop(model, L, rng, prior, steps=120, tol=tol, close_at=close_at)
+        relax_loop(model, L, rng, prior, steps=120, tol=tol, close_at=close_at, extra=fallback.get('relax_extra'))
         gap = _apply(model, L, model.tor, model.puck)
         i, j, ov = model.atom_clashes(cutoff=2.2, polar_cutoff=2.2, subset=subset)
         if len(ov) == 0:
@@ -657,9 +670,181 @@ def finish_closure(model, L, rng, prior, tol=0.03, **fallback):
             report.update({'closed': True, 'method': 'ccd_from_search+relax', 'gap_rmsd': round(gap, 4),
                            'clashes': n_cl, 'torsion_energy': round(e_tor, 2), 'relaxed': True})
             return report
+        if keep_closed:
+            strained = (model.tor.copy(), model.puck.copy(), int(len(ov)))
         model.tor[:], model.puck[:] = saved
         _apply(model, L, model.tor, model.puck)
-    rep = close_linker(model, L, rng, prior, **fallback)
+    rep = close_linker(model, L, rng, prior, **{k: v for k, v in fallback.items() if k != 'relax_extra'})
     rep['method'] = 'restrained' if rep.get('method') == 'template' else 'regrow'
     rep['chainbreak_before_A'] = report['chainbreak_before_A']
+    if not rep.get('closed') and strained is not None:
+        gap = _apply(model, L, strained[0], strained[1])
+        model.present[model.never] = False
+        _, e_tor, n_cl = _loop_score(model, L, prior)
+        report.update({'closed': True, 'method': 'ccd_from_search+contacts', 'gap_rmsd': round(gap, 4),
+                       'clashes': n_cl, 'close_contacts': strained[2], 'torsion_energy': round(e_tor, 2),
+                       'relaxed': True})
+        return report
     return rep
+
+
+_METRIC_ATOMS = ('P', "C4'", "C1'")
+_METRIC_CELLS = 4_000_000           # torsions x atoms of the displacement metric of joint_close (about 100 MB)
+
+
+def loop_gap(model, L):
+    """By how much the explicit loop L misses closure: (gap, end, target). `end` are the three atoms at the end of
+    the chain built from residue a through the loop, `target` the positions that residue b asks for (3 x 3 each);
+    gap = (end - target) as 9 numbers (A)."""
+    close_at = getattr(L, 'close_at', 'p')
+    chain, _ = _mainchain(model, L, model.tor, model.puck, close_at)
+    end = np.asarray(chain[-3:], float)
+    target = np.asarray(_targets(model, L, model.tor, close_at), float)
+    return (end - target).ravel(), end, target
+
+
+def _superposed_rms(a, b):
+    a, b = a - a.mean(0), b - b.mean(0)
+    u, _, vt = np.linalg.svd(a.T @ b)
+    rot = u @ np.diag([1.0, 1.0, float(np.sign(np.linalg.det(u @ vt)))]) @ vt
+    return float(np.sqrt(np.mean(np.sum((a @ rot - b) ** 2, axis=1))))
+
+
+def joint_close(model, loops=None, tol=0.02, open_above=0.03, max_iter=40, max_turn=20.0, max_shift=0.5,
+                shift_unit=0.3, turn_unit=15.0):
+    """Close the explicit loops that their own torsions cannot close, by the smallest motion of the rest of the chain.
+
+    A template can ask for two helix ends at a distance that the loop between them only just spans, or does not
+    span. The search then leaves that loop with a gap, and neither CCD on the loop nor growing it again closes it.
+    Here every torsion that moves one end of such a loop against the other takes part (the loop's own torsions and
+    the torsions elsewhere along the chain), together with the own torsions of every other loop that these open in
+    turn. The conditions are the 9 gap coordinates of each of those loops. Each Gauss-Newton step is the one of
+    least cost; the cost is the mean squared displacement of the atoms P, C4' and C1' (rigid motion of the whole
+    molecule removed) in units of `shift_unit` (A), plus the squared turns in units of `turn_unit` (degrees).
+
+    loops: the loops known not to close (default: every explicit loop with a gap above `open_above`). A loop that
+    was never built (its growth failed) first gets what its own torsions can do (CCD from the current torsions).
+    All loops must be explicit. Returns a report; if the loops do not all close, the model is put back as it was."""
+    active = [L for L in model.loop_linkers if L.id in model.active_loops]
+    before = (model.xyz.copy(), model.tor.copy(), model.present.copy())
+    for L in active:                              # a failed regrowth marks the atoms of its loop absent
+        if loops is not None and any(L.id == x.id for x in loops) and not model.present[L.atoms].all():
+            close_at = getattr(L, 'close_at', 'p')
+            frozen = {(L.b, 'beta'), (L.b, 'gamma')} if close_at == 'p' else set()
+            model.tor[:] = ccd_close(model, L, model.tor, model.puck, close_at=close_at, frozen=frozen)[2]
+        model._build_linker(L)
+    model.present[model.never] = False
+
+    def size(g):
+        return math.sqrt(float(g @ g) / 3.0)
+    gaps = {L.id: size(loop_gap(model, L)[0]) for L in active}
+    bad = {L.id for L in loops} if loops is not None else {lid for lid, g in gaps.items() if g > open_above}
+    bad &= set(gaps)
+    report = {'open_loops': len(bad), 'gap_before_A': round(max([gaps[lid] for lid in bad] or [0.0]), 3),
+              'iterations': 0}
+    if not bad:
+        report['closed'] = True
+        return report
+    cand = [k for k in model.active_dofs if model.dofs[k].name != 'chi']
+    ks = {k for k in cand if any(x.id in bad for x in model.dof_loops.get(k, ()))}
+    cons = {x.id: x for k in ks for x in model.dof_loops[k]}
+    if not any(model.dofs[k].linker not in cons for k in ks):
+        report['closed'] = False                  # only the own torsions of the loop: nothing else can give way
+        model.xyz[:], model.tor[:], model.present[:] = before
+        return report
+    ks = sorted(ks | {k for k in cand if model.dofs[k].linker in cons})
+    dofs = [model.dofs[k] for k in ks]
+    K = len(ks)
+    order = sorted(cons)
+    row = {lid: 9 * c for c, lid in enumerate(order)}
+    # which end of a loop a torsion carries: +1 the built end (the loop's own torsion, or the side of residue a),
+    # -1 the target (the side of residue b)
+    carries = []
+    for c, k in enumerate(ks):
+        ms = model._moved_sets[k]
+        for x in model.dof_loops.get(k, ()):
+            own = dofs[c].linker == x.id
+            carries.append((c, x.id, 1.0 if own or model.idx[(x.a, "C4'")] in ms else -1.0))
+    iu = np.array([d.u for d in dofs])
+    iv = np.array([d.v for d in dofs])
+    sel = np.where(model.present & np.isin(np.asarray(model.atom_name), _METRIC_ATOMS))[0]
+    sel = sel[::max(1, -(-K * len(sel) // _METRIC_CELLS))]      # a very long chain: fewer atoms, bounded memory
+    n = len(sel)
+    col = np.full(model.n_atoms, -1)
+    col[sel] = np.arange(n)
+    moved = []                                    # per torsion: which of the metric atoms it moves
+    for d in dofs:
+        m = col[d.moved] if len(d.moved) else np.zeros(0, int)
+        moved.append(m[m >= 0])
+    report.update(loops=len(order), torsions=K)
+
+    def state():
+        g, e, t = zip(*(loop_gap(model, cons[lid]) for lid in order))
+        return np.concatenate(g), dict(zip(order, e)), dict(zip(order, t))
+
+    def worst(r):
+        return float(np.sqrt(np.max(np.sum(r.reshape(-1, 9) ** 2, axis=1)) / 3.0))
+    start = (model.xyz.copy(), model.tor.copy())
+    R, E, T = state()
+    turned = np.zeros(K)
+    rad = math.radians(1.0)
+    for it in range(max_iter):
+        if worst(R) <= tol:
+            break
+        x = model.xyz
+        ax = x[iv] - x[iu]
+        ax /= np.linalg.norm(ax, axis=1)[:, None]
+        piv = x[iv]
+        J = np.zeros((len(R), K))
+        for c, lid, sign in carries:
+            pts = E[lid] if sign > 0 else T[lid]
+            J[row[lid]:row[lid] + 9, c] = sign * rad * np.cross(ax[c], pts - piv[c]).ravel()
+        X = x[sel]
+        G = np.zeros((K, n, 3))
+        for c, m in enumerate(moved):
+            if len(m):
+                G[c, m] = rad * np.cross(ax[c], X[m] - piv[c])
+        G = G.reshape(K, 3 * n)
+        Xc = X - X.mean(0)
+        rigid = np.zeros((n, 3, 6))
+        for q in range(3):
+            unit = np.zeros(3)
+            unit[q] = 1.0
+            rigid[:, q, q] = 1.0
+            rigid[:, :, 3 + q] = np.cross(unit, Xc)
+        Q, _ = np.linalg.qr(rigid.reshape(3 * n, 6))
+        G -= (G @ Q) @ Q.T
+        M = G @ G.T
+        W = np.linalg.solve(M / (n * shift_unit ** 2) + np.eye(K) / turn_unit ** 2, J.T)
+        A = J @ W
+        A += 1e-8 * (np.trace(A) / len(A) + 1e-12) * np.eye(len(A))
+        try:
+            step = -W @ np.linalg.solve(A, R)
+        except np.linalg.LinAlgError:
+            step = -W @ np.linalg.lstsq(A, R, rcond=None)[0]
+        shift = math.sqrt(max(0.0, float(step @ M @ step)) / n)
+        step *= min(1.0, max_turn / (float(np.max(np.abs(step))) + 1e-12), max_shift / (shift + 1e-12))
+        old = (model.xyz.copy(), model.tor.copy())
+        for _ in range(5):
+            for c, k in enumerate(ks):
+                if abs(step[c]) > 1e-7:
+                    model.rotate(k, float(step[c]))
+            R2, E2, T2 = state()
+            if float(R2 @ R2) < float(R @ R):
+                R, E, T = R2, E2, T2
+                turned += step
+                break
+            model.xyz[:], model.tor[:] = old
+            step *= 0.5
+        else:
+            break
+        report['iterations'] = it + 1
+    model.present[model.never] = False
+    report['gap_after_A'] = round(worst(R), 4)
+    report['closed'] = bool(worst(R) <= tol)
+    if not report['closed']:
+        model.xyz[:], model.tor[:], model.present[:] = before
+        return report
+    report['largest_turn_deg'] = round(float(np.max(np.abs(turned))), 1)
+    report['moved_rms_A'] = round(_superposed_rms(start[0][sel], model.xyz[sel]), 3)
+    return report

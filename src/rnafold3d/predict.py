@@ -31,12 +31,12 @@ from . import __version__ as PACKAGE_VERSION
 from .annotate import check_dotbracket, dotbracket_to_pairs, nested_subset, pairs_to_dotbracket
 from .checks import validate_model
 from .fold import FoldModel
-from .loops import TorsionPrior, close_linker, final_relief, finish_closure
-from .search import Scorer, ScoreWeights, AnnealConfig, anneal, fit_restraints, relax_modified
+from .loops import TorsionPrior, close_linker, final_relief, finish_closure, joint_close
+from .search import Scorer, ScoreWeights, AnnealConfig, anneal, fit_restraints, place_on_template, relax_modified
 from .structure_io import write_pdb, write_mmcif
 
 ENGINE = 'rnafold3d-v2-foldtree'
-ENGINE_VERSION = '2.6.0'
+ENGINE_VERSION = '2.7.0'
 KCAL_TO_KT_37C = 1.0 / (0.0019872 * 310.15)
 
 
@@ -49,6 +49,13 @@ class PredictConfig:
     mfe_share: float = 0.6           # fraction of trajectories for the MFE hypothesis
     temperature: float = 37.0
     closure_attempts: int = 24
+    closure_rescue: bool = True      # a template model whose loop cannot be closed: the rest of the chain gives way
+                                     # by the smallest motion (loops.joint_close) instead of the model being dropped
+    template_loops: str = 'keep'     # the end of a template trajectory (final closure and clash relief of loops and
+                                     # chain ends): 'keep' = under the template restraints, from the shape the
+                                     # search gave; 'regrow' = by clashes and torsions alone, a loop with close
+                                     # contacts grown again from the loop library (up to 2.6.0: this undid the fit
+                                     # to the template in large RNAs, docs/NUCLEO.md 5.7)
     cluster_rmsd: float = 0.0        # 0 -> automatic, 0.15 * Rg0 clamped to [2, 6] A
     short_loop_max: int = 4          # closure loops up to this length are explicit from the start
     pseudoknot_restraints: bool = False  # EXPERIMENTAL: crossing pairs of a user 2D -> distance restraints
@@ -78,6 +85,51 @@ class PredictConfig:
                                       # 'snap' (helix registers of remote homologs). Tested and off: 'complete'
                                       # (template helices completed), 'release' (residues that lost their template
                                       # pair fold by the query's energy). True or 'all': all four; False or 'off': 2.5.0
+    template_models: tuple = ()      # files with a 3D model of this sequence from another program (a deep-learning
+                                     # predictor, a homology model): each is a template hypothesis, before the library
+                                     # templates (extmodel.py, 2.7.0)
+    template_tree: bool = True       # 2.7.0: the kinematic tree of a template trajectory keeps the helices the
+                                     # template places joined to each other and opens a multiloop next to a helix
+                                     # without a template (fold.FoldModel known=). Otherwise two parts of a template
+                                     # can be joined only through helices that have none, which the fit then bends
+                                     # onto each other (9LEL: 27 of 28 template trajectories lost). Where both
+                                     # rules open the same linkers the tree is unchanged. False: the tree of 2.6.0,
+                                     # a multiloop always opened at its longest linker
+    template_placement: str = 'rescue'   # the first fit of a template trajectory moves every torsion at once; when it
+                                     # ends more than template_placement_above A (RMS) from the template restraints,
+                                     # the helices are placed one after the other along the tree and the fit is
+                                     # repeated (search.place_on_template). 'always': every template trajectory
+                                     # starts that way; 'off': the fit alone, as up to 2.6.0
+    template_placement_above: float = 10.0   # A. Fits that work end at 1 to 7 A (the search does the rest; starting
+                                     # them from the placement changed nothing at the end of a trajectory); the
+                                     # fits that fail end at 15 to 36 A, and no trajectory came back from there
+    family: str = 'profiles'         # templates of remote relatives through the RNA family (2.7.0): 'profiles' = the
+                                     # family profiles that come with the engine (profiles.py, nothing else needed;
+                                     # the default: they act only where the built-in search finds no template, and
+                                     # need a template that covers most of the sequence); 'infernal' = the covariance
+                                     # models of Rfam with Infernal (family.py; both installed on this computer);
+                                     # 'auto' = the profiles, and Infernal too where it is installed; 'off'
+    template_alignments: tuple = ()  # alignments of the query to library chains from another aligner (a covariance
+                                     # model of the family): [{'pdb', 'chain', 'aligned': [(query index, chain
+                                     # index), ...], 'source', 'evalue'}], tried beside the hits of the built-in search
+                                     # (experimental, benchmark/rfam_bridge.py)
+    template_alignments_below: float = 0.7   # ... used when the first template of the built-in search has a lower
+                                     # identity than this, or there is none: the alignment of a covariance model
+                                     # helps for remote relatives and not for close ones (leave-one-out over 916
+                                     # library chains, benchmark/template_selection.py --family); 1.01 = always.
+                                     # An alignment may carry its own limit under the key 'below'
+    family_profiles_below: float = 0.0   # the same limit for the alignments of the family profiles: 0.0 = they are
+                                     # used only when the built-in search finds no template at all. A profile aligns
+                                     # less surely than a covariance model: in the leave-one-out test (916 library
+                                     # chains) the limit 0.7 changed four chains that had a template, three for the
+                                     # better and one for the worse (a 5S rRNA, template value 0.92 to 0.82)
+    family_profiles_min_coverage: float = 0.6   # ... and the share of the sequence such an alignment must cover,
+                                     # the same that the built-in search asks of a remote relative
+                                     # (templates.STRUCT_MIN_COVERAGE). One stem-loop of a larger RNA is not a
+                                     # template: the engine builds that helix anyway, and the trajectories it takes
+                                     # are lost to the free search (library chains at 39% and 58% coverage: first
+                                     # model 0.28 to 0.25 and 0.21 to 0.22; CASP16 R1209 and R1296 at 40%: 0.34 to
+                                     # 0.23 and 0.31 to 0.27; four chains at 88% to 93%: 0.25 to 0.52 on average)
     template_fit_attempts: int = 4   # fits onto the template atoms: after a fit that fails validation, the residues
                                      # with the problems are released and the fit repeated; models whose fit was
                                      # rejected rank after the others (1: one fit, order by score, as up to 2.4.0)
@@ -275,13 +327,28 @@ def _release_for_refit(issues, attempt, released, n):
 
 def _order_template_models(by_template, refit):
     """Rank keys of the template models, {template rank: [trajectory results]}. Within a template the models are
-    ordered by the 3D score. A model whose fit onto the template atoms was rejected kept the shape of the
-    torsion-space search, which follows the template only loosely: with refit (template_fit_attempts > 1) such
-    models come after all models with an accepted fit, of every template."""
+    ordered by the 3D score, after three distinctions:
+
+    kept or loose. A model whose loops and chain ends were finished under the template restraints
+    (template_loops 'keep', 2.7.0) follows its template to 2-3 A. One finished without them (every model up to
+    2.6.0, and from 2.7.0 a model that could not be kept valid) follows it loosely and comes after the kept ones.
+
+    fit accepted or not. A loose model whose fit onto the template atoms was rejected kept the shape of the
+    torsion-space search and its relief, far from the template: with refit (template_fit_attempts > 1) such
+    models come after all other models, of every template. A kept model without an accepted fit is still close
+    to the template and stays with its template, after the kept models that have the fit.
+
+    closed by itself or rescued. A model whose loops closed only with the closure rescue comes after those that
+    closed by themselves: a loop held open by the template restraints marks a search that ended in a strained
+    state, and such models are the worse ones of a template although their score is lower (9E75: mean TM 0.61
+    against 0.71 for the same template). They lead where a template has no other model."""
     unfit = lambda r: int(refit and (r.get('template_fit') or {}).get('accepted') is False)
+    loose = lambda r: int(r.get('template_loops') != 'keep')
+    last = lambda r: int(unfit(r) and loose(r))
+    rescued = lambda r: int(bool(r.get('closure_rescue')))
     for t_rank, rs in by_template.items():
-        for pos, r in enumerate(sorted(rs, key=lambda r: (unfit(r), r['score_3d']))):
-            r['rank_key'] = (0, unfit(r), pos, t_rank, r['score_3d'])
+        for pos, r in enumerate(sorted(rs, key=lambda r: (last(r), loose(r), unfit(r), rescued(r), r['score_3d']))):
+            r['rank_key'] = (0, last(r), pos, t_rank, r['score_3d'])
 
 
 def _written_atom_names(interactions, mods):
@@ -315,7 +382,10 @@ def _run_trajectory(job):
         out['junction_motifs'] = hyp['motifs']
     try:
         model = FoldModel(seq, hyp['pairs'], explicit_loops=True, modifications=cfg.get('modifications'),
-                          mod_pairs=hyp.get('mod_pairs') or (), z_pairs=hyp.get('z_pairs') or ())
+                          mod_pairs=hyp.get('mod_pairs') or (), z_pairs=hyp.get('z_pairs') or (),
+                          known=(hyp.get('torsions') or None) if cfg.get('template_tree', True) else None)
+        if model.tree_follows_template:
+            out['template_tree'] = True          # a multiloop is opened next to a stem without a template
         prior = TorsionPrior(model.geom)
         scorer = Scorer(model, weights, prior, restraints=hyp.get('restraints', ()),
                         pull_restraints=cfg.get('pull_restraints') or (),
@@ -345,7 +415,26 @@ def _run_trajectory(job):
         model.build()
         if scorer.dr is not None:              # template / junction-motif restraints: least-squares fit first
             scorer.clash_scale = 0.3
+            placement = str(cfg.get('template_placement', 'rescue')) if guided else 'off'
+            if placement == 'always':
+                out['placement'] = place_on_template(model, scorer, rng, hyp['torsions'])
+            built = (model.xyz.copy(), model.tor.copy()) if placement == 'rescue' else None
             out['fit'] = _round_stats(fit_restraints(model, scorer, iters=60 if guided else 30))
+            if placement == 'rescue':
+                # the fit moves all torsions at once and can end far from the template when the helices start
+                # far from it: then they are placed one after the other from the same start, and fitted again
+                reached = (scorer.distance_restraint_stats() or {}).get('rms_deviation_A') or 0.0
+                if reached > float(cfg.get('template_placement_above', 10.0)):
+                    fitted = (model.xyz.copy(), model.tor.copy())
+                    model.xyz[:], model.tor[:] = built
+                    rep_place = place_on_template(model, scorer, rng, hyp['torsions'])
+                    fit_again = _round_stats(fit_restraints(model, scorer, iters=60))
+                    now = (scorer.distance_restraint_stats() or {}).get('rms_deviation_A')
+                    if rep_place is not None and now is not None and now < reached:
+                        out['placement'] = {**rep_place, 'fit_alone_A': reached, 'fit_after_A': now}
+                        out['fit'] = fit_again
+                    else:
+                        model.xyz[:], model.tor[:] = fitted
         # a template that covers (nearly) everything fixes the fold: small moves only; a partial template
         # leaves the arrangement of the other parts open: broader search
         close_fit = guided and float(hyp.get('template_coverage') or 1.0) >= 0.85
@@ -360,7 +449,7 @@ def _run_trajectory(job):
         stats = anneal(model, scorer, rng, a1)
         out['search'] = {k2: (round(v, 3) if isinstance(v, float) else v) for k2, v in stats.items()}
         # stage 2: grow + CCD-close the remaining loops
-        closures = []
+        closures, grown = [], []
         order = sorted(model.loop_linkers, key=lambda L: (L.kind != 'closure', L.n))
         for L in order:
             if L.id in model.active_loops:
@@ -372,7 +461,18 @@ def _run_trajectory(job):
                                              * scorer.distance_restraint_energy(), restraints=scorer.dr))
             else:
                 closures.append(close_linker(model, L, rng, prior, attempts=cfg['closure_attempts']))
+            grown.append(L)
             model.set_active_loops(model.active_loops | {L.id})
+        # a template can place two helix ends where the loop between them cannot reach: the rest of the chain gives
+        # way by the smallest motion that closes it (template trajectories only; the others are left as they were)
+        rescue_on = guided and bool(cfg.get('closure_rescue', True))
+        if rescue_on and not all(c.get('closed') for c in closures):
+            rescue = joint_close(model, [L for L, c in zip(grown, closures) if not c.get('closed')])
+            out['closure_rescue'] = {'growth': rescue}
+            if rescue.get('closed'):
+                for c in closures:
+                    if not c.get('closed'):
+                        c.update(closed=True, method='joint')
         if not all(c.get('closed') for c in closures):
             out['closures'] = closures
             out['status'] = 'rejected'
@@ -403,71 +503,133 @@ def _run_trajectory(job):
         if model.riders or model.pref_chi:
             out['modification_relax'] = relax_modified(model, scorer, rng)
         # stage 4: exact closure from the refined state
-        closures = []
-        for L in order:
-            keep_shape = scorer.dr is not None and L.n >= 1 and (any(r in pk_res for r in L.loop)
-                                                                 or all(r in frag_res for r in L.loop))
-            fb = {'from_current': 4, 'restraints': scorer.dr,
-                  'extra': lambda: scorer.dr_scale * scorer.w.template * scorer.distance_restraint_energy()} \
-                if keep_shape else {}
-            closures.append(finish_closure(model, L, rng, prior, **fb))
+        # template_loops 'keep': from here on the loops and chain ends of a template model are moved only under
+        # the template restraints (the search ends with them met to 2-3 A; a loop grown again from the library and
+        # a relief that sees clashes alone undo that, and the Cartesian fit then has to drag atoms back by 10-20 A)
+        keep_loops = guided and scorer.dr is not None and cfg.get('template_loops') == 'keep'
+        reg_rounds = 3 if keep_loops else 1
+
+        def ending(keep):
+            """Stages 4 and 5 from the state the search left: exact closure of every loop, clash relief, validation,
+            Cartesian refinement onto the template atoms, regularisation. keep: under the template restraints.
+            Returns what the trajectory reports; without 'val' a loop could not be closed."""
+            end = {}
+            template_energy = (lambda: scorer.dr_scale * scorer.w.template * scorer.distance_restraint_energy()) \
+                if keep else None
+
+            def finish_all(keep_closed=False):
+                reports = []
+                for L in order:
+                    keep_shape = scorer.dr is not None and L.n >= 1 and (any(r in pk_res for r in L.loop)
+                                                                         or all(r in frag_res for r in L.loop)
+                                                                         or keep)
+                    fb = {'from_current': 4, 'restraints': scorer.dr,
+                          'extra': lambda: scorer.dr_scale * scorer.w.template * scorer.distance_restraint_energy()} \
+                        if keep_shape else {}
+                    if keep:
+                        fb['relax_extra'] = template_energy
+                    reports.append(finish_closure(model, L, rng, prior, keep_closed=keep_closed, **fb))
+                return reports
+            closures = finish_all()
+            if rescue_on and not all(c.get('closed') for c in closures):
+                # stage 4b: the loops that stay open are closed jointly with the rest of the chain, then all loops again
+                rescue = joint_close(model, [L for L, c in zip(order, closures) if not c.get('closed')])
+                end['rescue'] = rescue
+                if rescue.get('closed'):
+                    closures = finish_all(keep_closed=True)
+            end['closures'] = closures
+            if not all(c.get('closed') for c in closures):
+                return end
+            end['relief'] = final_relief(model, rng, prior, extra=template_energy)
+            if scorer.modint is not None:
+                end['modification_interactions'] = scorer.modint.report(scorer.base_centroids())
+            residues = model.residues_atoms()
+            ideal = residues                     # covalent geometry of the torsion model (ideal bonds and angles)
+            val = validate_model(seq, residues, hyp['pairs'], model.geom)
+            ta = hyp.get('template_atoms')
+            if ta and ta.get('atoms'):
+                # stage 5: Cartesian refinement onto the template atoms (keeps covalent geometry, removes overlaps)
+                from .cartesian import refine_cartesian, template_targets
+                targets = template_targets(seq, residues, {int(r): v for r, v in ta['atoms'].items()}, ta['names'],
+                                           group={int(r): g for r, g in (ta.get('group') or {}).items()})
+                from .cartesian import regularize
+                first, released = None, set()
+                for attempt in range(max(1, int(cfg.get('template_fit_attempts', 4)))):
+                    use = {k2: v for k2, v in targets.items() if k2[0] not in released} if released else targets
+                    refined, fit = refine_cartesian(seq, residues, use, geom=model.geom)
+                    if fit is None:
+                        break
+                    # polish: ideal covalent geometry of the torsion model, shape of the refined model
+                    refined, pol = regularize(seq, refined, model.geom, reference=residues)
+                    fit['polish_moved_rms_A'] = pol['atoms_moved_rms_A']
+                    val2 = validate_model(seq, refined, hyp['pairs'], model.geom)
+                    fit['accepted'] = bool(val2['passed'] or (not val['passed'] and len(val2['issues']) <= len(val['issues'])))
+                    if released:
+                        fit['released_residues'] = len(released)
+                    first = first or (refined, fit, val2)
+                    if val2['passed']:
+                        first = (refined, fit, val2)
+                        break
+                    # the template asks for a geometry the chain cannot take at these residues (typically next to a
+                    # gap of the alignment): leave them and their neighbours to the covalent terms and fit the rest again
+                    wider = _release_for_refit(val2['issues'], attempt, released, len(seq))
+                    if wider is None:
+                        break
+                    released = wider
+                if first is not None:
+                    refined, fit, val2 = first      # the first fit that passes validation, else the fit onto all targets
+                    if fit['accepted']:
+                        residues, val = refined, val2
+                    end['template_fit'] = fit
+            if not val['passed'] and set(val['issue_counts']) <= LOCAL_ISSUES:
+                # local strain only (closure junction angles, overlaps): Cartesian regularisation keeps the shape
+                from .cartesian import regularize
+                fixed, reg = regularize(seq, residues, model.geom, reference=ideal)
+                val2 = validate_model(seq, fixed, hyp['pairs'], model.geom)
+                reg['issues_before'] = dict(val['issue_counts'])
+                # a template model that kept its shape arrives here with its overlaps; one pass removes them and
+                # can leave a bond angle or two out of range, which a further pass from there repairs
+                rounds = 1
+                while not val2['passed'] and rounds < reg_rounds and set(val2['issue_counts']) <= LOCAL_ISSUES:
+                    again, _stats = regularize(seq, fixed, model.geom, reference=ideal)
+                    val3 = validate_model(seq, again, hyp['pairs'], model.geom)
+                    rounds += 1
+                    if not val3['passed'] and sum(val3['issue_counts'].values()) >= sum(val2['issue_counts'].values()):
+                        break
+                    fixed, val2 = again, val3
+                if rounds > 1:
+                    reg['rounds'] = rounds
+                reg['passed'] = bool(val2['passed'])
+                if val2['passed']:
+                    residues, val = fixed, val2
+                end['regularized'] = reg
+            end.update(residues=residues, val=val)
+            return end
+        searched = (model.xyz.copy(), model.tor.copy(), model.puck.copy(), model.present.copy()) if keep_loops else None
+        end = ending(keep_loops)
+        if keep_loops:
+            out['template_loops'] = 'keep'
+            if 'val' not in end or not end['val']['passed']:
+                # the shape the template gave could not be kept in a valid model (typically a long loop left with
+                # overlaps): the end as up to 2.6.0, from the same state of the search
+                model.xyz[:], model.tor[:], model.puck[:], model.present[:] = searched
+                again = ending(False)
+                if 'val' in again and again['val']['passed']:
+                    end = again
+                    out['template_loops'] = 'regrow'
+        if end.get('rescue') is not None:
+            out.setdefault('closure_rescue', {})['final'] = end['rescue']
+        closures = end['closures']
         out['closures'] = closures
-        if not all(c.get('closed') for c in closures):
+        if 'val' not in end:
             out['status'] = 'rejected'
             out['reasons'] = ['loop_closure_failed']
             out['time_s'] = round(time.time() - t0, 2)
             return out
-        out['relief'] = final_relief(model, rng, prior)
-        if scorer.modint is not None:
-            out['modification_interactions'] = scorer.modint.report(scorer.base_centroids())
-        residues = model.residues_atoms()
-        ideal = residues                     # covalent geometry of the torsion model (ideal bonds and angles)
-        val = validate_model(seq, residues, hyp['pairs'], model.geom)
-        ta = hyp.get('template_atoms')
-        if ta and ta.get('atoms'):
-            # stage 5: Cartesian refinement onto the template atoms (keeps covalent geometry, removes overlaps)
-            from .cartesian import refine_cartesian, template_targets
-            targets = template_targets(seq, residues, {int(r): v for r, v in ta['atoms'].items()}, ta['names'],
-                                       group={int(r): g for r, g in (ta.get('group') or {}).items()})
-            from .cartesian import regularize
-            first, released = None, set()
-            for attempt in range(max(1, int(cfg.get('template_fit_attempts', 4)))):
-                use = {k2: v for k2, v in targets.items() if k2[0] not in released} if released else targets
-                refined, fit = refine_cartesian(seq, residues, use, geom=model.geom)
-                if fit is None:
-                    break
-                # polish: ideal covalent geometry of the torsion model, shape of the refined model
-                refined, pol = regularize(seq, refined, model.geom, reference=residues)
-                fit['polish_moved_rms_A'] = pol['atoms_moved_rms_A']
-                val2 = validate_model(seq, refined, hyp['pairs'], model.geom)
-                fit['accepted'] = bool(val2['passed'] or (not val['passed'] and len(val2['issues']) <= len(val['issues'])))
-                if released:
-                    fit['released_residues'] = len(released)
-                first = first or (refined, fit, val2)
-                if val2['passed']:
-                    first = (refined, fit, val2)
-                    break
-                # the template asks for a geometry the chain cannot take at these residues (typically next to a gap
-                # of the alignment): leave them and their neighbours to the covalent terms and fit the rest again
-                wider = _release_for_refit(val2['issues'], attempt, released, len(seq))
-                if wider is None:
-                    break
-                released = wider
-            if first is not None:
-                refined, fit, val2 = first      # the first fit that passes validation, else the fit onto all targets
-                if fit['accepted']:
-                    residues, val = refined, val2
-                out['template_fit'] = fit
-        if not val['passed'] and set(val['issue_counts']) <= LOCAL_ISSUES:
-            # local strain only (closure junction angles, overlaps): Cartesian regularisation keeps the shape
-            from .cartesian import regularize
-            fixed, reg = regularize(seq, residues, model.geom, reference=ideal)
-            val2 = validate_model(seq, fixed, hyp['pairs'], model.geom)
-            reg['issues_before'] = dict(val['issue_counts'])
-            reg['passed'] = bool(val2['passed'])
-            if val2['passed']:
-                residues, val = fixed, val2
-            out['regularized'] = reg
+        for key in ('relief', 'modification_interactions', 'template_fit', 'regularized'):
+            if key in end:
+                out[key] = end[key]
+        residues, val = end['residues'], end['val']
         if hyp.get('restraints'):
             rv = validate_model(seq, residues, hyp['restraints'], model.geom, max_report=0)['pair_recovery']
             val['restraint_pair_recovery'] = rv
@@ -537,6 +699,10 @@ def _template_hypotheses(seq, config, say, lib, scan, meta):
     hits = search(seq, lib, cutoff=config.template_cutoff or None, exclude=config.template_exclude,
                   max_hits=max(8, config.max_templates), scan=scan, structure=config.template_structure,
                   rearranged=config.template_rearranged, refine=config.template_refine)
+    given = _family_alignments(seq, config, lib, say, meta) + tuple(config.template_alignments or ())
+    if given:
+        from dataclasses import replace
+        hits = given_alignments(seq, replace(config, template_alignments=given), lib, hits, say)
     n_found = len(hits)
     hits = rank_templates(seq, hits, lib, config.max_templates)
     meta['search_time_s'] = round(time.time() - t0 + meta.get('scan_time_s', 0.0), 2)
@@ -581,6 +747,168 @@ def _template_hypotheses(seq, config, say, lib, scan, meta):
                      'template_atoms': hy['template_atoms'],
                      'template': {**info, 'rank': rank}})
     return out, hyps, meta
+
+
+def _family_alignments(seq, config, lib, say, meta):
+    """The query aligned to the library chains of its family (config.family), as a tuple for given_alignments.
+    'profiles': the family profiles that come with the engine (profiles.py). 'infernal': the covariance models of
+    Rfam through Infernal (family.py; both must be installed). 'auto': the profiles, and Infernal as well where it
+    is installed; its alignments come last, so that for a chain both align the covariance model decides. What
+    was found is recorded in meta['family']; a failure is reported and the prediction goes on without."""
+    mode = config.family
+    if mode == 'off':
+        return ()
+    out, fams, methods, errors = [], [], [], []
+    t1 = time.time()
+    if mode in ('auto', 'profiles'):
+        try:
+            from . import profiles as PR
+            prs = PR.load()
+            if prs is None:
+                errors.append(f'family profiles: {PR.data_file().name} is not installed')
+            else:
+                aln, found = prs.alignments(seq, lib, config.template_cutoff or None, config.template_exclude)
+                out += [{**x, 'below': float(config.family_profiles_below),
+                         'min_coverage': float(config.family_profiles_min_coverage)} for x in aln]
+                fams += [{**f, 'method': 'profiles'} for f in found]
+                methods.append('profiles')
+                say('family profiles: ' + (', '.join(f"{f['family']} ({f['accession']}, {f['bits']:.0f} bits)" for f in found)
+                                           or 'no family') + f'; {len(aln)} library chain(s) aligned')
+        except Exception as exc:                      # noqa: BLE001 - an optional step must never end a prediction
+            errors.append(f'family profiles: {type(exc).__name__}: {exc}')
+    if mode in ('auto', 'infernal'):
+        from . import family as FAM
+        try:
+            aln, found = FAM.Bridge(lib).alignments(seq, config.template_cutoff or None, config.template_exclude)
+            out += aln
+            fams += [{**f, 'method': 'infernal'} for f in found]
+            methods.append('infernal')
+            say('family models (Rfam): ' + (', '.join(f"{f['family']} ({f['accession']}, E={f['evalue']:.1g})" for f in found)
+                                             or 'no family') + f'; {len(aln)} library chain(s) aligned')
+        except FAM.FamilyError as exc:                # Infernal or Rfam is not installed, or one of its programs failed
+            if mode == 'infernal':
+                errors.append(str(exc))
+        except Exception as exc:                      # noqa: BLE001
+            errors.append(f'family models: {type(exc).__name__}: {exc}')
+    meta['family'] = {'methods': methods, 'families': fams, 'time_s': round(time.time() - t1, 1),
+                      'alignments': [{k2: x[k2] for k2 in ('pdb', 'chain', 'release', 'source', 'identity', 'coverage')}
+                                     for x in out]}
+    if errors:
+        meta['family']['error'] = '; '.join(errors)
+        say('family step: ' + '; '.join(errors))
+    return tuple(out)
+
+
+GIVEN_MIN_COVERAGE, GIVEN_MIN_PAIRS, GIVEN_MIN_COMPAT = 0.3, 8, 0.8
+
+
+def given_alignments(seq, config, lib, hits, say):
+    """The hits of the built-in search with the given alignments beside them (_given_alignments), when the search
+    found no template or only a remote one (config.template_alignments_below); otherwise the hits as they are.
+    An alignment may carry its own limits: 'below' in place of that identity, 'min_coverage' above the general
+    GIVEN_MIN_COVERAGE (the family profiles carry both)."""
+    from dataclasses import replace
+    from .templates import rank_templates
+    first = rank_templates(seq, list(hits), lib, 1) if hits else []
+    if first:
+        # each alignment under its own limit (the family profiles carry a stricter one), else the general one
+        use = tuple(g for g in config.template_alignments
+                    if first[0]['identity'] < float(g.get('below', config.template_alignments_below)))
+        if len(use) < len(config.template_alignments):
+            say(f"  {len(config.template_alignments) - len(use)} alignment(s) from the family or from outside not "
+                f"used: the built-in search has a template ({first[0]['pdb']}_{first[0]['chain']}, "
+                f"{first[0]['identity']:.0%} identity)")
+        if not use:
+            return hits
+        config = replace(config, template_alignments=use)
+    return _given_alignments(seq, config, lib, hits, say)
+
+
+def _given_alignments(seq, config, lib, hits, say):
+    """Hits from alignments made outside the engine (config.template_alignments). The alignment itself is the
+    evidence of homology, so the gates only ask that the template says something about this sequence: it covers
+    GIVEN_MIN_COVERAGE of it, GIVEN_MIN_PAIRS of its base pairs map, and GIVEN_MIN_COMPAT of those can form.
+    When the built-in search has a hit for the same chain, the two alignments are joined: the given one stands,
+    and the built-in one adds the residues outside it that keep both sequences in order (a covariance model
+    aligns the conserved core, the built-in alignment may reach further into the periphery). A hit of the
+    built-in search for the same class is replaced when the result maps at least as many pairs that can form."""
+    import bisect
+    from .templates import _hit
+    allowed = lib.allowed(config.template_cutoff or None, config.template_exclude)
+    index = {(m['pdb'].upper(), m['chain']): k for k, m in enumerate(lib.meta) if allowed[k]}
+    out = list(hits)
+    for g in config.template_alignments:
+        k = index.get((str(g['pdb']).upper(), str(g['chain'])))
+        if k is None:
+            continue
+        tlen = len(lib.chain_seq(k))
+        aln = sorted({(int(q), int(t)) for q, t in g['aligned'] if 0 <= int(q) < len(seq) and 0 <= int(t) < tlen})
+        own = next((x for x in out if x['chain_index'] == k and not x.get('rearranged')), None)
+        if own is not None and aln:
+            qs, ts = [q for q, _t in aln], [t for _q, t in aln]
+            used_t = set(ts)
+            extra = []
+            for q, t in own['aligned']:
+                x = bisect.bisect_left(qs, q)
+                if (x < len(qs) and qs[x] == q) or t in used_t:
+                    continue
+                if (x == 0 or ts[x - 1] < t) and (x == len(qs) or t < ts[x]):
+                    extra.append((int(q), int(t)))
+            # the added residues must be in order among themselves too
+            last = -1
+            for q, t in sorted(extra):
+                if t > last:
+                    aln.append((q, t))
+                    last = t
+            aln = sorted(set(aln))
+            mono, last = [], -1
+            for q, t in aln:
+                if t > last:
+                    mono.append((q, t))
+                    last = t
+            aln = mono
+        h = _hit(seq, lib, k, 0, aln, float(g.get('evalue', 1.0)), f"alignment given ({g.get('source', 'external')})")
+        if (h['coverage'] < max(GIVEN_MIN_COVERAGE, float(g.get('min_coverage', 0.0))) or h['pairs_mapped'] < GIVEN_MIN_PAIRS
+                or h['pairs_compatible'] < GIVEN_MIN_COMPAT * h['pairs_mapped']):
+            say(f"  given alignment to {h['pdb']}_{h['chain']}: not used (coverage {h['coverage']:.0%}, pairs "
+                f"{h['pairs_compatible']}/{h['pairs_mapped']})")
+            continue
+        h['rearranged'] = 0
+        same = next((x for x in out if x['class'] == h['class']), None)
+        if same is not None:
+            if same['pairs_compatible'] > h['pairs_compatible']:
+                continue
+            out.remove(same)
+        out.append(h)
+    return out
+
+
+def _model_hypotheses(seq, config, say):
+    """One template hypothesis per file of config.template_models (extmodel.py); a file that cannot be used is
+    reported and left out."""
+    from .extmodel import hypothesis
+    hyps, meta = [], []
+    for path in config.template_models:
+        try:
+            hy = hypothesis(seq, path, config.temperature)
+        except (OSError, ValueError) as exc:
+            say(f'  template model {Path(path).name}: not used ({exc})')
+            meta.append({'file': str(path), 'used': False, 'reason': str(exc)})
+            continue
+        label = f"model {hy['label']}"
+        say(f"  template {label}: {hy['covered']:.0%} of the chain, {len(hy['pairs'])} base pairs, "
+            f"{len(hy['restraints'])} crossing, {hy['n_restraints']} distance restraints")
+        meta.append({'file': str(path), 'used': True, 'label': label, 'coverage': round(hy['covered'], 3),
+                     'base_pairs': len(hy['pairs']), 'crossing_pairs': len(hy['restraints']),
+                     'distance_restraints': hy['n_restraints']})
+        hyps.append({'id': '', 'dbn': hy['dbn'], 'pairs': hy['pairs'], 'energy_kcal_mol': hy['energy_kcal_mol'],
+                     'source': f'template {label}', 'restraints': hy['restraints'],
+                     'pseudoknot_pairs': [(i + 1, j + 1) for i, j in hy['restraints']],
+                     'distance_restraints': hy['distance_restraints'], 'torsions': hy['torsions'],
+                     'template_atoms': hy['template_atoms'],
+                     'template': {'label': label, 'rank': len(hyps), 'coverage': round(hy['covered'], 3),
+                                  'model_file': str(path)}})
+    return hyps, meta
 
 
 def _pseudoknot_hypothesis(seq, hyps, config, ss_meta):
@@ -777,6 +1105,21 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
             hyps = tmpl_hyps + hyps
             for k2, h in enumerate(hyps, 1):
                 h['id'] = f'ss{k2}'
+    # -------------------------------------------------------------- models of another program as templates
+    if config.template_models and (dbn is not None or guided_run):
+        template_meta['models'] = [{'file': str(p_), 'used': False,
+                                    'reason': 'a secondary structure or a guided run was given'}
+                                   for p_ in config.template_models]
+        say('template models not used: the run has a given secondary structure or guiding restraints')
+    if config.template_models and dbn is None and not guided_run:
+        model_hyps, template_meta['models'] = _model_hypotheses(seq, config, say)
+        if model_hyps:
+            for h in hyps:                    # the library templates follow the models
+                if h.get('template'):
+                    h['template']['rank'] += len(model_hyps)
+            hyps = model_hyps + hyps
+            for k2, h in enumerate(hyps, 1):
+                h['id'] = f'ss{k2}'
     # -------------------------------------------------------------- long chains: domains folded separately
     domain_meta = {'mode': config.domains}
     if config.domains != 'off' and dbn is None and not guided_run and n >= _domains().MIN_LENGTH and hyps:
@@ -863,6 +1206,9 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
     cfg_dict['modifications'] = mods
     if config.alignment:                      # recorded in input/ and in the 2D method; not copied into every job
         cfg_dict['alignment'] = [f'{len(config.alignment)} aligned sequences']
+    if config.template_alignments:            # the residue lists are long; the hits they became are in the metadata
+        cfg_dict['template_alignments'] = [{**{k2: v for k2, v in g.items() if k2 != 'aligned'},
+                                            'aligned_residues': len(g['aligned'])} for g in config.template_alignments]
     motif_mask, motif_cache, motif_meta = None, {}, {'mode': config.motifs, 'fragments': config.fragments}
     if config.motifs != 'off' and lib is not None:
         from .templates import homologs
@@ -1068,7 +1414,14 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
                 'note': 'Cluster sizes are sampling statistics, not thermodynamic populations.'}
     (out / 'metadata' / 'clusters.json').write_text(json.dumps(clusters, indent=2))
     validation = {r['trajectory']: {'status': r['status'], 'reasons': r.get('reasons', []),
-                                    'validation': r.get('validation'), 'closures': r.get('closures')} for r in results}
+                                    'validation': r.get('validation'), 'closures': r.get('closures'),
+                                    **({'closure_rescue': r['closure_rescue']} if r.get('closure_rescue') else {}),
+                                    **({'template_loops': r['template_loops']} if r.get('template_loops') else {}),
+                                    **({'template_tree': True} if r.get('template_tree') else {}),
+                                    **({'template_placement': r['placement']} if r.get('placement') else {}),
+                                    **({'template_fit_accepted': bool(r['template_fit'].get('accepted'))}
+                                       if r.get('template_fit') else {})}
+                  for r in results}
     (out / 'metadata' / 'validation.json').write_text(json.dumps(validation, indent=1, default=str))
     from .build import load_geometry
     geom = load_geometry()
@@ -1095,6 +1448,7 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
         'statistics': {'trajectories': len(results), 'valid': len(valid),
                        'rejected': sum(r['status'] == 'rejected' for r in results),
                        'errors': sum(r['status'] == 'error' for r in results),
+                       'closure_rescued': sum(r['status'] == 'valid' and bool(r.get('closure_rescue')) for r in results),
                        'wall_time_s': round(time.time() - t_start, 1)},
         'warnings': warnings,
         'notes': ['Scores are dimensionless model scores (kT-like units), not free energies; ranks are not populations.',

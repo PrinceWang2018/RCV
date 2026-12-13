@@ -1883,6 +1883,20 @@
   "suboptimal with probing data": "subóptima con datos de sondeo",
   "consensus of your alignment": "consenso de su alineamiento",
   "with a pseudoknot": "con pseudonudo",
-  "Z-RNA form of {0} ({1})": "forma Z-RNA de {0} ({1})"
+  "Z-RNA form of {0} ({1})": "forma Z-RNA de {0} ({1})",
+  "RNA–protein docking": "Acoplamiento ARN–proteína",
+  "RNA–protein docking (experimental)…": "Acoplamiento ARN–proteína (experimental)…",
+  "Docking needs the local RCV engine.": "El acoplamiento necesita el motor local de RCV.",
+  "Open or predict an RNA first.": "Abra o prediga primero un ARN.",
+  "Reliability (predicted lDDT)": "Fiabilidad (lDDT predicho)",
+  "Reliability: how much of this model to trust": "Fiabilidad: qué parte de este modelo es de fiar",
+  "Colour 3D by reliability": "Colorear el 3D por fiabilidad",
+  "Loops and free ends": "Bucles y extremos libres",
+  "Start the docking": "Iniciar el acoplamiento",
+  "Choose a protein structure…": "Elegir una estructura de proteína…",
+  "Which conformation the protein binds": "Qué conformación une la proteína",
+  "Footprint on the sequence": "Huella sobre la secuencia",
+  "Does the protein make this RNA more defined?": "¿Hace la proteína que este ARN esté más definido?",
+  "Poses of that conformation": "Poses de esa conformación"
  }
 }

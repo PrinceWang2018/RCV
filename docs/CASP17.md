@@ -285,6 +285,27 @@ How to read this:
   Nothing tested in this version moved that number (5.2).
 * With a template RCV is at the level of the median group and 0.14 below Nucleo.
 
+### 5.5 Since then: Nucleo itself, and RCV 0.7.8
+
+Nucleo became public on 9–10 December 2026. [`docs/NUCLEO.md`](NUCLEO.md) compares RCV with it on 21 RNAs
+that are blind for both programs and records what the comparison changed in RCV: three faults of models
+built on a template in large RNAs, fixed in 0.7.8 (engine 2.7.0), the RNA family as a source of templates
+where the search finds none, and an option to start from another program's model (`--template-model`).
+CASP17 was not looked at for these changes. The 15 targets with template trajectories were run again with
+2.7.0:
+
+| TM-score of model 1 (mean) | RCV 0.7.7 | RCV 0.7.8 | Median CASP17 group | Nucleo (frozen) |
+|---|---|---|---|---|
+| 5 targets with a PDB entry (four designed RNAs, one ribozyme) | 0.229 | 0.230 | 0.327 | 0.387 |
+| 8 targets with a stand-in reference (seven have a template; R2316 has none) | 0.776 | 0.779 | 0.774 | 0.914 |
+
+Paired over the 13 targets: +0.003 (95% interval −0.000 to +0.007). The largest changes are R2318 +0.019 and
+R2317 −0.008; the four *Tetrahymena* ribozymes are each 0.001 to 0.004 higher (0.944 to 0.965), and the
+targets without a template give the same models. The table of 5.4 says "all have a template" for the eight
+stand-in targets; R2316 is modelled without one. Of the three fixes, the third (the kinematic tree,
+`docs/NUCLEO.md` 5.8) changes the models of one CASP17 target, R2428, which cannot be scored yet; the family
+profiles change none.
+
 ## 6. To do when CASP17 releases the experimental structures
 
 Written 2026-12-05. Today 13 of the 34 single-chain RNA targets can be scored (5 with a PDB entry, 8 against

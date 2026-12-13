@@ -1883,6 +1883,20 @@
   "suboptimal with probing data": "프로빙 데이터를 반영한 준최적",
   "consensus of your alignment": "정렬의 컨센서스",
   "with a pseudoknot": "슈도노트 포함",
-  "Z-RNA form of {0} ({1})": "{0}의 Z-RNA 형 ({1})"
+  "Z-RNA form of {0} ({1})": "{0}의 Z-RNA 형 ({1})",
+  "RNA–protein docking": "RNA–단백질 도킹",
+  "RNA–protein docking (experimental)…": "RNA–단백질 도킹(실험적)…",
+  "Docking needs the local RCV engine.": "도킹에는 로컬 RCV 엔진이 필요합니다.",
+  "Open or predict an RNA first.": "먼저 RNA를 열거나 예측하세요.",
+  "Reliability (predicted lDDT)": "신뢰도(예측 lDDT)",
+  "Reliability: how much of this model to trust": "신뢰도: 이 모델의 어느 부분을 믿을 수 있는가",
+  "Colour 3D by reliability": "신뢰도로 3D 색칠",
+  "Loops and free ends": "루프와 자유 말단",
+  "Start the docking": "도킹 시작",
+  "Choose a protein structure…": "단백질 구조 선택…",
+  "Which conformation the protein binds": "단백질이 결합하는 구조",
+  "Footprint on the sequence": "서열상의 풋프린트",
+  "Does the protein make this RNA more defined?": "단백질이 이 RNA를 더 확정적으로 만드는가?",
+  "Poses of that conformation": "해당 구조의 포즈"
  }
 }

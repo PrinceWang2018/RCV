@@ -232,7 +232,7 @@ class Grid:
         arom = prep['aromatic']
         if len(arom):
             mm = vals[:, arom, nc + 2:]
-            nn = np.stack([ring_normals_fast(x, prep['tri'])[arom] for x in poses])
+            nn = ring_normals_fast(poses, prep['tri'][arom])
             total += (mm[:, :, 0] * nn[:, :, 0] ** 2 + mm[:, :, 1] * nn[:, :, 1] ** 2
                       + mm[:, :, 2] * nn[:, :, 2] ** 2
                       + 2 * (mm[:, :, 3] * nn[:, :, 0] * nn[:, :, 1] + mm[:, :, 4] * nn[:, :, 0] * nn[:, :, 2]
@@ -318,8 +318,9 @@ def ring_normals_fast(xyz, tri):
     A ring is rigid, but the branch it sits on may have turned, so the normal has to come from the moved
     atoms. `tri` is what `Grid.prepare_ligand` worked out once (three ring atoms per aromatic atom)."""
     xyz = np.asarray(xyz, float)
-    a = xyz[tri[:, 1]] - xyz[tri[:, 0]]
-    b = xyz[tri[:, 2]] - xyz[tri[:, 0]]
+    origin = xyz[..., tri[:, 0], :]
+    a = xyz[..., tri[:, 1], :] - origin
+    b = xyz[..., tri[:, 2], :] - origin
     n = np.cross(a, b)
-    norm = np.linalg.norm(n, axis=1)
-    return n / np.where(norm > 1e-9, norm, 1.0)[:, None]
+    norm = np.linalg.norm(n, axis=-1)
+    return n / np.where(norm > 1e-9, norm, 1.0)[..., None]

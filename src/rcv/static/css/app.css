@@ -278,7 +278,8 @@ label.check { display: inline-flex; align-items: center; gap: 7px; cursor: point
 .timeline .opts input[type="range"] { width: 80px; }
 
 /* ------------------------------------------------------------------ right panel */
-.tabs { display: flex; gap: 2px; padding: 2px 8px 0; border-bottom: 1px solid var(--border); background: var(--surface-2); flex: none; overflow-x: auto; scrollbar-width: none; }
+/* the tab bar wraps onto a second row when the labels do not fit: no tab name is ever cut off */
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px 8px 0; border-bottom: 1px solid var(--border); background: var(--surface-2); flex: none; }
 .tab { border: 0; background: none; padding: 6px 9px 6px; border-bottom: 2px solid transparent; color: var(--text-2); cursor: pointer; white-space: nowrap; }
 .tab:hover { color: var(--text); }
 .tab.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
@@ -814,7 +815,7 @@ body.native *::-webkit-scrollbar-track { background: transparent; }
 .win-btns { display: inline-flex; align-items: center; margin-left: 2px; }
 .win-btns:empty { display: none; }
 .panel-head .win-btns { margin-right: -4px; }
-.tabs-row { display: flex; align-items: center; border-bottom: 1px solid var(--border); flex: none; }
+.tabs-row { display: flex; align-items: flex-start; border-bottom: 1px solid var(--border); flex: none; }
 .tabs-row .tabs { border-bottom: 0; flex: 1; min-width: 0; }
 .tabs-row .win-btns { padding: 4px 6px 0 0; }
 .cs-head .win-btns { margin-left: 0; }
@@ -840,7 +841,6 @@ body.native *::-webkit-scrollbar-track { background: transparent; }
 @media (max-width: 760px) { .guide-grid { grid-template-columns: 1fr; } .guide-toc { display: none; } }
 .tabs-row .tab { padding: 7px 8px 8px; }
 .tabs-row .win-btns .ss-btn { padding: 3px; }
-.tabs.overflow { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 
 /* ---- Pathway tab (0.7) */
 .pw-ab .select { min-width: 0; }
@@ -1029,6 +1029,18 @@ details.adv > summary.adv-title:hover { color: var(--text); }
 .scr-page .bad { color: var(--bad); font-size: 12.5px; }
 .scr-page .muted.small, .scr-page .small { font-size: 11.5px; }
 @media (max-width: 900px) { .scr-cards { grid-template-columns: minmax(0, 1fr); } }
+/* RNA-protein docking window (rnpdock.js) */
+#rnppage .grid2 { min-width: 0; }
+#rnppage .grid2 .field, #rnppage .field { min-width: 0; }
+#rnppage select.select, #rnppage .input { width: 100%; min-width: 0; }
+#rnppage .row .chip { height: auto; min-height: 24px; padding: 4px 10px 4px 8px; align-items: flex-start; }
+#rnppage .row { flex-wrap: wrap; gap: 8px; }
+/* the footprint over the sequence */
+.fp-row { display: flex; flex-wrap: wrap; gap: 1px; font-family: var(--mono, ui-monospace, monospace); font-size: 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 6px; background: var(--page); }
+.fp-cell { width: 15px; text-align: center; line-height: 18px; border-radius: 3px; cursor: pointer; color: var(--text); }
+.fp-cell:hover { outline: 1px solid var(--accent); }
+.fp-cell.stem { border-bottom: 2px solid var(--text-3); }
 .scr-hist { margin-top: 10px; }
 .scr-bars { display: flex; align-items: flex-end; gap: 2px; height: 46px; padding: 2px;
   border: 1px solid var(--border); border-radius: 8px; background: var(--page); }

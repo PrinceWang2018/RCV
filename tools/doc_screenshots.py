@@ -28,6 +28,7 @@ PICTURES = {
     'rcv_plots': ('plots', (260, 194, 1341, 805)),           # the plot studio dialog
     'rcv_switch': ('switchtab', (1242, 72, 1600, 950)),      # the Switch tab alone
     'rcv_panels': ('panels', (194, 0, 1406, 1000)),          # the composed figure panels
+    'rcv_rnpdock': ('rnppage', (260, 0, 1340, 950)),         # the RNA-protein docking window (0.7.8)
 }
 
 

@@ -13,7 +13,7 @@ data**, and read a per-nucleotide **confidence** from a small optional neural ne
 cores, the 3D view uses your GPU; no data leave the machine (except *Fetch from the PDB*, which downloads an entry
 only when you ask for it). RCV does not check for updates and never downloads or installs programs.
 
-Version 0.7.7, 2026-12-05. Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
+Version 0.7.8, 2026-12-13. Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
 software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
 ![Viewer: TAR ensemble with the sequence bar, the 2D window and the Switch tab](images/rcv_viewer.png)
@@ -225,7 +225,38 @@ Run time grows with length and sampling: on an 8-core laptop a 29-nt hairpin wit
    more times, at most 35% of the chain released). Models whose refinement still fails keep the shape of the
    search and are listed after the others. On 48 RNAs with a template this raised the agreement of the first
    model with the experimental structure from 0.58 to 0.61 (TM-score), at no measurable cost in run time.
-3. **No template.** The search runs on ViennaRNA 2D hypotheses as before, and the **3D arrangement of the helices
+   *(0.7.8)* **Large RNAs follow their template.** Three faults of this step were found when RCV was compared
+   with Nucleo, and fixed. A model was thrown away when a single loop could not be closed exactly, which a
+   template causes when it places two helices a little further apart than the loop between them reaches: of
+   the template models of RNAs above 150 nucleotides, most were lost this way, and some RNAs lost all of
+   them. Now the rest of the chain gives way by the smallest motion that closes the loop. And the last steps
+   of a model, which close the loops exactly and remove overlaps, did not look at the template: they moved
+   loops and chain ends away from it, by 10 to 30 Å in a large RNA. Now they keep to the template, and a model
+   that cannot be made free of overlaps that way is finished as before and listed after the others. Third,
+   when a template covers only part of an RNA, two parts of the template could end up connected only through
+   helices that have no template, and these were bent onto each other to hold the two parts in place. Now the
+   helices of the template stay connected to each other directly and the rest hangs on them freely.
+   For the 476-nucleotide RNA this was the difference between one template model in 28 attempts and 19.
+   And when the very first step, fitting the model to the template, ends far from it (seen in one
+   378-nucleotide rRNA), the helices are now placed one after the other and the fit is repeated.
+   On 16 library RNAs of 150 to 210 nucleotides, each predicted from structures released before it, the
+   agreement of the first model with the experiment rose from 0.65 to 0.72 (TM-score; 8 better, 1 worse),
+   and all 16 first models are built on a template where two had none.
+   On the 21 RNAs of the Nucleo evaluation set the mean rose from 0.39 to 0.47 (with the family step of 3
+   below): an intron and a 476-nucleotide RNA that had lost every template model went from 0.18 and 0.12 to
+   0.59 and 0.68.
+   Small RNAs were hardly affected by these faults (CASP16: 0.501 before, 0.504 now; CASP17: 0.565 and 0.568)
+   and their models are as before; predictions without a template are unchanged.
+3. **No template.** *(0.7.8)* First the **RNA family** is asked: RCV carries profiles of the 172 Rfam families
+   that have a solved member (made from the Rfam seed alignments; nothing to install, 0.1 s). Two members of a
+   family can share a fold while a third of their nucleotides differ, and the search of step 1 then finds
+   nothing. When your RNA belongs to such a family and a solved member covers at least 60% of it, that
+   structure becomes the template and the prediction goes on as in step 2. Example: the yjdF riboswitch 9EBP,
+   whose relative 8UIW (68% identical) is found this way; the first model agrees with the experiment at 0.51
+   instead of 0.20 (TM-score). On library RNAs searched as on the day before their release, four of the 255
+   without a template got one (first model 0.25 to 0.52 on average) and no other prediction changed.
+   `rnafold3d predict --family off` switches this off.
+   Otherwise the search runs on ViennaRNA 2D hypotheses as before, and the **3D arrangement of the helices
    at junctions** (internal loops, bulges, multi-way junctions) is now taken from library junctions with the same
    topology and strand lengths (any homologue of the query excluded): one per trajectory, so the ensemble samples
    the junction geometries seen in experimental structures. *(0.7.5)* **Hairpin loops** of 3–12 nt take their
@@ -238,6 +269,31 @@ pseudoknot or kissing loop) when it is more stable than the nested structure —
 crossing helix rarely forms in the 3D models yet (*0.7.7:* `--pseudoknots contacts` asks only that the paired
 nucleotides of that helix are near each other; on 14 test RNAs neither form changed the accuracy); `--domains auto` folds the domains of chains of 240 nt or more
 separately and assembles them. `--fragments off` switches the loop fragments off.
+
+*(0.7.8, command line only)* Two further sources of templates; the measurements are in `docs/NUCLEO.md`.
+
+- `rnafold3d predict --template-model FILE` (may be given several times): **a 3D model of this sequence from
+  another program**, a Nucleo or AlphaFold 3 prediction, a homology model, an earlier run of RCV (PDB or
+  mmCIF; the model may lack residues). It is used as a library template is: its base pairs become the
+  secondary structure, its distances and torsions guide the search, its atoms guide the final refinement,
+  and crossing pairs become restraints. The first conformation then has the fold of that model, rebuilt with
+  exact bond geometry and checked like every RCV model; the other templates and the physics search keep
+  their share of the trajectories, so the ensemble still shows alternatives. The accuracy is that of the
+  model you give: RCV does not improve a wrong fold. On 19 RNAs for which Nucleo was run on a laptop CPU,
+  RCV given Nucleo's first model reproduced it (TM-score 0.985 between the two) and scored the same against
+  the experiment (0.59; RCV by itself 0.44), and all its models passed the all-atom validation, where one
+  of 80 of the Nucleo models did as written.
+- `rnafold3d predict --family infernal` (or `auto`): **the RNA family through the covariance models of Rfam.**
+  The family profiles of step 3 are a light form of what Rfam knows. With Infernal and `Rfam.cm` installed
+  (`conda install -c bioconda infernal`; set `RNAFOLD3D_INFERNAL` and `RNAFOLD3D_RFAM` to the two folders;
+  Infernal has no Windows build) the engine aligns your RNA and the solved members of its family to the
+  covariance model itself. That alignment is surer, so it is also used beside a remote template of the
+  built-in search (first template below 70% identity) and for a relative that covers less of the chain.
+  `infernal` uses the covariance models in place of the profiles, `auto` both. On 916 library structures,
+  each searched against the structures released before it, the covariance models gave 12 RNAs a better first
+  template and none a worse one; eight of them had no template before. In the Nucleo evaluation set a
+  334-nucleotide pre-tRNA with a group I intron, for which the profiles find only relatives that cover half
+  of it, gets a solved group I intron (2RKJ) as its template this way: first model 0.43 instead of 0.15.
 
 **Your own data in the prediction** *(0.7.4, Advanced settings)*. *Probing data*: a file with SHAPE or DMS
 reactivities (one value per nucleotide, or "position value" lines; negative or `NA` = no data) guides the 2D
@@ -421,7 +477,7 @@ spare). Panels can be hidden or maximised at any time (section 4.3).
 
 | Area | What it does |
 |---|---|
-| **Menu bar** | File (new prediction, open, save `.rcv`, workspace, **Fetch from the PDB**, PDB/CSV), **Edit** (undo, redo, clear, selection, annotate), View (representation, style, projection, **mouse tool**, overlay, putty, **molecular surface**, **surface and transparency**, 2D window, sequence bar, console, panels, preferences), Color (schemes, background, **palettes**), Conformation, Export (image, figure panels, **plot studio**, video, transition A → B, PDB, CSV, interactive HTML, methods text), **Tools** (section 1), Plugins (manage, **new plugin from template**, plugin folder, **developer guide**), **Window** (show or hide every part, maximise, full screen — section 4.3), Help (**user guide** `F1`, keyboard and mouse, console commands, plugin guide, methods text & citation, demo ensembles, **what is new**, website, about). The **globe button** on the right chooses the interface language |
+| **Menu bar** | File (new prediction, open, save `.rcv`, workspace, **Fetch from the PDB**, PDB/CSV), **Edit** (undo, redo, clear, selection, annotate), View (representation, style, projection, **mouse tool**, overlay, putty, **molecular surface**, **surface and transparency**, 2D window, sequence bar, console, panels, preferences), Color (schemes, background, **palettes**), Conformation, Export (image, figure panels, **plot studio**, video, transition A → B, PDB, CSV, interactive HTML, methods text), **Tools** (section 1, with **compound screening** and **RNA–protein docking**), Plugins (manage, **new plugin from template**, plugin folder, **developer guide**), **Window** (show or hide every part, maximise, full screen — section 4.3), Help (**user guide** `F1`, keyboard and mouse, console commands, plugin guide, methods text & citation, demo ensembles, **what is new**, website, about). The **globe button** on the right chooses the interface language |
 | **Toolbar** | start page · open · new prediction · **undo · redo · clear** · **mouse tools** (Select, Pull, Paint with its colour, Label, Measure) · representation · colour scheme · style · background · overlay · putty · **surface** · reset · spin · image · video · 2D window · console |
 | **Sequence bar** | the sequence coloured like the structure, numbered, with the dot-bracket of the shown conformation underneath; positions whose pairing changed since the previous conformation are underlined. Click, Shift+click or drag to select; hover to highlight in 3D and 2D |
 | **Left panel** | ensembles; conformations in the chosen order with value bar, validation mark and 2D. Hover = orange ghost preview, click = morph, **right-click** = transition video, compare, save as PDB |
@@ -665,7 +721,7 @@ Several datasets (SAXS, FRET and a map together) are fitted jointly, from unifor
 may move the weights (metric *Data weight (SAXS/FRET/EM)*). The SHAPE reweighting above stays separate. Datasets, fits and weights are saved in `.rcv` files. These data
 reweight the conformations RCV already has; they do not build new ones.
 
-### 8.5 Confidence model (optional)
+### 8.5 Reliability: how much of a model to trust *(0.7.6, rewritten in 0.7.8)*
 
 When an ensemble opens, RCV predicts the **local accuracy of every nucleotide** of every conformation — the lDDT it
 would have against the true structure — with a small neural network that runs on the local engine in the
@@ -675,11 +731,23 @@ stacking, backbone pseudo-torsions, sugar pucker, glycosidic torsion, packing, c
 averages over the spatial neighbourhood). It is not part of the prediction engine and never changes a structure; it
 only scores. RCV then shows
 
-* the metric **Confidence (predicted lDDT)** — the mean over the nucleotides, higher is better — in the Energy tab,
-  the conformation list, the plot studio and the HTML page;
-* the colour scheme **Confidence (per nucleotide)** in four bands: high (≥ 0.8), medium, low, very low (< 0.5).
+* the metric **Reliability (predicted lDDT)** — the mean over the nucleotides, higher is better — in the Energy
+  tab, the conformation list, the plot studio and the HTML page. *(0.7.8)* It is reported on the **0–100 scale the
+  field reads as pLDDT**, because it is the same quantity: a structure opened from AlphaFold 3 carries its own
+  per-nucleotide pLDDT and that is shown instead of the model's, so one number and one legend cover both;
+* the colour scheme **Reliability (predicted lDDT)**, in the four colours of the AlphaFold convention — dark blue,
+  light blue, yellow, orange. The band edges are those of whichever produced the number: 90 / 70 / 50 for an
+  AlphaFold pLDDT, and 80 / 65 / 50 for the RCV confidence model, which are the edges it was checked at;
+* *(0.7.8)* **Details ▸ Reliability: how much of this model to trust** — the same index split into the part a
+  prediction gets right and the part it does not: the mean in the **helices**, the mean in the **loops and free
+  ends**, a row per region (stem, hairpin, internal loop, bulge, junction, exterior), how many nucleotides fall in
+  each band, and the weakest stretches with the element they belong to. On the benchmark the two halves differ by
+  about a factor of two — paired nucleotides reach a true lDDT of 0.56–0.63 and unpaired ones 0.30–0.32 — so a
+  single mean over a whole RNA hides what matters, and the two are reported apart. *Colour 3D by reliability*
+  applies the scheme; *Copy as table* gives the per-nucleotide values.
 
-Switch it off in View ▸ Preferences. Command line: `rcv confidence x.rcv -o confidence.json`.
+Switch it off in View ▸ Preferences. Command line: `rcv confidence x.rcv -o confidence.json`; in the window,
+`POST /api/reliability` is the same report.
 
 The model was trained on engine models of 132 RNA chains from the BGSU non-redundant set (4 Å) that are kept apart
 from the benchmark — no shared equivalence class, below 80 % sequence identity, no benchmark family named in the
@@ -692,7 +760,17 @@ bands are in the right order (true lDDT 0.42 / 0.59 / 0.69 / 0.71 for very low /
 *high* band is somewhat optimistic there. **For a model built on a template, confidence says how native-like
 the geometry is, not whether the template was the right one**: a model fitted onto a distant relative can be
 shown high and be wrong (one CASP16 target: shown 0.86, true 0.48), so read it together with the template's
-identity and coverage in the Details tab. Details: `docs/V07_VALIDATION.md`; retraining: `tools/qa_model/`.
+identity and coverage in the Details tab.
+
+*(0.7.8)* Two more things were measured on the held-out split and are worth knowing before reading a number.
+**The index is not recalibrated**: on models it is already nearly unbiased (mean predicted 0.47 against a true
+0.46), and a monotone calibration fitted on the development split did not improve it (mean absolute error 0.117 →
+0.121), so none is applied. **It is biased in one place**: an experimental structure scores about 86 rather than
+100, because the top of the scale is compressed — a value of 86 on a crystal structure and a value of 86 on a
+model do not mean the same thing. The index is also a little less sharp inside a helix than across a whole RNA
+(per-nucleotide r on the test split: 0.75 overall, 0.61 among paired nucleotides, 0.54 among unpaired ones), which
+is what one would expect when most of the signal is the difference between the two.
+Details: `docs/V07_VALIDATION.md`; retraining: `tools/qa_model/`; the region split: `src/rcv/reliability.py`.
 
 ### 8.6 Advanced analyses inside the tabs *(0.7.4, 0.7.5)*
 
@@ -821,6 +899,83 @@ not a claim that a compound will bind or block anything. The window itself shows
 was measured at, and `docs/SCREENING_STATUS.md` has the benchmarks, including the cases where it fails.
 The RNA is rigid in both conformations, so an induced fit is invisible here; what the two-state difference
 buys is that the error of the model is largely the same in A and in B.
+
+### 8.8 RNA–protein docking window *(0.7.8, experimental)*
+
+![RNA–protein docking: the RNA, the protein and the parameters of a run](images/rcv_rnpdock.png)
+
+**Tools ▸ RNA–protein docking…**. Give RCV a protein structure and it places it against the conformations of
+the open RNA: where it binds, which conformation it prefers, and what that does to the RNA. Like the compound
+screening it is a window of its own and the main interface does not change.
+
+The idea behind it is one sentence: **an RNA is not one rigid body.** Its helices are rigid, come out of every
+conformation of an ensemble nearly the same, and are the part a prediction gets right; its loops, bulges,
+junction linkers and free ends move, are what a prediction gets wrong, and are where a sequence-specific
+RNA-binding protein reads the bases. So the two halves are treated differently everywhere: during the search a
+protein may press into a loop and not into a helix (a loop can swing out of the way); after a pose is found the
+loop and single-stranded nucleotides it touches are **re-sampled in torsion space with the helices held fixed**
+and closed again, so the rest of the RNA does not move; and every number is reported for the two parts apart.
+
+Four cards, then the result:
+
+1. **RNA.** Which conformations to dock — every one (the answer to *which one binds*), only the one on screen,
+   or the first five — and whether the search is blind or restrained to poses that touch the nucleotides
+   selected in the main window. The card says how many nucleotides are in helices and how many are not.
+2. **Protein.** A PDB or mmCIF file: one domain or a few. Its metal ions are kept (a zinc finger without its
+   zinc is a different molecule), its chains can be chosen, and the card reports residues, net charge and the
+   Arg/Lys against Asp/Glu count — an RNA-binding domain is almost always positive, and a negative total is
+   usually a sign that the wrong chains were given. **The protein is rigid and is docked in the shape the file
+   draws it**, so give it in the shape you expect it to bind in; an AlphaFold model of the domain works.
+3. **Parameters.** Search depth (quick / standard / thorough: the protein is turned in steps of about 22°, 18°
+   and 13°), poses kept, cores, an optional **expected motif** in IUPAC letters (`AUUGCAC`, `UGCAUG`, `YYYYY`)
+   for the mapping score, and the two switches that make this different from docking a rigid RNA — *re-sample
+   the loops* and *let the protein press into a loop* — so that you can measure on your own case what they buy.
+4. **Run.** Progress per conformation, then the result below.
+
+What the result holds:
+
+* **Which conformation the protein binds**: every conformation with its docking score, next to the rank the
+  RNA-only prediction gave it. When the best-scoring conformation is not the one the prediction put first, the
+  window says so — that is the shape the protein prefers, chosen from the shapes RCV predicted. **Read the
+  whole table, not only its first row.** Measured on the benchmark with the RNA predicted from its sequence,
+  the run picked the conformation nearest the bound RNA in only 4 of the 14 cases where it had a choice; on
+  U1A it preferred a model 6 Å from the experimental RNA while a 1.7 Å model sat in the same ensemble, and
+  its own best pose was on that better model. The ensemble often holds a near-native shape; this score does
+  not reliably point at it.
+* **The poses**, with the numbers a docking paper reports: buried surface area, atom contacts, hydrogen bonds,
+  salt bridges, the **single-stranded share** of the interface, how many of the search's starting points ended
+  in that pose, and the score of the **stem half** and the **loop half** of the interface computed on their own.
+  *Show in 3D* draws the protein backbone over the structure in the main window and selects the nucleotides it
+  touches.
+* **The footprint**: the sequence with every nucleotide shaded by how often the kept poses touch it (helices
+  underlined), and the **mapping score** — the F1 of that footprint against the motif you gave, with its
+  precision and recall. On the U1A–U1 snRNA complex a blind run lands on the AUUGCAC loop with a mapping score
+  of 0.88.
+* **Does the protein make this RNA more defined?** What the fold pays to keep the bound site single-stranded
+  (ViennaRNA, the ensemble free energy with that site forced open minus the unconstrained one), how far the
+  nucleotides it pins move across the ensemble against how far the helices move, and what the reliability index
+  (§8.5) says about the part it covers. A loop pinned by a protein is more defined than the same loop alone —
+  which is a statement about the complex, not a new prediction of the free RNA.
+
+Exports: the poses as CSV, the best complex as a PDB file (RNA as chain R, protein as chain P).
+
+**What the numbers are.** A ranking of poses. Not an affinity, never kcal/mol, and not a claim that this
+protein binds this RNA. Measured on fifteen complexes of splicing factors with the intron elements they read
+(U1A, U2B'', Nova-2, U1-70K, Sex-lethal, U2AF65, HuD, SF1, PTBP1, SRSF1, SRSF2, hnRNP A1, hnRNP C, TDP-43,
+MBNL1):
+
+* with **both molecules from the experimental structure**, the answer is acceptable or better at rank 1 for
+  11 of 15 and essentially the experimental complex for 10 of them;
+* with the **RNA predicted from its sequence** — what you have when you dock your own prediction — it is 3
+  of 15 at rank 1. The benchmark says why: a *ceiling* computed per target (what a perfect pose on that
+  predicted RNA could score) has a median of 0.55, so the RNA, not the docking, is usually the limit;
+* but the **footprint survives that**: it lands on the experimental interface with a median F1 of 0.97, 0.8
+  or better for 12 of 15. On a predicted RNA, read which nucleotides are covered rather than the pose.
+
+A stem-loop whose loop carries the sequence is the case it does well; a bare six-nucleotide single strand
+has almost no shape to hold on to, and the benchmark shows that split plainly. Everything, including the
+failures, is in `docs/RNP_DOCKING.md`.
+Command line: `rnafold3d rnpdock --rna x.rcv --protein p.pdb --motif AUUGCAC`.
 
 
 ## 9. Command console
@@ -991,7 +1146,8 @@ simulating it).
   once; a scheme you chose is kept. Color ▸ Nucleotide brings the former view back.
 * Colour schemes: Nucleotide, Helices, **Structure elements** (stem, hairpin loop, internal loop, bulge,
   multibranch loop, pseudoknot, exterior), Base pairing, **Pairing frequency** (fraction of conformations in
-  which a residue is paired), **Switching residues** (partner changes across the ensemble), Flexibility (RMSF),
+  which a residue is paired), **Switching residues** (partner changes across the ensemble),
+  **Reliability (predicted lDDT)** in the four colours of the AlphaFold convention *(0.7.8)*, Flexibility (RMSF),
   Displacement from previous, Position, Nucleotide classic, Uniform, and **Mutation sensitivity** after a
   switch scan. Custom colours from the console go on top of any scheme. Every scheme has a legend.
 * Styles: Studio, Illustrative, Glossy, Depth cue, Plain. Backgrounds: white, paper, ice blue, navy, dark,
@@ -1180,6 +1336,24 @@ one −1 per phosphate, and the cost of burying a charge. **The number it gives 
 affinity, and never a kcal/mol.** A compound is docked as the file draws it (no tautomers, no ring
 conformers) and the RNA is rigid.
 
+### 17.2 RNA–protein docking on the command line *(0.7.8, experimental)*
+
+```
+rnafold3d rnpdock --rna ensemble.rcv --protein domain.pdb [--rna-chain P] [--protein-chains A,B]
+               [--conformation 0] [--exhaustiveness quick|standard|thorough] [--poses 10]
+               [--site 5-12,20] [--motif AUUGCAC] [--rigid-loops] [--hard-loops]
+               [--cores 0] [--seed 20260101] [--out run.json] [--out-pdb complex.pdb]
+```
+
+`--rna` takes an `.rcv` ensemble (every conformation is docked, or one with `--conformation`), or a PDB /
+mmCIF file, whose models are treated as the conformations. `--site` restrains the answer to poses that touch
+those nucleotides, in the numbering RCV shows; `--motif` gives the mapping score of the footprint against that
+motif. `--rigid-loops` and `--hard-loops` switch off the two halves of the stem/loop treatment, which is how
+`benchmark/rnp/dock_benchmark.py` measures what they are worth. The run prints the poses with their interface
+numbers, the mapping score, the conformation table and the stability reading; `--out` writes all of it as JSON
+and `--out-pdb` the best complex (RNA as chain R, protein as chain P). Limits and benchmark:
+`docs/RNP_DOCKING.md`.
+
 ## 18. Testing
 
 * `PYTHONPATH=src python -m unittest discover -s tests` — engine, application back end, `.rcv` format, batch
@@ -1191,7 +1365,7 @@ conformers) and the RNA is rigid.
   data, the confidence features and the mechanism morph (exact end points, chain kept).
 * `python tools/viewer_smoketest.py` — drives the real application in a headless Edge/Chrome (temporary
   profile; a browser that does not load the test page is started once more, and the report says so) through
-  83 scenarios, among them the 2D window, console commands and an example script, the residue
+  87 scenarios, among them the 2D window, console commands and an example script, the residue
   menu, the switch tab, figure panels (preview and export identical), transition videos, `.rcv` save and reopen,
   HTML export, empty-input demo, a FASTA batch, the Tools menu dialogs, embedded PDF fonts, every plot-studio
   plot, the molecular surface and transparency, the plugin template and guide, desktop behaviour (own right-click
@@ -1205,7 +1379,16 @@ conformers) and the RNA is rigid.
   hover, following morphs and superposition, switched in the View menu), `audit76` (2D export, the question
   before cancelling, the progress notes, the page without 3D graphics, a lost and restored graphics context) and
   `langstart` (the start page while typing and while a prediction runs with its notes, and the variants table,
-  in German and Japanese: no English text left; `langnotes` is the screenshot of the progress page in Japanese).
+  in German and Japanese: no English text left; `langnotes` is the screenshot of the progress page in Japanese),
+  and (0.7.8) `rnpwindow` (a real docking run of a small protein against a conformation, the ranked poses with
+  their stem and loop halves, and the protein drawn back into the main window), `reliability` (the section in
+  the Details tab, its two halves and the colour scheme it switches to) and `tabwrap` (no tab name is cut off
+  at any panel width — the bug this version fixes).
+* `tests/test_v078.py` *(0.7.8)* — the RNA–protein docking: the protein reader and its typing, the stem/loop
+  split, the knowledge-based table's signs, the interface descriptors and their stem/loop halves, the FFT
+  (rotations are rotations, and what the transform reports is what the grids say point by point), the loop
+  mover (a torsion keeps every bond length and the stems do not move) and its closure, the mapping score and
+  the footprint, a whole small run twice for the same answer, the reliability report, and the tab bar.
 * `tests/test_v076_audit.py` *(0.7.6)* — the fixes of the 0.7.6 audit: cancelling stops every worker process,
   structures that did not open, readable messages for damaged files and wrong values, the local server, numbered
   sequences, the dot-bracket check, the 2D export in three formats and what is bound to the RNA.
@@ -1239,6 +1422,12 @@ Silicon, macOS Intel, Linux) on GitHub's machines.
   stacking term for unmodified loop bases to compare with, and side chains keep the rotamer chosen on the ideal
   nucleotide during the search (they are re-chosen against the finished model).
 * Pull switching chooses among computed conformations; explorations take minutes; helices are rigid.
+* RNA–protein docking *(0.7.8, experimental)*: the protein is rigid and is docked in the shape its file draws
+  it (no side-chain movement, no induced fit on that side); the RNA's helices are rigid by construction and only
+  its loops and free ends are re-sampled; the score ranks poses and is not an affinity; and the conformation a
+  run picks is the one that fits best among those RCV predicted, which is not the same as the one the cell uses.
+  A bare single strand of a few nucleotides has almost no shape for the search to hold on to and is the case it
+  fails on most often (`docs/RNP_DOCKING.md`).
 * Z-RNA *(0.7.6)*: the A→Z free energies are estimates scaled to a few measured duplexes, not fitted parameters,
   and the Z stem is rigid (one geometry for all alternating sequences); the identification rules need canonical
   pairs and a syn purine in most pairs, so Z-like helices of other sequences or distorted Z helices are not marked.

@@ -396,6 +396,53 @@ function profileChart(values, { color = 'var(--accent)', label, unit = '' } = {}
   return s;
 }
 
+// The reliability index of the shown conformation, split into the part a prediction gets right (the
+// helices) and the part it does not (loops, bulges, junction linkers and free ends). Server:
+// rcv/reliability.py, POST /api/reliability.
+export function reliabilitySection(app, ens) {
+  const k = app.state.conf;
+  return fold(ens, 'reliability', 'Reliability: how much of this model to trust',
+    'One index per nucleotide, 0 to 100, on the scale AlphaFold reports as pLDDT: the local accuracy (lDDT) the nucleotide is expected to have. A model from AlphaFold 3 carries its own pLDDT; anything else is scored by the RCV confidence model. Helices and loops are reported apart, because on the benchmark the helices of an engine model are about twice as accurate as its loops.',
+    st => {
+      if (!st.result && !st.loading && !st.error) queueMicrotask(() => runReliability(app, ens, st));
+      const x = st.result;
+      if (!x) return [status(st), st.loading ? null : el('button', { class: 'btn small', onclick: () => runReliability(app, ens, st) }, icon('check'), 'Measure the reliability')];
+      if (!x.available) return el('div', { class: 'desc', text: 'The confidence model is not installed, and this ensemble carries no pLDDT of its own.' });
+      const row = x.conformations[Math.min(k, x.conformations.length - 1)];
+      const m = x.measured || {};
+      const bandRow = Object.entries(row.bands).map(([name, n]) => `${n} ${name}`).join(' · ');
+      return [
+        el('dl', { class: 'kv' },
+          el('dt', { text: 'Overall' }), el('dd', { text: `${fmt(row.overall, 0)} of 100 (${x.source === 'alphafold3' ? 'AlphaFold 3 pLDDT' : 'RCV confidence model'})` }),
+          el('dt', { text: 'Helices' }), el('dd', { text: row.stem === null ? 'no pairs in this conformation' : `${fmt(row.stem, 0)}` }),
+          el('dt', { text: 'Loops and free ends' }), el('dd', { text: row.flexible === null ? '–' : `${fmt(row.flexible, 0)}` }),
+          el('dt', { text: 'Bands' }), el('dd', { text: bandRow })),
+        table([{ label: 'Region' }, { label: 'Nucleotides', num: true }, { label: 'Mean', num: true }, { label: 'Lowest', num: true }],
+          Object.entries(row.by_element).map(([name, v]) => el('tr', {},
+            el('td', { text: name }), el('td', { class: 'num', text: String(v.n) }),
+            el('td', { class: 'num', text: fmt(v.mean, 0) }), el('td', { class: 'num', text: fmt(v.min, 0) })))),
+        row.weakest.length ? el('div', { class: 'desc', text: 'Weakest stretches: ' + row.weakest.map(w => `${span(ens, w.start, w.end)} (${w.element}, ${fmt(w.mean, 0)})`).join(', ') }) : null,
+        el('div', { class: 'row adv-actions' },
+          el('button', { class: 'btn small', onclick: () => app.setColorScheme('confidence') }, icon('palette'), 'Colour 3D by reliability'),
+          copyButton('Copy as table', () => ['nucleotide\tindex\telement\treliability',
+            ...row.per_residue.map((v, i) => [ens.residues[i].num, ens.sequence[i], row.elements[i], v].join('\t'))].join('\n'))),
+        el('div', { class: 'desc', text: x.verdict }),
+        el('div', { class: 'desc small', text: `What the index was measured to mean (models the confidence model never saw): paired nucleotides reach a true lDDT of ${m.stem_true_lddt ? m.stem_true_lddt.join('–') : '–'}, unpaired ones ${m.loop_true_lddt ? m.loop_true_lddt.join('–') : '–'}; per-nucleotide correlation with the truth ${m.per_nucleotide_r ? m.per_nucleotide_r.test : '–'} (${m.per_nucleotide_r_stem ? m.per_nucleotide_r_stem.test : '–'} in helices, ${m.per_nucleotide_r_loop ? m.per_nucleotide_r_loop.test : '–'} in loops). An experimental structure scores about ${m.native_structures ?? '–'} rather than 100: the top of the scale is compressed.` }),
+      ];
+    });
+}
+
+async function runReliability(app, ens, st) {
+  if (!app.api.online) { st.error = 'This analysis needs the local RCV engine.'; st.draw(); return; }
+  st.loading = true; st.error = null; st.draw();
+  try {
+    const body = ens.serverId ? { document: ens.serverId } : { doc: ens.doc };
+    st.result = await app.api.post('/api/reliability', body);
+  } catch (err) { st.error = err.message; st.result = null; }
+  st.loading = false;
+  st.draw();
+}
+
 export function compareSection(app, ens) {
   const others = [...app.ensembles.values()].filter(e => e.id !== ens.id);
   return fold(ens, 'compare', 'Compare with another ensemble',

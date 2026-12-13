@@ -89,6 +89,92 @@ class TestSite(unittest.TestCase):
         self.assertEqual(same.centre, site.centre)
 
 
+class TestMatchedScreen(unittest.TestCase):
+    def test_an_automatic_pocket_follows_a_nonfirst_state_and_exports_the_scored_pose(self):
+        from rnafold3d.screening import chem, score
+        from rnafold3d.screening.receptor import Receptor
+        from rnafold3d.screening.screen import Screen
+        from scipy.spatial.transform import Rotation
+        doc = load_document([DEMO / '1EHZ_tRNA_prediction'])
+        coords = np.asarray(doc_coords(doc), float)
+        rotation = Rotation.from_rotvec([0.32, -0.71, 1.02]).as_matrix()
+        shift = np.array([17.25, -6.0, 10.5])
+        coords[0] = coords[2] @ rotation.T + shift
+        site, info = screening.site_of(doc, coords, 2, {'mode': 'pocket', 'pocket': 1})
+        partner, _ = screening.matching_site(doc, coords, 0, site, info['residues'], source=2)
+        np.testing.assert_allclose(partner.centre, site.centre @ rotation.T + shift, atol=1e-10)
+        np.testing.assert_allclose(partner.as_dict()['axes'], rotation.T, atol=1e-10)
+        self.assertEqual(partner.size, site.size)
+        self.assertEqual(partner.cropped, site.cropped)
+        rec_a, rec_b = (Receptor.from_document(doc, coords, i) for i in (2, 0))
+        mol = chem.read_sdf(EXAMPLE)[0]  # rigid adenine, so exact_score has no torsional cost
+        sc = Screen(rec_a, site, rec_b, partner, spacing=1., exhaustiveness=(1, 2))
+        result = sc.one(mol, keep_poses=True)
+        self.assertFalse(result.error)
+        self.assertAlmostEqual(result.selectivity, 0.0, places=8)
+        for key, rec in [('a', rec_a), ('b', rec_b)]:
+            self.assertAlmostEqual(score.score(result.poses[key], mol, rec),
+                                   getattr(result, 'score_' + key), places=8)
+
+    def test_both_states_can_choose_a_pose_found_only_in_the_other_search(self):
+        from unittest.mock import patch
+        from rnafold3d.screening import chem, dock, score
+        from rnafold3d.screening.receptor import Receptor
+        from rnafold3d.screening.screen import Screen, Site
+        mol = chem.prepare(['C'], [[0, 0, 0]], name='one atom')
+        a = Receptor([[0, 0, 0]], ['C'], [0], ['C5'], ['C'])
+        b = a.with_coordinates([[4., 0, 0]])
+        site = Site((2., 0, 0), 16., residues=(0,))
+        # Fixed lining anchors with a local change elsewhere in the pocket.
+        anchors = np.eye(3)
+        partner = site.follow(anchors, anchors, (0,))
+        sc = Screen(a, site, b, partner, spacing=1.)
+        def one_local_pose(docker, exhaustiveness, seed, n_poses, receptor, **kwargs):
+            xyz = receptor.xyz.copy()    # each search found a clash in its own state
+            return [dock.Pose(xyz, 0., score.score(xyz, mol, receptor))]
+        with patch.object(dock.Docker, 'run', one_local_pose):
+            result = sc.one(mol, keep_poses=True)
+        np.testing.assert_allclose(result.poses['a'], b.xyz)
+        np.testing.assert_allclose(result.poses['b'], a.xyz)
+        self.assertAlmostEqual(result.score_a, score.score(b.xyz, mol, a))
+        self.assertAlmostEqual(result.score_b, score.score(a.xyz, mol, b))
+
+    def test_pose_limit_keeps_an_in_box_candidate_when_the_best_exact_score_is_outside(self):
+        from unittest.mock import patch
+        from rnafold3d.screening import chem, dock, grid
+        from rnafold3d.screening.receptor import Receptor
+        mol = chem.prepare(['C'], [[0., 0., 0.]], name='one atom')
+        rec = Receptor([[0., 0., 0.]], ['C'], [0], ['C5'], ['C'])
+        g = grid.Grid.for_pocket(rec, centre=(0., 0., 0.), size=8., spacing=1.)
+        docker = dock.Docker(mol, g)
+        centre = np.array([0., 0., 0., 0., 0., 0., 1.])
+        outside = centre.copy()
+        outside[0] = g.hi[0] + 5.  # scores better than a clash at the origin
+        with patch.object(docker, 'start', side_effect=[outside, centre]), \
+             patch.object(docker, 'minimise', side_effect=lambda p: (p, 0.)):
+            poses = docker.run((2, 0), n_poses=1, receptor=rec, inside_only=True)
+        self.assertEqual(len(poses), 1)
+        np.testing.assert_array_equal(poses[0].xyz, [[0., 0., 0.]])
+
+    def test_pdb_site_correspondence_survives_missing_residues_and_row_order(self):
+        from rnafold3d.screening.receptor import read_complex
+        from rnafold3d.screening.screen import match_pdb_site, Site
+        pdb = ROOT / 'benchmark/data/samples/1Y26_A/reference.pdb'
+        lines = [s for s in pdb.read_text().splitlines() if s.startswith('ATOM')]
+        rec, _ = read_complex('\n'.join(lines))
+        deleted = lines[0][21:27]
+        other, _ = read_complex('\n'.join(s for s in reversed(lines) if s[21:27] != deleted))
+        site = Site((9., 22., 4.), 11., residues=(3, 6, 9))
+        match = match_pdb_site(site, rec, other)
+        np.testing.assert_allclose(match.centre, site.centre, atol=1e-10)
+        self.assertEqual({rec.residue_keys[i] for i in site.residues},
+                         {other.residue_keys[i] for i in match.residues})
+        with self.assertRaisesRegex(ValueError, 'no matching'):
+            match_pdb_site(Site(site.centre, site.size, residues=(0,)), rec, other)
+        renamed, _ = read_complex('\n'.join(s[:21] + 'Z' + s[22:] for s in lines))
+        np.testing.assert_allclose(match_pdb_site(site, rec, renamed).centre, site.centre)
+
+
 class TestScreenRoutes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

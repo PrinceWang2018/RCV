@@ -104,8 +104,11 @@ class FoldModel:
     """Kinematic all-atom model for one sequence and one nested secondary structure."""
 
     def __init__(self, sequence, pairs, rb: ResidueBuilder | None = None, explicit_loops: bool = True,
-                 modifications=None, mod_pairs=(), z_pairs=()):
+                 modifications=None, mod_pairs=(), z_pairs=(), known=None):
         self.explicit_loops = explicit_loops
+        # residues whose conformation is given (a template): the kinematic tree runs through them, and a
+        # multiloop is opened where nothing is known (_make_tree)
+        self.known = frozenset(int(r) for r in known or ())
         self.z_pairs = {(min(i, j), max(i, j)) for i, j in z_pairs or ()}   # helices built left-handed (Z-RNA)
         self.modifications = list(modifications or ())
         self.seq = sequence
@@ -534,24 +537,47 @@ class FoldModel:
 
     def _make_tree(self):
         nb = len(self.bodies)
-        parent = list(range(nb))
-
-        def find(x):
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
-            return x
+        self.tree_follows_template = False
         inter = [L for L in self.linkers if L.kind == 'inter']
+
+        def spanning(order):
+            parent = list(range(nb))
+
+            def find(x):
+                while parent[x] != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+            tree, closing = [], []
+            for L in order:
+                ra, rb_ = find(L.body_a), find(L.body_b)
+                if ra != rb_:
+                    parent[ra] = rb_
+                    tree.append(L)
+                else:
+                    closing.append(L)
+            return tree, closing
         # Kruskal: short linkers first; ties -> prefer linkers nearer the 5' end
-        tree = []
-        for L in sorted(inter, key=lambda L: (L.n, L.a)):
-            ra, rb_ = find(L.body_a), find(L.body_b)
-            if ra != rb_:
-                parent[ra] = rb_
-                tree.append(L)
-                L.kind = 'tree'
-            else:
-                L.kind = 'closure'
+        tree, closing = spanning(sorted(inter, key=lambda L: (L.n, L.a)))
+        if self.known:
+            # With a template, the linkers between two stems it places come before the others: the placed stems
+            # stay connected to each other directly, and a multiloop is opened next to a stem the template says
+            # nothing about. Otherwise two template domains can end up joined only through helices without a
+            # template, and these must then give way (and run into each other) to hold the domains where the
+            # template has them. Where this opens the same linkers, the tree above is kept as it is.
+            known = self.known
+
+            def placed(b):
+                res = self.bodies[b].residues
+                return 2 * sum(r in known for r in res) >= len(res)
+            tree2, closing2 = spanning(sorted(inter, key=lambda L: (not (placed(L.body_a) and placed(L.body_b)), L.n, L.a)))
+            if {L.id for L in closing2} != {L.id for L in closing}:
+                tree, closing = tree2, closing2
+                self.tree_follows_template = True
+        for L in tree:
+            L.kind = 'tree'
+        for L in closing:
+            L.kind = 'closure'
         # root: tree centre (minimise eccentricity), tie -> larger body
         adj = {k: [] for k in range(nb)}
         for L in tree:

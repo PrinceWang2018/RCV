@@ -288,6 +288,11 @@ def _mmcif_model(cif, rna_only=True, model_id=None, label='mmCIF'):
                              ep.get('pdbx_seq_one_letter_code_can', [''] * len(ep.get('entity_id', [])))):
         seq_by_entity[eid] = (typ, re.sub(r'\s+', '', can).upper())
     comp_col, atom_col = get('label_comp_id', alt='auth_comp_id'), get('label_atom_id', alt='auth_atom_id')
+    # a file written without label numbering at all (label_seq_id '.' in every row: OpenMM's PDBxFile, so every
+    # model relaxed with OpenMM) carries its residue numbers in auth_seq_id
+    seq_col = get('label_seq_id', alt='auth_seq_id')
+    if 'auth_seq_id' in site and not any(v.lstrip('-').isdigit() for v in seq_col):
+        seq_col = site['auth_seq_id']
     # nucleotides that declare no parent: the base is read from their atoms (inside RNA chains only, see below)
     unknown = {c for c in set(comp_col) if c not in parents and c not in dna_parents and c not in DNA_PARENTS
                and c not in AMINO and c not in WATER}
@@ -304,7 +309,7 @@ def _mmcif_model(cif, rna_only=True, model_id=None, label='mmCIF'):
     row = 0
     try:
         for row, (comp, asym, seq, atom, x, y, z, mdl, eid, aasym, aseq, ins, elem) in enumerate(zip(
-                comp_col, get('label_asym_id', alt='auth_asym_id'), get('label_seq_id', alt='auth_seq_id'), atom_col,
+                comp_col, get('label_asym_id', alt='auth_asym_id'), seq_col, atom_col,
                 site['Cartn_x'], site['Cartn_y'], site['Cartn_z'], model,
                 get('label_entity_id'), get('auth_asym_id', alt='label_asym_id'), get('auth_seq_id', alt='label_seq_id'),
                 get('pdbx_PDB_ins_code'), get('type_symbol'))):

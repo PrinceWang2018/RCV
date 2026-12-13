@@ -1883,6 +1883,20 @@
   "suboptimal with probing data": "结合探测数据的次优",
   "consensus of your alignment": "您的比对的共有结构",
   "with a pseudoknot": "含假结",
-  "Z-RNA form of {0} ({1})": "{0} 的 Z-RNA 形式（{1}）"
+  "Z-RNA form of {0} ({1})": "{0} 的 Z-RNA 形式（{1}）",
+  "RNA–protein docking": "RNA–蛋白质对接",
+  "RNA–protein docking (experimental)…": "RNA–蛋白质对接（实验性）…",
+  "Docking needs the local RCV engine.": "对接需要本地 RCV 引擎。",
+  "Open or predict an RNA first.": "请先打开或预测一个 RNA。",
+  "Reliability (predicted lDDT)": "可靠性（预测 lDDT）",
+  "Reliability: how much of this model to trust": "可靠性：该模型哪些部分可信",
+  "Colour 3D by reliability": "按可靠性为 3D 着色",
+  "Loops and free ends": "环区与游离末端",
+  "Start the docking": "开始对接",
+  "Choose a protein structure…": "选择蛋白质结构…",
+  "Which conformation the protein binds": "蛋白质结合的是哪个构象",
+  "Footprint on the sequence": "序列上的足迹",
+  "Does the protein make this RNA more defined?": "蛋白质是否使这个 RNA 更确定？",
+  "Poses of that conformation": "该构象的对接构型"
  }
 }

@@ -1,76 +1,76 @@
 {
  "summary": {
-  "runs": "runs_v076",
+  "runs": "runs_v078",
   "targets": 15,
   "models": 75,
   "nucleotides": 6095,
-  "model_1_r_over_targets": 0.564,
-  "per_model_r": 0.477,
-  "per_model_bias": 0.066,
-  "per_nucleotide_r": 0.499,
-  "per_nucleotide_mean_abs_error": 0.165,
-  "lddt_model_1": 0.65,
-  "lddt_highest_confidence": 0.615,
-  "lddt_best_of_5": 0.679,
+  "model_1_r_over_targets": 0.581,
+  "per_model_r": 0.545,
+  "per_model_bias": 0.067,
+  "per_nucleotide_r": 0.495,
+  "per_nucleotide_mean_abs_error": 0.167,
+  "lddt_model_1": 0.656,
+  "lddt_highest_confidence": 0.586,
+  "lddt_best_of_5": 0.683,
   "bands": [
    {
     "band": "very low",
     "from": 0.0,
     "to": 0.5,
-    "nucleotides": 1248,
-    "lddt": 0.419,
+    "nucleotides": 1262,
+    "lddt": 0.423,
     "template": {
-     "nucleotides": 486,
-     "lddt": 0.46
+     "nucleotides": 440,
+     "lddt": 0.481
     },
     "no_template": {
-     "nucleotides": 762,
-     "lddt": 0.393
+     "nucleotides": 822,
+     "lddt": 0.392
     }
    },
    {
     "band": "low",
     "from": 0.5,
     "to": 0.65,
-    "nucleotides": 1189,
-    "lddt": 0.591,
+    "nucleotides": 1200,
+    "lddt": 0.58,
     "template": {
-     "nucleotides": 427,
-     "lddt": 0.649
+     "nucleotides": 379,
+     "lddt": 0.637
     },
     "no_template": {
-     "nucleotides": 762,
-     "lddt": 0.559
+     "nucleotides": 821,
+     "lddt": 0.553
     }
    },
    {
     "band": "medium",
     "from": 0.65,
     "to": 0.8,
-    "nucleotides": 1638,
-    "lddt": 0.685,
+    "nucleotides": 1602,
+    "lddt": 0.695,
     "template": {
-     "nucleotides": 739,
-     "lddt": 0.693
+     "nucleotides": 674,
+     "lddt": 0.723
     },
     "no_template": {
-     "nucleotides": 899,
-     "lddt": 0.68
+     "nucleotides": 928,
+     "lddt": 0.675
     }
    },
    {
     "band": "high",
     "from": 0.8,
     "to": 1.0,
-    "nucleotides": 2020,
-    "lddt": 0.708,
+    "nucleotides": 2031,
+    "lddt": 0.702,
     "template": {
-     "nucleotides": 1784,
-     "lddt": 0.706
+     "nucleotides": 1789,
+     "lddt": 0.699
     },
     "no_template": {
-     "nucleotides": 236,
-     "lddt": 0.729
+     "nucleotides": 242,
+     "lddt": 0.728
     }
    }
   ]
@@ -83,38 +83,38 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.7123,
-     "lddt": 0.6658,
-     "r_per_nucleotide": 0.629,
+     "confidence": 0.7293,
+     "lddt": 0.666,
+     "r_per_nucleotide": 0.54,
      "template": "7LYF_A+1I9F_A"
     },
     {
      "rank": 2,
-     "confidence": 0.7102,
-     "lddt": 0.7307,
-     "r_per_nucleotide": 0.663,
-     "template": "7LYG_A"
-    },
-    {
-     "rank": 3,
-     "confidence": 0.7244,
-     "lddt": 0.7225,
-     "r_per_nucleotide": 0.714,
+     "confidence": 0.7129,
+     "lddt": 0.7437,
+     "r_per_nucleotide": 0.739,
      "template": "8S95_C"
     },
     {
+     "rank": 3,
+     "confidence": 0.6997,
+     "lddt": 0.7263,
+     "r_per_nucleotide": 0.709,
+     "template": "7LYG_A"
+    },
+    {
      "rank": 4,
-     "confidence": 0.7241,
-     "lddt": 0.6545,
-     "r_per_nucleotide": 0.538,
+     "confidence": 0.7295,
+     "lddt": 0.664,
+     "r_per_nucleotide": 0.385,
      "template": "7LYF_A+1I9F_A"
     },
     {
      "rank": 5,
-     "confidence": 0.6929,
-     "lddt": 0.7061,
-     "r_per_nucleotide": 0.697,
-     "template": "7LYG_A"
+     "confidence": 0.7282,
+     "lddt": 0.7349,
+     "r_per_nucleotide": 0.716,
+     "template": "8S95_C"
     }
    ]
   },
@@ -209,37 +209,37 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.8127,
-     "lddt": 0.7742,
-     "r_per_nucleotide": 0.678,
+     "confidence": 0.8164,
+     "lddt": 0.7793,
+     "r_per_nucleotide": 0.673,
      "template": "8DP3_R"
     },
     {
      "rank": 2,
-     "confidence": 0.8079,
-     "lddt": 0.7428,
-     "r_per_nucleotide": 0.651,
+     "confidence": 0.7957,
+     "lddt": 0.7424,
+     "r_per_nucleotide": 0.65,
      "template": "8SP9_C"
     },
     {
      "rank": 3,
-     "confidence": 0.7463,
-     "lddt": 0.627,
-     "r_per_nucleotide": 0.443,
+     "confidence": 0.7289,
+     "lddt": 0.6298,
+     "r_per_nucleotide": 0.286,
      "template": "8S95_C"
     },
     {
      "rank": 4,
-     "confidence": 0.7643,
-     "lddt": 0.6328,
-     "r_per_nucleotide": 0.434,
+     "confidence": 0.7809,
+     "lddt": 0.6412,
+     "r_per_nucleotide": 0.269,
      "template": "8S95_C"
     },
     {
      "rank": 5,
-     "confidence": 0.6839,
-     "lddt": 0.6083,
-     "r_per_nucleotide": 0.496,
+     "confidence": 0.6914,
+     "lddt": 0.6295,
+     "r_per_nucleotide": 0.574,
      "template": "8S95_C"
     }
    ]
@@ -293,37 +293,37 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.5881,
-     "lddt": 0.6051,
-     "r_per_nucleotide": 0.475,
+     "confidence": 0.6535,
+     "lddt": 0.62,
+     "r_per_nucleotide": 0.363,
      "template": "7UO1_C"
     },
     {
      "rank": 2,
-     "confidence": 0.7847,
-     "lddt": 0.5834,
-     "r_per_nucleotide": 0.219,
+     "confidence": 0.7891,
+     "lddt": 0.5825,
+     "r_per_nucleotide": 0.189,
      "template": "4V9K_AW"
     },
     {
      "rank": 3,
-     "confidence": 0.7788,
-     "lddt": 0.5815,
-     "r_per_nucleotide": 0.218,
+     "confidence": 0.7782,
+     "lddt": 0.5721,
+     "r_per_nucleotide": 0.267,
      "template": "7Q4K_D2"
     },
     {
      "rank": 4,
-     "confidence": 0.7939,
-     "lddt": 0.585,
-     "r_per_nucleotide": 0.149,
+     "confidence": 0.799,
+     "lddt": 0.588,
+     "r_per_nucleotide": 0.129,
      "template": "4V9K_AW"
     },
     {
      "rank": 5,
-     "confidence": 0.7737,
-     "lddt": 0.5861,
-     "r_per_nucleotide": 0.258,
+     "confidence": 0.7672,
+     "lddt": 0.5914,
+     "r_per_nucleotide": 0.182,
      "template": "7Q4K_D2"
     }
    ]
@@ -335,37 +335,37 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.5881,
-     "lddt": 0.612,
-     "r_per_nucleotide": 0.559,
+     "confidence": 0.6535,
+     "lddt": 0.6322,
+     "r_per_nucleotide": 0.51,
      "template": "7UO1_C"
     },
     {
      "rank": 2,
-     "confidence": 0.7847,
-     "lddt": 0.6385,
-     "r_per_nucleotide": 0.258,
+     "confidence": 0.7891,
+     "lddt": 0.637,
+     "r_per_nucleotide": 0.244,
      "template": "4V9K_AW"
     },
     {
      "rank": 3,
-     "confidence": 0.7788,
-     "lddt": 0.6406,
-     "r_per_nucleotide": 0.235,
+     "confidence": 0.7782,
+     "lddt": 0.6335,
+     "r_per_nucleotide": 0.289,
      "template": "7Q4K_D2"
     },
     {
      "rank": 4,
-     "confidence": 0.7939,
-     "lddt": 0.6376,
-     "r_per_nucleotide": 0.264,
+     "confidence": 0.799,
+     "lddt": 0.6426,
+     "r_per_nucleotide": 0.216,
      "template": "4V9K_AW"
     },
     {
      "rank": 5,
-     "confidence": 0.7737,
-     "lddt": 0.6385,
-     "r_per_nucleotide": 0.353,
+     "confidence": 0.7672,
+     "lddt": 0.6514,
+     "r_per_nucleotide": 0.276,
      "template": "7Q4K_D2"
     }
    ]
@@ -377,37 +377,37 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.6798,
-     "lddt": 0.7015,
-     "r_per_nucleotide": 0.716,
+     "confidence": 0.6888,
+     "lddt": 0.7121,
+     "r_per_nucleotide": 0.662,
      "template": "5BTP_B"
     },
     {
      "rank": 2,
-     "confidence": 0.7232,
-     "lddt": 0.7029,
-     "r_per_nucleotide": 0.721,
-     "template": "5BTP_B"
+     "confidence": 0.7964,
+     "lddt": 0.6304,
+     "r_per_nucleotide": 0.449,
+     "template": "4ZNP_A"
     },
     {
      "rank": 3,
-     "confidence": 0.7052,
-     "lddt": 0.7095,
-     "r_per_nucleotide": 0.64,
+     "confidence": 0.7119,
+     "lddt": 0.7148,
+     "r_per_nucleotide": 0.735,
      "template": "5BTP_B"
     },
     {
      "rank": 4,
-     "confidence": 0.7833,
-     "lddt": 0.6931,
-     "r_per_nucleotide": 0.445,
-     "template": "5BTP_B"
+     "confidence": 0.9026,
+     "lddt": 0.6111,
+     "r_per_nucleotide": 0.123,
+     "template": "4ZNP_A"
     },
     {
      "rank": 5,
-     "confidence": 0.7315,
-     "lddt": 0.7056,
-     "r_per_nucleotide": 0.562,
+     "confidence": 0.6788,
+     "lddt": 0.7068,
+     "r_per_nucleotide": 0.71,
      "template": "5BTP_B"
     }
    ]
@@ -419,37 +419,37 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.6941,
-     "lddt": 0.695,
-     "r_per_nucleotide": 0.696,
+     "confidence": 0.7033,
+     "lddt": 0.7049,
+     "r_per_nucleotide": 0.62,
      "template": "5BTP_B"
     },
     {
      "rank": 2,
-     "confidence": 0.7364,
-     "lddt": 0.6929,
-     "r_per_nucleotide": 0.687,
-     "template": "5BTP_B"
+     "confidence": 0.8125,
+     "lddt": 0.6408,
+     "r_per_nucleotide": 0.363,
+     "template": "4ZNP_A"
     },
     {
      "rank": 3,
-     "confidence": 0.7161,
-     "lddt": 0.701,
-     "r_per_nucleotide": 0.605,
+     "confidence": 0.7282,
+     "lddt": 0.7076,
+     "r_per_nucleotide": 0.723,
      "template": "5BTP_B"
     },
     {
      "rank": 4,
-     "confidence": 0.7832,
-     "lddt": 0.6949,
-     "r_per_nucleotide": 0.459,
-     "template": "5BTP_B"
+     "confidence": 0.9034,
+     "lddt": 0.6218,
+     "r_per_nucleotide": 0.068,
+     "template": "4ZNP_A"
     },
     {
      "rank": 5,
-     "confidence": 0.7327,
-     "lddt": 0.6994,
-     "r_per_nucleotide": 0.624,
+     "confidence": 0.6925,
+     "lddt": 0.6989,
+     "r_per_nucleotide": 0.692,
      "template": "5BTP_B"
     }
    ]
@@ -461,16 +461,16 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.7829,
-     "lddt": 0.9598,
-     "r_per_nucleotide": 0.161,
+     "confidence": 0.8064,
+     "lddt": 0.9595,
+     "r_per_nucleotide": 0.209,
      "template": "4XWF_A"
     },
     {
      "rank": 2,
-     "confidence": 0.8371,
-     "lddt": 0.5139,
-     "r_per_nucleotide": 0.448,
+     "confidence": 0.8227,
+     "lddt": 0.5042,
+     "r_per_nucleotide": 0.401,
      "template": "4ZNP_A"
     },
     {
@@ -503,16 +503,16 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.7829,
-     "lddt": 0.8672,
-     "r_per_nucleotide": -0.065,
+     "confidence": 0.8064,
+     "lddt": 0.8665,
+     "r_per_nucleotide": -0.045,
      "template": "4XWF_A"
     },
     {
      "rank": 2,
-     "confidence": 0.8371,
-     "lddt": 0.521,
-     "r_per_nucleotide": 0.44,
+     "confidence": 0.8227,
+     "lddt": 0.5123,
+     "r_per_nucleotide": 0.408,
      "template": "4ZNP_A"
     },
     {
@@ -545,38 +545,38 @@
    "models": [
     {
      "rank": 1,
-     "confidence": 0.8594,
-     "lddt": 0.4792,
-     "r_per_nucleotide": -0.001,
+     "confidence": 0.8907,
+     "lddt": 0.4984,
+     "r_per_nucleotide": -0.218,
      "template": "7LJ3_B"
     },
     {
      "rank": 2,
-     "confidence": 0.8749,
-     "lddt": 0.5652,
-     "r_per_nucleotide": 0.137,
-     "template": "5E6M_C"
-    },
-    {
-     "rank": 3,
-     "confidence": 0.8868,
-     "lddt": 0.7153,
-     "r_per_nucleotide": -0.087,
+     "confidence": 0.8847,
+     "lddt": 0.7123,
+     "r_per_nucleotide": 0.036,
      "template": "8QPP_U"
     },
     {
+     "rank": 3,
+     "confidence": 0.8216,
+     "lddt": 0.682,
+     "r_per_nucleotide": 0.211,
+     "template": "6POM_B"
+    },
+    {
      "rank": 4,
-     "confidence": 0.8066,
-     "lddt": 0.5071,
-     "r_per_nucleotide": 0.452,
-     "template": "5E6M_C"
+     "confidence": 0.533,
+     "lddt": 0.4676,
+     "r_per_nucleotide": 0.41,
+     "template": null
     },
     {
      "rank": 5,
-     "confidence": 0.849,
-     "lddt": 0.5641,
-     "r_per_nucleotide": 0.231,
-     "template": "5E6M_C"
+     "confidence": 0.525,
+     "lddt": 0.4433,
+     "r_per_nucleotide": 0.45,
+     "template": null
     }
    ]
   },

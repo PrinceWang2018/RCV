@@ -15,6 +15,18 @@ residue's C4' (int8, 0.1 A), backbone/glycosidic torsions (int8, 1.4 degree) and
 
     python tools/build_template_library.py --cache ~/.cache/rcv_templates --out src/rnafold3d/data/pdb_rna_v2.npz
     python tools/build_template_library.py --repack old_schema1.npz --out src/rnafold3d/data/pdb_rna_v2.npz
+
+Dated supplement (benchmarks only, not part of the installer). One chain per class is not enough for a
+benchmark that restricts templates to a date: when the representative of a class was released after that date,
+an earlier structure of the same molecule may exist and is hidden. `--dated-supplement` writes, for the classes
+of an existing library, every member that was the best-ranked one of its class at some date and is not in the
+library (walking the members by release date, a member is kept when it ranks above all earlier ones). The
+engine reads the file named by RNAFOLD3D_TEMPLATE_SUPPLEMENT and uses these chains only under a cutoff date,
+and only when no better-ranked member of the class is allowed (templates.Library.allowed): predictions without
+a cutoff do not change.
+
+    python tools/build_template_library.py --cache ~/.cache/rcv_templates --dated-supplement \
+        --library src/rnafold3d/data/pdb_rna_v2.npz --out benchmark/data/pdb_rna_dated_v2.npz
 """
 from __future__ import annotations
 
@@ -201,6 +213,117 @@ def process_chain(pdb, model, chain, cache):
     return {'seq': seq, 'xyz': xyz, 'tor': tor, 'pairs': pairs, 'observed': observed}
 
 
+def assemble(jobs, results, max_length, extra_meta=None):
+    """Arrays of the library file from processed chains (chains that are too short, too long or too large
+    for the coordinate grid are left out)."""
+    seqs, xyzs, tors, pairs, meta, offsets, origins = [], [], [], [], [], [0], []
+    for j, r in zip(jobs, results):
+        if r is None or r['observed'] < MIN_LEN or len(r['seq']) > max_length:
+            continue
+        xyz = r['xyz']
+        ok = ~np.isnan(xyz[:, :, 0])
+        origin = np.nanmean(xyz[:, 1], axis=0)
+        q = np.where(ok[:, :, None], np.round((xyz - origin) * SCALE), MISSING)
+        if np.nanmax(np.abs(np.where(ok[:, :, None], q, 0))) >= 32767:
+            continue                                     # chain too large for the int16 grid
+        t = np.where(np.isnan(r['tor']), MISSING, np.round(r['tor'] * 100))
+        base = offsets[-1]
+        seqs.append(r['seq'])
+        xyzs.append(q.astype(np.int16))
+        tors.append(t.astype(np.int16))
+        pairs += [(base + i, base + jj) for i, jj in r['pairs']]
+        origins.append(origin.astype(np.float32))
+        offsets.append(base + len(r['seq']))
+        meta.append({'pdb': j['pdb'], 'model': j['model'], 'chain': j['chain'], 'class': j['class'], 'rank': j['rank'],
+                     'release': j['release'], 'method': j['method'], 'resolution': j['resolution'],
+                     'title': j['title'][:120], 'length': len(r['seq']), 'observed': r['observed'],
+                     'n_pairs': len(r['pairs']), **(extra_meta or {})})
+    return ''.join(seqs), offsets, np.concatenate(xyzs), np.concatenate(tors), pairs, origins, meta
+
+
+def process_jobs(jobs, cache, workers):
+    """Download and process every chain of `jobs`; returns (results in the order of jobs, number of errors)."""
+    results = [None] * len(jobs)
+
+    def work(k):
+        j = jobs[k]
+        try:
+            return k, process_chain(j['pdb'], j['model'], j['chain'], cache), None
+        except Exception as exc:
+            return k, None, f'{type(exc).__name__}: {exc}'
+    errors = 0
+    with cf.ThreadPoolExecutor(workers) as ex:
+        futs = [ex.submit(work, k) for k in range(len(jobs))]
+        for n_done, f in enumerate(cf.as_completed(futs), 1):
+            k, res, err = f.result()
+            if err:
+                errors += 1
+                print('  error', jobs[k]['pdb'], jobs[k]['chain'], err, flush=True)
+            results[k] = res
+            if n_done % 200 == 0:
+                print(f'  {n_done}/{len(jobs)} chains', flush=True)
+    return results, errors
+
+
+def dated_members(classes, dates, have):
+    """Members that were the best-ranked one of their class at some date and are not in the library.
+
+    classes: parse_nr(); dates: release_dates(); have: {(pdb, chain)} of the library. Only classes whose
+    representative is in the library are looked at (the others were left out for their length). Returns
+    [(class id, release date, rank, member)]."""
+    def present(ife):
+        return all((p.split('|')[0], p.split('|')[2]) in have for p in ife.split('+'))
+    out = []
+    for c in classes:
+        if not present(c['members'][0]):
+            continue
+        mem = sorted((dates.get(ife.split('|')[0], {}).get('release', ''), k, ife) for k, ife in enumerate(c['members']))
+        best = len(c['members'])
+        for d, k, ife in mem:
+            if d and k < best:
+                best = k
+                if not present(ife):
+                    out.append((c['id'], d, k, ife))
+    return out
+
+
+def build_dated_supplement(a, cache):
+    """The file described in the module text: earlier-released members of the classes of an existing library."""
+    lib_info = json.loads(bytes(np.load(a.library)['info']).decode())
+    have = {(m['pdb'], m['chain']) for m in lib_info['chains']}
+    nr_path = cache / 'nr_all.csv'
+    if not nr_path.exists():
+        nr_path.write_bytes(fetch(NR_URL))
+    classes = parse_nr(nr_path.read_text())
+    ids = {m.split('|')[0] for c in classes for ife in c['members'] for m in ife.split('+')}
+    dates = release_dates(ids, cache)
+    members = [m for m in dated_members(classes, dates, have) if m[1] >= a.since]
+    jobs, seen = [], set()
+    for cid, _d, k, ife in members:
+        for part in ife.split('+'):
+            pdb, model, chain = part.split('|')
+            if (pdb, model, chain) in seen or (pdb, chain) in have:
+                continue
+            seen.add((pdb, model, chain))
+            jobs.append({'class': cid, 'rank': k, 'pdb': pdb, 'model': model, 'chain': chain,
+                         **dates.get(pdb, {'release': '', 'method': '', 'resolution': None, 'title': ''})})
+    print(f'{len(members)} earlier members of {len({m[0] for m in members})} classes, {len(jobs)} chains to process')
+    results, errors = process_jobs(jobs, cache, a.workers)
+    seq_all, offsets, xyz_all, tor_all, pairs, origins, meta = assemble(jobs, results, a.max_length, {'dated': True})
+    info = {'schema': 'rnafold3d.templates/1', 'created': datetime.date.today().isoformat(),
+            'source': f"earlier-released class members for {Path(a.library).name} ({lib_info.get('created')}); "
+                      'BGSU RNA 3D Hub non-redundant list (all resolutions); coordinates RCSB PDB ModelServer',
+            'dated_supplement_of': Path(a.library).name, 'since': a.since,
+            'atoms': list(ATOMS), 'scale_per_angstrom': SCALE, 'missing': MISSING,
+            'torsions': ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'chi'], 'min_observed': MIN_LEN,
+            'chains': meta}
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    save(out, seq_all, offsets, xyz_all, tor_all, pairs, origins, info)
+    print(f'{len(meta)} chains, {offsets[-1]} residues, {len(pairs)} pairs, {errors} download/parse errors -> '
+          f'{out} ({out.stat().st_size / 1e6:.1f} MB)')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--cache')
@@ -210,6 +333,12 @@ def main():
     ap.add_argument('--max-length', type=int, default=5000)
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--limit', type=int, default=0, help='first N classes only (testing)')
+    ap.add_argument('--dated-supplement', action='store_true',
+                    help='write the earlier-released class members missing from --library (benchmarks)')
+    ap.add_argument('--library', default=str(ROOT / 'src' / 'rnafold3d' / 'data' / 'pdb_rna_v2.npz'),
+                    help='--dated-supplement: the library the supplement belongs to')
+    ap.add_argument('--since', default='1900-01-01',
+                    help='--dated-supplement: only members released on or after this date')
     a = ap.parse_args()
     if a.repack:
         return repack(a.repack, a.out)
@@ -217,6 +346,8 @@ def main():
         ap.error('--cache is required to build')
     cache = Path(a.cache).expanduser()
     cache.mkdir(parents=True, exist_ok=True)
+    if a.dated_supplement:
+        return build_dated_supplement(a, cache)
     nr_path = cache / 'nr_all.csv'
     if not nr_path.exists():
         nr_path.write_bytes(fetch(NR_URL))
@@ -255,55 +386,15 @@ def main():
                 jobs.append({'class': c['id'], 'rank': k, 'pdb': pdb, 'model': model, 'chain': chain,
                              **dates.get(pdb, {'release': '', 'method': '', 'resolution': None, 'title': ''})})
     print(f'{len(jobs)} chains to process')
-    results = [None] * len(jobs)
-
-    def work(k):
-        j = jobs[k]
-        try:
-            return k, process_chain(j['pdb'], j['model'], j['chain'], cache), None
-        except Exception as exc:
-            return k, None, f'{type(exc).__name__}: {exc}'
-    errors = 0
-    with cf.ThreadPoolExecutor(a.workers) as ex:
-        futs = [ex.submit(work, k) for k in range(len(jobs))]
-        for n_done, f in enumerate(cf.as_completed(futs), 1):
-            k, res, err = f.result()
-            if err:
-                errors += 1
-                print('  error', jobs[k]['pdb'], jobs[k]['chain'], err, flush=True)
-            results[k] = res
-            if n_done % 200 == 0:
-                print(f'  {n_done}/{len(jobs)} chains', flush=True)
-    # assemble
-    seqs, xyzs, tors, pairs, meta, offsets, origins = [], [], [], [], [], [0], []
-    for j, r in zip(jobs, results):
-        if r is None or r['observed'] < MIN_LEN or len(r['seq']) > a.max_length:
-            continue
-        xyz = r['xyz']
-        ok = ~np.isnan(xyz[:, :, 0])
-        origin = np.nanmean(xyz[:, 1], axis=0)
-        q = np.where(ok[:, :, None], np.round((xyz - origin) * SCALE), MISSING)
-        if np.nanmax(np.abs(np.where(ok[:, :, None], q, 0))) >= 32767:
-            continue                                     # chain too large for the int16 grid
-        t = np.where(np.isnan(r['tor']), MISSING, np.round(r['tor'] * 100))
-        base = offsets[-1]
-        seqs.append(r['seq'])
-        xyzs.append(q.astype(np.int16))
-        tors.append(t.astype(np.int16))
-        pairs += [(base + i, base + jj) for i, jj in r['pairs']]
-        origins.append(origin.astype(np.float32))
-        offsets.append(base + len(r['seq']))
-        meta.append({'pdb': j['pdb'], 'model': j['model'], 'chain': j['chain'], 'class': j['class'], 'rank': j['rank'],
-                     'release': j['release'], 'method': j['method'], 'resolution': j['resolution'],
-                     'title': j['title'][:120], 'length': len(r['seq']), 'observed': r['observed'],
-                     'n_pairs': len(r['pairs'])})
+    results, errors = process_jobs(jobs, cache, a.workers)
+    seq_all, offsets, xyz_all, tor_all, pairs, origins, meta = assemble(jobs, results, a.max_length)
     info = {'schema': 'rnafold3d.templates/1', 'created': datetime.date.today().isoformat(),
             'source': f'BGSU RNA 3D Hub non-redundant list (all resolutions) {nr_release}; coordinates RCSB PDB ModelServer',
             'split_date': a.split_date, 'atoms': list(ATOMS), 'scale_per_angstrom': SCALE, 'missing': MISSING,
             'torsions': ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'chi'], 'min_observed': MIN_LEN,
             'chains': meta}
     out = Path(a.out)
-    save(out, ''.join(seqs), offsets, np.concatenate(xyzs), np.concatenate(tors), pairs, origins, info)
+    save(out, seq_all, offsets, xyz_all, tor_all, pairs, origins, info)
     print(f'{len(meta)} chains, {offsets[-1]} residues, {len(pairs)} pairs, {errors} download/parse errors -> '
           f'{out} ({out.stat().st_size / 1e6:.1f} MB)')
 

@@ -1,0 +1,4 @@
+# downloaded references, RCV runs and their logs: reproducible with compare.py
+cache/
+runs_*/
+runs_*.log

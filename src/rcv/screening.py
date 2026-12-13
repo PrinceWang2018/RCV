@@ -132,22 +132,17 @@ def site_of(doc, coords, k, spec, burial_min=None):
                   'n_pockets': len(found)}
 
 
-def matching_site(doc, coords, k, site, residues):
-    """The same site on the other conformation: the box around the nucleotides that lined the first one.
+def matching_site(doc, coords, k, site, residues, source=0):
+    """Move the original pocket box with its lining atoms from the source conformation to k.
 
-    Not the pockets of the second conformation — the question a two-state screen asks is what happens to
-    *this* site when the RNA changes shape, and the pocket may have closed there entirely (which is the
-    interesting answer, and it has no pocket to match).
+    A fixed box without residue anchors uses the document coordinate frame.
     """
-    from rnafold3d.screening.screen import Site
     xyz = np.asarray(coords, float)[k]
     res = [int(r) for r in (residues or site.residues)]
-    if not res:
-        return Site(centre=site.centre, size=site.size, label='the same box'), {'mode': 'box'}
     atoms = np.isin(np.asarray(doc['atoms']['residue'], int), res)
     if not atoms.any():
-        return Site(centre=site.centre, size=site.size, label='the same box'), {'mode': 'box'}
-    other = Site.from_atoms(xyz[atoms], label='the same nucleotides', residues=res)
+        return site.fixed_partner(), {'mode': 'box'}
+    other = site.follow(np.asarray(coords[source], float)[atoms], xyz[atoms], res)
     return other, {'mode': 'residues', 'residues': res}
 
 
@@ -238,7 +233,7 @@ class ScreenJob(Job):
         self.sites = {'a': dict(site_a.as_dict(), **info_a)}
         rec_b = site_b = None
         if self.b is not None:
-            site_b, info_b = matching_site(doc, coords, self.b, site_a, info_a.get('residues'))
+            site_b, info_b = matching_site(doc, coords, self.b, site_a, info_a.get('residues'), self.a)
             rec_b = Receptor.from_document(doc, coords, self.b)
             self.sites['b'] = dict(site_b.as_dict(), **info_b)
         self.stage('site', 'done', site_a.label or 'a box')

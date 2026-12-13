@@ -1,0 +1,11841 @@
+{
+ "created": "2026-12-10",
+ "resolution_max": 3.0,
+ "families": 389,
+ "excluded_entries": [
+  "1A9N",
+  "1B7F",
+  "1CVJ",
+  "1EC6",
+  "1FXL",
+  "1K1G",
+  "1URN",
+  "2AD9",
+  "2ADC",
+  "2G4B",
+  "2LEB",
+  "2M8D",
+  "2MXY",
+  "3D2S",
+  "4BS2",
+  "4PKD",
+  "5MPG"
+ ],
+ "excluded_clusters": [
+  "1069_30",
+  "13745_30",
+  "14529_30",
+  "14649_30",
+  "1527_30",
+  "21716_30",
+  "23221_30",
+  "3068_30",
+  "3306_30",
+  "39772_30",
+  "4317_30",
+  "4538_30",
+  "5385_30",
+  "70765_30",
+  "8467_30",
+  "uniprot:P07910",
+  "uniprot:P08579",
+  "uniprot:P08621",
+  "uniprot:P09012",
+  "uniprot:P09651",
+  "uniprot:P09661",
+  "uniprot:P11940",
+  "uniprot:P19339",
+  "uniprot:P26368",
+  "uniprot:P26378",
+  "uniprot:P26599",
+  "uniprot:Q01130",
+  "uniprot:Q06AA4",
+  "uniprot:Q07955",
+  "uniprot:Q13148",
+  "uniprot:Q15637",
+  "uniprot:Q9NR56",
+  "uniprot:Q9UNW9"
+ ],
+ "min_rna_length": 8,
+ "n_searched": 2299,
+ "entries": {
+  "10FC": {
+   "title": "E. coli TGT covalent intermediate with 2 tRNAs",
+   "resolution": 2.72,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 375
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 85
+    }
+   ],
+   "clusters": [
+    "212_30",
+    "uniprot:P0A847"
+   ]
+  },
+  "13FK": {
+   "title": "Crystal Structure of TK0807 Dimethyltransferase Bound to SAH and Monomethylated RNA",
+   "resolution": 2.05,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 386
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "92573_30",
+    "uniprot:Q5JH73"
+   ]
+  },
+  "1ASY": {
+   "title": "CLASS II AMINOACYL TRANSFER RNA SYNTHETASES: CRYSTAL STRUCTURE OF YEAST ASPARTYL-TRNA SYNTHETASE COMPLEXED WITH TRNA ASP",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 490
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R",
+      "S"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "6801_30",
+    "uniprot:P04802"
+   ]
+  },
+  "1BMV": {
+   "title": "PROTEIN-RNA INTERACTIONS IN AN ICOSAHEDRAL VIRUS AT 3.0 ANGSTROMS RESOLUTION",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "2"
+     ],
+     "length": 374
+    },
+    {
+     "chains": [
+      "1"
+     ],
+     "length": 198
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "M"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "17547_30",
+    "uniprot:P23009",
+    "17546_30",
+    "uniprot:P23009"
+   ]
+  },
+  "1C0A": {
+   "title": "CRYSTAL STRUCTURE OF THE E. COLI ASPARTYL-TRNA SYNTHETASE : TRNAASP : ASPARTYL-ADENYLATE COMPLEX",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 585
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "164_30",
+    "uniprot:P21889"
+   ]
+  },
+  "1DFU": {
+   "title": "CRYSTAL STRUCTURE OF E.COLI RIBOSOMAL PROTEIN L25 COMPLEXED WITH A 5S RRNA FRAGMENT AT 1.8 A RESOLUTION",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 94
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "N"
+     ],
+     "length": 19
+    },
+    {
+     "chains": [
+      "M"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "121_30",
+    "uniprot:P68919"
+   ]
+  },
+  "1DI2": {
+   "title": "CRYSTAL STRUCTURE OF A DSRNA-BINDING DOMAIN COMPLEXED WITH DSRNA: MOLECULAR BASIS OF DOUBLE-STRANDED RNA-PROTEIN INTERACTIONS",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 69
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "E",
+      "G"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "4488_30",
+    "uniprot:Q91836"
+   ]
+  },
+  "1F7U": {
+   "title": "CRYSTAL STRUCTURE OF THE ARGINYL-TRNA SYNTHETASE COMPLEXED WITH THE TRNA(ARG) AND L-ARG",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 607
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "2985_30",
+    "uniprot:Q05506"
+   ]
+  },
+  "1FEU": {
+   "title": "CRYSTAL STRUCTURE OF RIBOSOMAL PROTEIN TL5, ONE OF THE CTC FAMILY PROTEINS, COMPLEXED WITH A FRAGMENT OF 5S RRNA.",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 206
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 19
+    },
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "538_30",
+    "uniprot:P56930"
+   ]
+  },
+  "1FFY": {
+   "title": "INSIGHTS INTO EDITING FROM AN ILE-TRNA SYNTHETASE STRUCTURE WITH TRNA(ILE) AND MUPIROCIN",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 917
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "303_30",
+    "uniprot:P41972"
+   ]
+  },
+  "1G1X": {
+   "title": "STRUCTURE OF RIBOSOMAL PROTEINS S15, S6, S18, AND 16S RIBOSOMAL RNA",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "F"
+     ],
+     "length": 98
+    },
+    {
+     "chains": [
+      "B",
+      "G"
+     ],
+     "length": 88
+    },
+    {
+     "chains": [
+      "C",
+      "H"
+     ],
+     "length": 88
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "I"
+     ],
+     "length": 41
+    },
+    {
+     "chains": [
+      "E",
+      "J"
+     ],
+     "length": 44
+    }
+   ],
+   "clusters": [
+    "330_30",
+    "uniprot:Q5SLP8",
+    "11_30",
+    "uniprot:Q5SJ76",
+    "288_30",
+    "uniprot:Q5SLQ0"
+   ]
+  },
+  "1GAX": {
+   "title": "CRYSTAL STRUCTURE OF THERMUS THERMOPHILUS VALYL-TRNA SYNTHETASE COMPLEXED WITH TRNA(VAL) AND VALYL-ADENYLATE ANALOGUE",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 862
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "3412_30",
+    "uniprot:P96142"
+   ]
+  },
+  "1H4S": {
+   "title": "Prolyl-tRNA synthetase from Thermus thermophilus complexed with tRNApro(CGG) and a prolyl-adenylate analogue",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 477
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "1745_30",
+    "uniprot:Q5SM28"
+   ]
+  },
+  "1HC8": {
+   "title": "CRYSTAL STRUCTURE OF A CONSERVED RIBOSOMAL PROTEIN-RNA COMPLEX",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 76
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 58
+    }
+   ],
+   "clusters": [
+    "111_30",
+    "uniprot:P56210"
+   ]
+  },
+  "1HQ1": {
+   "title": "STRUCTURAL AND ENERGETIC ANALYSIS OF RNA RECOGNITION BY A UNIVERSALLY CONSERVED PROTEIN FROM THE SIGNAL RECOGNITION PARTICLE",
+   "resolution": 1.52,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 105
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 49
+    }
+   ],
+   "clusters": [
+    "2430_30",
+    "uniprot:P0AGD7"
+   ]
+  },
+  "1I6U": {
+   "title": "RNA-PROTEIN INTERACTIONS: THE CRYSTAL STRUCTURE OF RIBOSOMAL PROTEIN S8/RRNA COMPLEX FROM METHANOCOCCUS JANNASCHII",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 130
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 37
+    }
+   ],
+   "clusters": [
+    "262_30",
+    "uniprot:P54041"
+   ]
+  },
+  "1J1U": {
+   "title": "Crystal structure of archaeal tyrosyl-tRNA synthetase complexed with tRNA(Tyr) and L-tyrosine",
+   "resolution": 1.95,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 306
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "3708_30",
+    "uniprot:Q57834"
+   ]
+  },
+  "1JBS": {
+   "title": "Crystal structure of ribotoxin restrictocin and a 29-mer SRD RNA analog",
+   "resolution": 1.97,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 149
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "19736_30",
+    "uniprot:P67876"
+   ]
+  },
+  "1JID": {
+   "title": "Human SRP19 in complex with helix 6 of Human SRP RNA",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 128
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "6473_30",
+    "uniprot:P09132"
+   ]
+  },
+  "1K8W": {
+   "title": "Crystal structure of the E. coli pseudouridine synthase TruB bound to a T stem-loop RNA",
+   "resolution": 1.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 327
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 22
+    }
+   ],
+   "clusters": [
+    "1062_30",
+    "uniprot:P60340"
+   ]
+  },
+  "1LNG": {
+   "title": "Crystal Structure of the SRP19-7S.S SRP RNA Complex of M. jannaschii",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 87
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 97
+    }
+   ],
+   "clusters": [
+    "6346_30",
+    "uniprot:Q58440"
+   ]
+  },
+  "1MMS": {
+   "title": "Crystal structure of the ribosomal PROTEIN L11-RNA complex",
+   "resolution": 2.57,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 140
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 58
+    }
+   ],
+   "clusters": [
+    "202_30",
+    "uniprot:P29395"
+   ]
+  },
+  "1MSW": {
+   "title": "Structural basis for the transition from initiation to elongation transcription in T7 RNA polymerase",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 883
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "10827_30",
+    "uniprot:P00573"
+   ]
+  },
+  "1MZP": {
+   "title": "Structure of the L1 protuberance in the ribosome",
+   "resolution": 2.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 217
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 55
+    }
+   ],
+   "clusters": [
+    "2604_30",
+    "uniprot:P35024"
+   ]
+  },
+  "1N35": {
+   "title": "lambda3 elongation complex with four phosphodiester bond formed",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1267
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 5
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "12165_30",
+    "uniprot:P0CK31"
+   ]
+  },
+  "1N78": {
+   "title": "Crystal structure of Thermus thermophilus glutamyl-tRNA synthetase complexed with tRNA(Glu) and glutamol-AMP.",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 468
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "379_30",
+    "uniprot:P27000"
+   ]
+  },
+  "1OOA": {
+   "title": "CRYSTAL STRUCTURE OF NF-kB(p50)2 COMPLEXED TO A HIGH-AFFINITY RNA APTAMER",
+   "resolution": 2.45,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 326
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "3621_30",
+    "uniprot:P25799"
+   ]
+  },
+  "1QF6": {
+   "title": "STRUCTURE OF E. COLI THREONYL-TRNA SYNTHETASE COMPLEXED WITH ITS COGNATE TRNA",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 642
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "6_30",
+    "uniprot:P0A8M3"
+   ]
+  },
+  "1QTQ": {
+   "title": "GLUTAMINYL-TRNA SYNTHETASE COMPLEXED WITH TRNA AND AN AMINO ACID ANALOG",
+   "resolution": 2.25,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 553
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "1455_30",
+    "uniprot:P00962"
+   ]
+  },
+  "1R3E": {
+   "title": "Crystal Structure of tRNA Pseudouridine Synthase TruB and Its RNA Complex: RNA-protein Recognition Through a Combination of Rigid Docking and Induced Fit",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 309
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 17
+    },
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "1304_30",
+    "uniprot:Q9WZW0"
+   ]
+  },
+  "1SDS": {
+   "title": "Structure of protein L7Ae bound to a K-turn derived from an archaeal box H/ACA sRNA",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 117
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "740_30",
+    "uniprot:P54066"
+   ]
+  },
+  "1U0B": {
+   "title": "Crystal structure of cysteinyl-tRNA synthetase binary complex with tRNACys",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 461
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 74
+    }
+   ],
+   "clusters": [
+    "219_30",
+    "uniprot:P21888"
+   ]
+  },
+  "1VFG": {
+   "title": "Crystal structure of tRNA nucleotidyltransferase complexed with a primer tRNA and an incoming ATP analog",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 390
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "10566_30",
+    "uniprot:O66728"
+   ]
+  },
+  "1WSU": {
+   "title": "C-terminal domain of elongation factor selB complexed with SECIS RNA",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 124
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G"
+     ],
+     "length": 23
+    }
+   ],
+   "clusters": [
+    "12248_30",
+    "uniprot:Q46455"
+   ]
+  },
+  "1ZH5": {
+   "title": "Structural basis for recognition of UUUOH 3'-terminii of nascent RNA pol III transcripts by La autoantigen",
+   "resolution": 1.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 195
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "11587_30",
+    "uniprot:P05455"
+   ]
+  },
+  "21WJ": {
+   "title": "BaCas12a3 ternary complex",
+   "resolution": 2.87,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1184
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 41
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "35908_30"
+   ]
+  },
+  "23VU": {
+   "title": "Cryo-EM structure of the UnCas12m4a-crRNA-tgDNA ternary complex in the TS-cleaving state",
+   "resolution": 2.69,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 614
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 56
+    }
+   ],
+   "clusters": [
+    "76475_30"
+   ]
+  },
+  "23VW": {
+   "title": "Cryo-EM structure of the TfCas12m3-crRNA-tgDNA ternary complex",
+   "resolution": 2.39,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 577
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 59
+    }
+   ],
+   "clusters": [
+    "81678_30",
+    "uniprot:A0A7G6E019"
+   ]
+  },
+  "24EW": {
+   "title": "SARS-CoV-2 polymerase with incorporated and pre-incorporated AT-9052-Sp",
+   "resolution": 2.39,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 220
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 110
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 956
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 20
+    },
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "743_30",
+    "uniprot:P0DTD1",
+    "2368_30",
+    "uniprot:P0DTD1",
+    "2460_30",
+    "uniprot:P0DTD1"
+   ]
+  },
+  "24ND": {
+   "title": "DRT4 homohexamer with dGTP, ssRNA (local refinement)",
+   "resolution": 2.68,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 540
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "14187_30",
+    "uniprot:A0A628R156"
+   ]
+  },
+  "2ASB": {
+   "title": "Structure of a Mycobacterium tuberculosis NusA-RNA complex",
+   "resolution": 1.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 251
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "12139_30",
+    "uniprot:P9WIV3"
+   ]
+  },
+  "2AZ0": {
+   "title": "Flock House virus B2-dsRNA Complex (P212121)",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 73
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "71507_30",
+    "uniprot:P68831"
+   ]
+  },
+  "2AZX": {
+   "title": "Charged and uncharged tRNAs adopt distinct conformations when complexed with human tryptophanyl-tRNA synthetase",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 477
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "3854_30",
+    "uniprot:P23381"
+   ]
+  },
+  "2B3J": {
+   "title": "Crystal Structure of Staphylococcus aureus tRNA Adenosine Deaminase, TadA, in Complex with RNA",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 159
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "34704_30",
+    "uniprot:Q99W51"
+   ]
+  },
+  "2BGG": {
+   "title": "The structure of a Piwi protein from Archaeoglobus fulgidus complexed with a 16nt siRNA duplex.",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 427
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P",
+      "R"
+     ],
+     "length": 8
+    },
+    {
+     "chains": [
+      "Q",
+      "S"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "18210_30",
+    "uniprot:O28951"
+   ]
+  },
+  "2BU1": {
+   "title": "MS2-RNA HAIRPIN (5BRU -5) COMPLEX",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R",
+      "S"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "4770_30",
+    "uniprot:P03612"
+   ]
+  },
+  "2BX2": {
+   "title": "Catalytic domain of E. coli RNase E",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 517
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "8751_30",
+    "uniprot:P21513"
+   ]
+  },
+  "2CSX": {
+   "title": "Crystal structure of Aquifex aeolicus methionyl-tRNA synthetase complexed with tRNA(Met)",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 497
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "3277_30",
+    "uniprot:O67298"
+   ]
+  },
+  "2DB3": {
+   "title": "Structural basis for RNA unwinding by the DEAD-box protein Drosophila Vasa",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 434
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "69205_30",
+    "uniprot:P09052"
+   ]
+  },
+  "2DLC": {
+   "title": "Crystal structure of the ternary complex of yeast tyrosyl-tRNA synthetase",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 394
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "Y"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "5152_30",
+    "uniprot:P36421"
+   ]
+  },
+  "2DU3": {
+   "title": "Crystal structure of Archaeoglobus fulgidus O-phosphoseryl-tRNA synthetase complexed with tRNACys and O-phosphoserine",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 534
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 71
+    }
+   ],
+   "clusters": [
+    "7114_30",
+    "uniprot:O30126"
+   ]
+  },
+  "2F8K": {
+   "title": "Sequence specific recognition of RNA hairpins by the SAM domain of Vts1",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 88
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "23903_30",
+    "uniprot:Q08831"
+   ]
+  },
+  "2F8S": {
+   "title": "Crystal structure of Aa-Ago with externally-bound siRNA",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 706
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 22
+    }
+   ],
+   "clusters": [
+    "40655_30",
+    "uniprot:O67434"
+   ]
+  },
+  "2FK6": {
+   "title": "Crystal Structure of RNAse Z/tRNA(Thr) complex",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 320
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 79
+    }
+   ],
+   "clusters": [
+    "1109_30",
+    "uniprot:P54548"
+   ]
+  },
+  "2FMT": {
+   "title": "METHIONYL-TRNAFMET FORMYLTRANSFERASE COMPLEXED WITH FORMYL-METHIONYL-TRNAFMET",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 314
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "326_30",
+    "uniprot:P23882"
+   ]
+  },
+  "2I82": {
+   "title": "Crystal structure of pseudouridine synthase RluA: indirect sequence readout through protein-induced RNA structure",
+   "resolution": 2.05,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 217
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "3611_30",
+    "uniprot:P0AA37"
+   ]
+  },
+  "2IX1": {
+   "title": "RNase II D209N mutant",
+   "resolution": 2.74,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 664
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "2294_30",
+    "uniprot:P30850"
+   ]
+  },
+  "2J0S": {
+   "title": "The crystal structure of the Exon Junction Complex at 2.2 A resolution",
+   "resolution": 2.21,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 150
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 89
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 146
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 410
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "10637_30",
+    "uniprot:O15234",
+    "2809_30",
+    "uniprot:Q9Y5S9",
+    "3169_30",
+    "uniprot:P61326",
+    "2200_30",
+    "uniprot:P38919"
+   ]
+  },
+  "2NUG": {
+   "title": "Crystal structure of RNase III from Aquifex aeolicus complexed with ds-RNA at 1.7-Angstrom Resolution",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 221
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 11
+    },
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "1064_30",
+    "uniprot:O67082"
+   ]
+  },
+  "2OZB": {
+   "title": "Structure of a human Prp31-15.5K-U4 snRNA complex",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 260
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 130
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 33
+    }
+   ],
+   "clusters": [
+    "3281_30",
+    "uniprot:Q8WWY3",
+    "1378_30",
+    "uniprot:P55769"
+   ]
+  },
+  "2PO1": {
+   "title": "Crystal structure of the P. abyssi exosome RNase PH ring complexed with a single stranded 10-mer poly(A) RNA",
+   "resolution": 1.94,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 277
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 249
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "2401_30",
+    "uniprot:Q9V118",
+    "2401_30",
+    "uniprot:Q9V119"
+   ]
+  },
+  "2PY9": {
+   "title": "Protein-RNA Interaction involving KH1 domain from Human Poly(C)-Binding Protein-2",
+   "resolution": 2.56,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 73
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "6789_30",
+    "uniprot:Q15366"
+   ]
+  },
+  "2R7T": {
+   "title": "Crystal Structure of Rotavirus SA11 VP1/RNA (UGUGAACC) Complex",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1095
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "11738_30",
+    "uniprot:O37061"
+   ]
+  },
+  "2XNR": {
+   "title": "Structural insights into cis element recognition of non- polyadenylated RNAs by the Nab3-RRM",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 97
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "19911_30",
+    "uniprot:P38996"
+   ]
+  },
+  "2XS2": {
+   "title": "Crystal structure of the RRM domain of mouse Deleted in azoospermia-like in complex with RNA, UUGUUCUU",
+   "resolution": 1.35,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 102
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "16763_30",
+    "uniprot:Q64368"
+   ]
+  },
+  "2XZL": {
+   "title": "Upf1-RNA complex",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 802
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "41618_30",
+    "uniprot:P30771"
+   ]
+  },
+  "2Y8Y": {
+   "title": "Structure B of CRISPR endoribonuclease Cse3 bound to 19 nt RNA",
+   "resolution": 1.44,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 215
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "25659_30",
+    "uniprot:Q53WG9"
+   ]
+  },
+  "2ZI0": {
+   "title": "Crystal structure of Tav2b/siRNA complex",
+   "resolution": 2.82,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 75
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "76954_30",
+    "uniprot:Q8UYT3"
+   ]
+  },
+  "2ZKO": {
+   "title": "Structural basis for dsRNA recognition by NS1 protein of human influenza virus A",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 73
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "4531_30",
+    "uniprot:P03496"
+   ]
+  },
+  "2ZUE": {
+   "title": "Crystal structure of Pyrococcus horikoshii arginyl-tRNA synthetase complexed with tRNA(Arg) and an ATP analog (ANP)",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 629
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 78
+    }
+   ],
+   "clusters": [
+    "4681_30",
+    "uniprot:O59147"
+   ]
+  },
+  "2ZZM": {
+   "title": "The complex structure of aTrm5 and tRNALeu",
+   "resolution": 2.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 336
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 88
+    }
+   ],
+   "clusters": [
+    "15553_30",
+    "uniprot:Q58293"
+   ]
+  },
+  "35SE": {
+   "title": "VIPR Binary Complex - Consensus Conformation",
+   "resolution": 2.68,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "G",
+      "H",
+      "I",
+      "J",
+      "K"
+     ],
+     "length": 202
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "11571_30",
+    "uniprot:A0A0N9RUZ5"
+   ]
+  },
+  "3ADD": {
+   "title": "Crystal structure of O-phosphoseryl-tRNA kinase complexed with selenocysteine tRNA and AMPPNP (crystal type 3)",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 259
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 92
+    }
+   ],
+   "clusters": [
+    "21369_30",
+    "uniprot:Q58933"
+   ]
+  },
+  "3AEV": {
+   "title": "Crystal structure of a/eIF2alpha-aDim2p-rRNA complex from Pyrococcus horikoshii OT3",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 219
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 275
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "62359_30",
+    "uniprot:O59282",
+    "5310_30",
+    "uniprot:O58655"
+   ]
+  },
+  "3AGV": {
+   "title": "Crystal structure of a human IgG-aptamer complex",
+   "resolution": 2.15,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 211
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "S",
+      "U"
+     ],
+     "length": 24
+    }
+   ],
+   "clusters": [
+    "902_30",
+    "uniprot:P01857"
+   ]
+  },
+  "3AMT": {
+   "title": "Crystal structure of the TiaS-tRNA(Ile2)-ATP complex",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 440
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 78
+    }
+   ],
+   "clusters": [
+    "8894_30",
+    "uniprot:O28025"
+   ]
+  },
+  "3AVX": {
+   "title": "Structure of viral RNA polymerase complex 5",
+   "resolution": 2.406,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1289
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 9
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "31_30",
+    "uniprot:P0A6N3",
+    "uniprot:P0A6P3",
+    "uniprot:P14647"
+   ]
+  },
+  "3BOY": {
+   "title": "Crystal structure of the HutP antitermination complex bound to the HUT mRNA",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 147
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 22
+    }
+   ],
+   "clusters": [
+    "6221_30",
+    "uniprot:P10943"
+   ]
+  },
+  "3BSO": {
+   "title": "Norwalk Virus polymerase bound to cytidine 5'-triphosphate and primer-template RNA",
+   "resolution": 1.74,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 510
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 8
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "1740_30",
+    "uniprot:Q70ET3"
+   ]
+  },
+  "3BT7": {
+   "title": "Structure of E. coli 5-Methyluridine Methyltransferase TrmA in complex with 19 nucleotide T-arm analogue",
+   "resolution": 2.43,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 369
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "1091_30",
+    "uniprot:P23003"
+   ]
+  },
+  "3BX2": {
+   "title": "Puf4 RNA binding domain bound to HO endonuclease RNA 3' UTR recognition sequence",
+   "resolution": 2.84,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 335
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "42122_30",
+    "uniprot:P25339"
+   ]
+  },
+  "3DH3": {
+   "title": "Crystal Structure of RluF in complex with a 22 nucleotide RNA substrate",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 290
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 22
+    }
+   ],
+   "clusters": [
+    "18799_30",
+    "uniprot:P32684"
+   ]
+  },
+  "3EPH": {
+   "title": "Crystallographic snapshots of eukaryotic dimethylallyltransferase acting on tRNA: Insight into tRNA recognition and reaction mechanism",
+   "resolution": 2.95,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 409
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 69
+    }
+   ],
+   "clusters": [
+    "1709_30",
+    "uniprot:P07884"
+   ]
+  },
+  "3FHT": {
+   "title": "Crystal structure of human Dbp5 in complex with AMPPNP and RNA",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 412
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "6397_30",
+    "uniprot:Q9UMR2"
+   ]
+  },
+  "3FOZ": {
+   "title": "Structure of E. coli Isopentenyl-tRNA transferase in complex with E. coli tRNA(Phe)",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 316
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 74
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 69
+    }
+   ],
+   "clusters": [
+    "392_30",
+    "uniprot:P16384"
+   ]
+  },
+  "3HO1": {
+   "title": "Crystal structure of T. thermophilus Argonaute N546 mutant protein complexed with DNA guide strand and 12-nt RNA target strand",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 685
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "Y"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "9370_30",
+    "uniprot:Q746M7"
+   ]
+  },
+  "3I5X": {
+   "title": "Structure of Mss116p bound to ssRNA and AMP-PNP",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 563
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "14045_30",
+    "uniprot:P15424"
+   ]
+  },
+  "3IAB": {
+   "title": "Crystal structure of RNase P /RNase MRP proteins Pop6, Pop7 in a complex with the P3 domain of RNase MRP RNA",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 158
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 140
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 46
+    }
+   ],
+   "clusters": [
+    "22694_30",
+    "uniprot:P53218",
+    "18409_30",
+    "uniprot:P38291"
+   ]
+  },
+  "3IEV": {
+   "title": "Crystal Structure of ERA in Complex with MgGNP and the 3' End of 16S rRNA",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 308
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "880_30",
+    "uniprot:O67800"
+   ]
+  },
+  "3K49": {
+   "title": "Puf3 RNA binding domain bound to Cox17 RNA 3' UTR recognition sequence site B",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C",
+      "E"
+     ],
+     "length": 369
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D",
+      "F"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "66995_30",
+    "uniprot:Q07807"
+   ]
+  },
+  "3K62": {
+   "title": "Crystal structure of FBF-2/gld-1 FBEb complex",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 412
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "10153_30",
+    "uniprot:Q09312"
+   ]
+  },
+  "3L25": {
+   "title": "Crystal structure of Zaire Ebola VP35 interferon inhibitory domain bound to 8 bp dsRNA",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "D",
+      "E"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "5210_30",
+    "uniprot:Q05127"
+   ]
+  },
+  "3MJ0": {
+   "title": "Crystal Structure of Drosophia Ago-PAZ domain in complex with 3'-end 2'-O-methylated RNA",
+   "resolution": 2.306,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 124
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "6884_30",
+    "uniprot:Q9VUQ5"
+   ]
+  },
+  "3MOJ": {
+   "title": "Structure of the RNA binding domain of the Bacillus subtilis YxiN protein complexed with a fragment of 23S ribosomal RNA",
+   "resolution": 2.902,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 76
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 74
+    }
+   ],
+   "clusters": [
+    "13203_30",
+    "uniprot:P42305"
+   ]
+  },
+  "3NMR": {
+   "title": "Crystal Structure of CUGBP1 RRM1/2-RNA Complex",
+   "resolution": 1.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 175
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "3502_30",
+    "uniprot:Q92879"
+   ]
+  },
+  "3O7V": {
+   "title": "Crystal Structure of human Hiwi1 (V361M) PAZ domain (residues 277-399) in complex with 14-mer RNA (12-bp + 2-nt overhang) containing 2'-OCH3 at its 3'-end",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 124
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "6286_30",
+    "uniprot:Q96J94"
+   ]
+  },
+  "3OIN": {
+   "title": "Crystal structure of Saccharomyces cerevisiae Nep1/Emg1 bound to S-adenosylhomocysteine and 1 molecule of cognate RNA",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 253
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "2585_30",
+    "uniprot:Q06287"
+   ]
+  },
+  "3OVB": {
+   "title": "How the CCA-adding Enzyme Selects Adenine over Cytosine in Position 76 of tRNA",
+   "resolution": 1.95,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 441
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 35
+    }
+   ],
+   "clusters": [
+    "3254_30",
+    "uniprot:O28126"
+   ]
+  },
+  "3Q0Q": {
+   "title": "Crystal structure of the PUMILIO-homology domain from Human PUMILIO2 in complex with p38alpha NREa",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 351
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "6942_30",
+    "uniprot:Q8TB72"
+   ]
+  },
+  "3QJL": {
+   "title": "One RAMP protein binding different RNA substrates",
+   "resolution": 2.7009,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 243
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R",
+      "X"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "17711_30",
+    "uniprot:O58088"
+   ]
+  },
+  "3R2C": {
+   "title": "Crystal Structure of Antitermination Factors NusB and NusE in complex with BoxA RNA",
+   "resolution": 1.902,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "J",
+      "K"
+     ],
+     "length": 83
+    },
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 148
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R",
+      "S"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "17_30",
+    "uniprot:O66430",
+    "1656_30",
+    "uniprot:O66530"
+   ]
+  },
+  "3RER": {
+   "title": "Crystal structure of E. coli Hfq in complex with AU6A RNA and ADP",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 65
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "K"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "760_30",
+    "uniprot:P0A6X3"
+   ]
+  },
+  "3RW6": {
+   "title": "Structure of nuclear RNA export factor TAP bound to CTE RNA",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 267
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "F",
+      "H"
+     ],
+     "length": 62
+    }
+   ],
+   "clusters": [
+    "5882_30",
+    "uniprot:Q9UBU9"
+   ]
+  },
+  "3SNP": {
+   "title": "Crystal structure analysis of iron regulatory protein 1 in complex with ferritin H IRE RNA",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 908
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "2181_30",
+    "uniprot:Q01059"
+   ]
+  },
+  "3UMY": {
+   "title": "Crystal structure of mutant ribosomal protein T217A TthL1 in complex with 80nt 23S RNA from Thermus thermophilus",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 228
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 80
+    }
+   ],
+   "clusters": [
+    "1753_30",
+    "uniprot:P27150"
+   ]
+  },
+  "3V71": {
+   "title": "Crystal structure of PUF-6 in complex with 5BE13 RNA",
+   "resolution": 2.902,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 382
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "44218_30",
+    "uniprot:O44169"
+   ]
+  },
+  "3VJR": {
+   "title": "Crystal structure of Peptidyl-tRNA hydrolase from Escherichia coli in complex with the CCA-acceptor-T[PSI]C domain of tRNA",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 197
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 36
+    }
+   ],
+   "clusters": [
+    "1549_30",
+    "uniprot:P0A7D1"
+   ]
+  },
+  "3WBM": {
+   "title": "Crystal Structure of protein-RNA complex",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 97
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X",
+      "Y"
+     ],
+     "length": 25
+    }
+   ],
+   "clusters": [
+    "4287_30",
+    "uniprot:P60848"
+   ]
+  },
+  "3X1L": {
+   "title": "Crystal Structure of the CRISPR-Cas RNA Silencing Cmr Complex Bound to a Target Analog",
+   "resolution": 2.096,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 349
+    },
+    {
+     "chains": [
+      "F",
+      "G"
+     ],
+     "length": 155
+    },
+    {
+     "chains": [
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 357
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 322
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 677
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 39
+    }
+   ],
+   "clusters": [
+    "53504_30",
+    "uniprot:O28418",
+    "26075_30",
+    "uniprot:O28417",
+    "17946_30",
+    "uniprot:O28416",
+    "26409_30",
+    "uniprot:Q8U1S7",
+    "22206_30",
+    "uniprot:Q8U1S6"
+   ]
+  },
+  "4AM3": {
+   "title": "Crystal structure of C. crescentus PNPase bound to RNA",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 717
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "H",
+      "I"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "386_30",
+    "uniprot:Q9AC32"
+   ]
+  },
+  "4ATO": {
+   "title": "New insights into the mechanism of bacterial Type III toxin-antitoxin systems: selective toxin inhibition by a non-coding RNA pseudoknot",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 194
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 34
+    }
+   ],
+   "clusters": [
+    "22122_30",
+    "uniprot:Q3YN09"
+   ]
+  },
+  "4B3G": {
+   "title": "crystal structure of Ighmbp2 helicase in complex with RNA",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 646
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G",
+      "H"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "11319_30",
+    "uniprot:P38935"
+   ]
+  },
+  "4BWM": {
+   "title": "KlenTaq mutant in complex with a RNA/DNA hybrid",
+   "resolution": 1.749,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 540
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "439_30",
+    "uniprot:P19821"
+   ]
+  },
+  "4C8Y": {
+   "title": "Cas6 (TTHA0078) substrate mimic complex",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 243
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "68749_30",
+    "uniprot:Q5SM65"
+   ]
+  },
+  "4C9D": {
+   "title": "Cas6 (TTHB231) product complex",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 268
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "100578_30",
+    "uniprot:Q53VU8"
+   ]
+  },
+  "4ERD": {
+   "title": "Crystal structure of the C-terminal domain of Tetrahymena telomerase protein p65 in complex with stem IV of telomerase RNA",
+   "resolution": 2.589,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 22
+    }
+   ],
+   "clusters": [
+    "21452_30",
+    "uniprot:W7X6T2"
+   ]
+  },
+  "4FTB": {
+   "title": "Crystal structure of the authentic Flock House virus particle",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 363
+    },
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 44
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "12223_30",
+    "uniprot:P12870",
+    "12223_30",
+    "uniprot:P12870"
+   ]
+  },
+  "4FVU": {
+   "title": "Structural basis for the dsRNA specificity of the Lassa virus NP exonuclease",
+   "resolution": 2.91,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 243
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "6881_30",
+    "uniprot:P13699"
+   ]
+  },
+  "4FXD": {
+   "title": "Crystal structure of yeast DNA polymerase alpha bound to DNA/RNA",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 910
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "9672_30",
+    "uniprot:P13382"
+   ]
+  },
+  "4GG4": {
+   "title": "Crystal structure of the TAL effector dHax3 bound to specific DNA-RNA hybrid",
+   "resolution": 2.501,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 499
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "5392_30",
+    "uniprot:Q3ZD72"
+   ]
+  },
+  "4H5P": {
+   "title": "Crystal Structure of Rift Valley Fever Virus Nucleocapsid Protein Tetramer Bound to Single-stranded RNA",
+   "resolution": 2.15,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 245
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "9316_30",
+    "uniprot:D3K5I7"
+   ]
+  },
+  "4H8K": {
+   "title": "Crystal structure of LC11-RNase H1 in complex with RNA/DNA hybrid",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 140
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "18997_30",
+    "uniprot:E0X767"
+   ]
+  },
+  "4ILL": {
+   "title": "Recognition and Cleavage of a non-structured CRISPR RNA by its Processing Endoribonuclease Cas6",
+   "resolution": 2.484,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 289
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "R"
+     ],
+     "length": 24
+    }
+   ],
+   "clusters": [
+    "34610_30",
+    "uniprot:Q97WV8"
+   ]
+  },
+  "4J39": {
+   "title": "Crystal structure of p19 in complex with double-helical 19mer RNA p(CAG)3C(CUG)3",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 127
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "16828_30",
+    "uniprot:P69517"
+   ]
+  },
+  "4JNG": {
+   "title": "Schmallenberg virus nucleoprotein-RNA complex",
+   "resolution": 2.12,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 233
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 42
+    }
+   ],
+   "clusters": [
+    "17691_30",
+    "uniprot:H2AM13"
+   ]
+  },
+  "4KR6": {
+   "title": "Crystal structure of a 4-thiouridine synthetase - RNA complex",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 388
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 39
+    }
+   ],
+   "clusters": [
+    "1199_30",
+    "uniprot:Q9X220"
+   ]
+  },
+  "4L8H": {
+   "title": "Bacteriophage Qbeta coat protein in complex with RNA operator hairpin",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 132
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "6845_30",
+    "uniprot:P03615"
+   ]
+  },
+  "4LGT": {
+   "title": "Crystal structure of the catalytic domain of RluB in complex with a 21-nucleotide RNA substrate",
+   "resolution": 1.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 255
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "17277_30",
+    "uniprot:P37765"
+   ]
+  },
+  "4LJ0": {
+   "title": "Nab2 Zn fingers complexed with polyadenosine",
+   "resolution": 2.15,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 66
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "29506_30"
+   ]
+  },
+  "4M4O": {
+   "title": "Crystal structure of the aptamer minE-lysozyme complex",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 59
+    }
+   ],
+   "clusters": [
+    "23_30",
+    "uniprot:P00698"
+   ]
+  },
+  "4MDX": {
+   "title": "Crystal structure of Bacillus subtilis MazF in complex with RNA",
+   "resolution": 1.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 117
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "4215_30",
+    "uniprot:P96622"
+   ]
+  },
+  "4N0T": {
+   "title": "Core structure of the U6 small nuclear ribonucleoprotein at 1.7 Angstrom resolution",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 374
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 72
+    }
+   ],
+   "clusters": [
+    "23102_30",
+    "uniprot:P49960"
+   ]
+  },
+  "4N2Q": {
+   "title": "Crystal structure of THA8 in complex with Zm4 RNA",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 257
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "25623_30",
+    "uniprot:I1HB13"
+   ]
+  },
+  "4NGD": {
+   "title": "Structure of human Dicer Platform-PAZ-Connector Helix cassette in complex with 12-mer siRNA having 5'-p and UU-3' ends (1.95 Angstrom resolution)",
+   "resolution": 1.958,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 302
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "3727_30",
+    "uniprot:Q9UPY3"
+   ]
+  },
+  "4OOG": {
+   "title": "Crystal structure of yeast RNase III (Rnt1p) complexed with the product of dsRNA processing",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 110
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 261
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 34
+    }
+   ],
+   "clusters": [
+    "16154_30",
+    "uniprot:Q02555",
+    "16154_30",
+    "uniprot:Q02555"
+   ]
+  },
+  "4OQ8": {
+   "title": "Satellite Tobacco Mosaic Virus Refined to 1.4 A Resolution using icosahedral constraints",
+   "resolution": 1.45,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 159
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 10
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 10
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 2
+    }
+   ],
+   "clusters": [
+    "13188_30",
+    "uniprot:P17574"
+   ]
+  },
+  "4PDB": {
+   "title": "CRYSTAL STRUCTURE OF BACILLUS ANTHRACIS RIBOSOMAL PROTEIN S8 IN COMPLEX WITH AN RNA APTAMER",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 155
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 38
+    }
+   ],
+   "clusters": [
+    "2_30",
+    "uniprot:Q81VR6"
+   ]
+  },
+  "4PY5": {
+   "title": "Thermovibrio ammonificans RNase H3 in complex with 19-mer RNA/DNA",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 271
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "16535_30",
+    "uniprot:E8T217"
+   ]
+  },
+  "4Q5V": {
+   "title": "Crystal structure of the catalytic core of human DNA polymerase alpha in ternary complex with an RNA-primed DNA template and aphidicolin",
+   "resolution": 2.52,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "E"
+     ],
+     "length": 922
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "F"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "4077_30",
+    "uniprot:P09884"
+   ]
+  },
+  "4QEI": {
+   "title": "Two distinct conformational states of GlyRS captured in crystal lattice",
+   "resolution": 2.875,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 630
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 69
+    }
+   ],
+   "clusters": [
+    "2653_30",
+    "uniprot:P41250"
+   ]
+  },
+  "4QOZ": {
+   "title": "Crystal structure of the histone mRNA stem-loop, stem-loop binding protein (phosphorylated), and 3'hExo ternary complex",
+   "resolution": 2.304,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 303
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 120
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 26
+    }
+   ],
+   "clusters": [
+    "17235_30",
+    "uniprot:Q8IV48",
+    "25703_30",
+    "uniprot:Q14493"
+   ]
+  },
+  "4R8I": {
+   "title": "High Resolution Structure of a Mirror-Image RNA Oligonucleotide Aptamer in Complex with the Chemokine CCL2",
+   "resolution": 2.05,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 77
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 40
+    }
+   ],
+   "clusters": [
+    "1701_30",
+    "uniprot:P13500"
+   ]
+  },
+  "4RDX": {
+   "title": "Structure of histidinyl-tRNA synthetase in complex with tRNA(His)",
+   "resolution": 2.55,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 423
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 78
+    }
+   ],
+   "clusters": [
+    "251_30",
+    "uniprot:P62374"
+   ]
+  },
+  "4TV0": {
+   "title": "Drosophila stem-loop binding protein complexed with histone mRNA stem-loop, Selenomethionine derivative",
+   "resolution": 2.601,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 93
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 26
+    }
+   ],
+   "clusters": [
+    "51308_30",
+    "uniprot:Q9VAN6"
+   ]
+  },
+  "4WAN": {
+   "title": "Crystal structure of Msl5 protein in complex with RNA at 1.8 A",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C",
+      "E",
+      "G"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D",
+      "F",
+      "H"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "45612_30",
+    "uniprot:Q12186"
+   ]
+  },
+  "4WTF": {
+   "title": "CRYSTAL STRUCTURE OF HCV NS5B GENOTYPE 2A JFH-1 ISOLATE WITH S15G E86Q E87Q C223H V321I MUTATIONS AND DELTA8 BETA HAIRPIN LOOP DELETION IN COMPLEX WITH GS-639475, MN2+ AND SYMMETRICAL PRIMER TEMPLATE ",
+   "resolution": 2.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 572
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P",
+      "T"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "924_30",
+    "uniprot:Q99IB8"
+   ]
+  },
+  "4YCO": {
+   "title": "E. coli dihydrouridine synthase C (DusC) in complex with tRNAPhe",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 321
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "2898_30",
+    "uniprot:P33371"
+   ]
+  },
+  "4YVJ": {
+   "title": "Crystal Structure of H. influenzae TrmD in complex with sinefungin and tRNA variant (G36U)",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 266
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 74
+    }
+   ],
+   "clusters": [
+    "143_30",
+    "uniprot:P43912"
+   ]
+  },
+  "4YYE": {
+   "title": "Crystal structure of the yeast mitochondrial threonyl-tRNA synthetase (MST1) in complex with the canonical tRNAThr and threonyl sulfamoyl adenylate",
+   "resolution": 2.301,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 460
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "19186_30",
+    "uniprot:P07236"
+   ]
+  },
+  "4Z0C": {
+   "title": "Crystal structure of TLR13-ssRNA13 complex",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 709
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "C"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "65120_30",
+    "uniprot:Q6R5N8"
+   ]
+  },
+  "4Z4D": {
+   "title": "Human Argonaute2 Bound to t1-G Target RNA",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 859
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 21
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "1259_30",
+    "uniprot:Q9UKV8"
+   ]
+  },
+  "4ZLD": {
+   "title": "Crystal structure of human Roquin-2 ROQ domain in complex with Roquin CDE RNA",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 155
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "7856_30",
+    "uniprot:Q9HBD1"
+   ]
+  },
+  "4ZLR": {
+   "title": "Structure of the Brat-NHL domain bound to consensus RNA motif",
+   "resolution": 2.3,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 282
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "16103_30",
+    "uniprot:Q8MQJ9"
+   ]
+  },
+  "5AMR": {
+   "title": "Structure of the La Crosse Bunyavirus polymerase in complex with the 3' viral RNA",
+   "resolution": 2.57,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 2264
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 16
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "6301_30",
+    "uniprot:A5HC98"
+   ]
+  },
+  "5AOR": {
+   "title": "Structure of MLE RNA ADP AlF4 complex",
+   "resolution": 2.08,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 1293
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "4476_30",
+    "uniprot:P24785"
+   ]
+  },
+  "5AOX": {
+   "title": "Human Alu RNA retrotransposition complex in the ribosome-stalling conformation",
+   "resolution": 2.04,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 85
+    },
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 94
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 87
+    }
+   ],
+   "clusters": [
+    "6786_30",
+    "uniprot:P49458",
+    "11747_30",
+    "uniprot:P37108"
+   ]
+  },
+  "5AXM": {
+   "title": "Crystal structure of Thg1 like protein (TLP) with tRNA(Phe)",
+   "resolution": 2.21,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 251
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "51700_30",
+    "uniprot:A0A1C7D1G9"
+   ]
+  },
+  "5B2O": {
+   "title": "Crystal structure of Francisella novicida Cas9 in complex with sgRNA and target DNA (TGG PAM)",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1632
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 94
+    }
+   ],
+   "clusters": [
+    "17464_30",
+    "uniprot:A0Q5Y3"
+   ]
+  },
+  "5B2R": {
+   "title": "Crystal structure of the Streptococcus pyogenes Cas9 VQR variant in complex with sgRNA and target DNA (TGA PAM)",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 1372
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 81
+    }
+   ],
+   "clusters": [
+    "1293_30",
+    "uniprot:Q99ZW2"
+   ]
+  },
+  "5BS3": {
+   "title": "Crystal Structure of S.A. gyrase in complex with Compound 7",
+   "resolution": 2.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 692
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "238_30",
+    "uniprot:P0A0K8",
+    "uniprot:P20831"
+   ]
+  },
+  "5BZ1": {
+   "title": "Crystal structure of the RNA-binding domain of yeast Puf5p bound to MFA2 RNA",
+   "resolution": 2.15,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 400
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "31943_30",
+    "uniprot:P39016"
+   ]
+  },
+  "5C0Y": {
+   "title": "Crystal structure of the Rrp6 catalytic domain bound to poly(U) RNA",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 402
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "6474_30",
+    "uniprot:Q12149"
+   ]
+  },
+  "5C9H": {
+   "title": "Structural Basis of Template Boundary Definition in Tetrahymena Telomerase",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 303
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 13
+    },
+    {
+     "chains": [
+      "C",
+      "G"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "21453_30",
+    "uniprot:O77448"
+   ]
+  },
+  "5CCB": {
+   "title": "Crystal structure of human m1A58 methyltransferase in a complex with tRNA3Lys and SAH",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 289
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 497
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "N"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "16163_30",
+    "uniprot:Q96FX7",
+    "23738_30",
+    "uniprot:Q9UJA5"
+   ]
+  },
+  "5D0A": {
+   "title": "Crystal structure of epoxyqueuosine reductase with cleaved RNA stem loop",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 437
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "12864_30",
+    "uniprot:P97030"
+   ]
+  },
+  "5DO4": {
+   "title": "Thrombin-RNA aptamer complex",
+   "resolution": 1.859,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 36
+    },
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 258
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 25
+    }
+   ],
+   "clusters": [
+    "241_30",
+    "uniprot:P00734",
+    "346_30",
+    "uniprot:P00734"
+   ]
+  },
+  "5EIM": {
+   "title": "YTH domain-containing protein mmi1 and RNA complex",
+   "resolution": 1.54,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 163
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "19096_30",
+    "uniprot:O74958"
+   ]
+  },
+  "5GUH": {
+   "title": "Crystal structure of silkworm PIWI-clade Argonaute Siwi bound to piRNA",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 899
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 28
+    }
+   ],
+   "clusters": [
+    "7416_30",
+    "uniprot:A8D8P8"
+   ]
+  },
+  "5GXH": {
+   "title": "The structure of the Gemin5 WD40 domain with AAUUUUUG",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 757
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "11040_30",
+    "uniprot:Q8TEQ6"
+   ]
+  },
+  "5HO4": {
+   "title": "Crystal structure of hnRNPA2B1 in complex with 10-mer RNA",
+   "resolution": 1.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 179
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "13872_30",
+    "uniprot:P22626"
+   ]
+  },
+  "5HR7": {
+   "title": "X-ray crystal structure of C118A RlmN from Escherichia coli with cross-linked in vitro transcribed tRNA",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 404
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "1477_30",
+    "uniprot:P36979"
+   ]
+  },
+  "5I4A": {
+   "title": "X-ray crystal structure of Marinitoga piezophila Argonaute in complex with 5' OH guide RNA",
+   "resolution": 1.949,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 642
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "52815_30",
+    "uniprot:H2J4R4"
+   ]
+  },
+  "5I9D": {
+   "title": "Crystal structure of designed pentatricopeptide repeat protein dPPR-U8A2 in complex with its target RNA U8A2",
+   "resolution": 2.596,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 460
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "171_30"
+   ]
+  },
+  "5I9F": {
+   "title": "Crystal structure of designed pentatricopeptide repeat protein dPPR-U10 in complex with its target RNA U10",
+   "resolution": 2.194,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 460
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "12457_30"
+   ]
+  },
+  "5JJI": {
+   "title": "Rho transcription termination factor bound to rU7 and 6 ADP-BeF3 molecules",
+   "resolution": 2.601,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 420
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "1869_30",
+    "uniprot:P0AG30"
+   ]
+  },
+  "5JRC": {
+   "title": "Crystal structure of NeC3PO in complex with ssRNA.",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 219
+    },
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 218
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "32378_30",
+    "uniprot:Q74ML9",
+    "32378_30",
+    "uniprot:Q74ML9"
+   ]
+  },
+  "5K78": {
+   "title": "Dbr1 in complex with 16-mer branched RNA",
+   "resolution": 2.64,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 360
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X",
+      "Y"
+     ],
+     "length": 11
+    },
+    {
+     "chains": [
+      "x",
+      "y"
+     ],
+     "length": 6
+    }
+   ],
+   "clusters": [
+    "19158_30",
+    "uniprot:C4M1P9"
+   ]
+  },
+  "5KLA": {
+   "title": "Crystal structure of the drosophila Pumilio RNA-binding domain in complex with hunchback RNA",
+   "resolution": 1.14,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 337
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "42423_30",
+    "uniprot:P25822"
+   ]
+  },
+  "5L2L": {
+   "title": "Nab2 Zn fingers 5-7 bound to A11G RNA",
+   "resolution": 1.55,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "E",
+      "F"
+     ],
+     "length": 77
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "G",
+      "H"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "26195_30",
+    "uniprot:P32505"
+   ]
+  },
+  "5LTA": {
+   "title": "Crystal structure of the Prp43-ADP-BeF3-U7-RNA complex",
+   "resolution": 2.621,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 714
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "3886_30"
+   ]
+  },
+  "5M0I": {
+   "title": "Crystal structure of the nuclear complex with She2p and the ASH1 mRNA E3-localization element",
+   "resolution": 2.41,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 246
+    },
+    {
+     "chains": [
+      "H",
+      "I",
+      "J"
+     ],
+     "length": 24
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 28
+    }
+   ],
+   "clusters": [
+    "12762_30",
+    "uniprot:P36068",
+    "21620_30",
+    "uniprot:P38272"
+   ]
+  },
+  "5MFX": {
+   "title": "Zika NS3 helicase:RNA complex",
+   "resolution": 1.598,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 451
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "52_30",
+    "uniprot:A0A146CJH9"
+   ]
+  },
+  "5N94": {
+   "title": "Crystal Structure of Drosophila DHX36 helicase in complex with polyU",
+   "resolution": 2.428,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 944
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "5686_30",
+    "uniprot:Q8SWT2"
+   ]
+  },
+  "5NS3": {
+   "title": "Crystal structures of Cy5 cyanine fluorophores stacked onto the end of double-stranded RNA",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 177
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 34
+    }
+   ],
+   "clusters": [
+    "323_30",
+    "uniprot:P41201"
+   ]
+  },
+  "5SWM": {
+   "title": "BACILLUS HALODURANS RNASE H MUTANT D132N IN COMPLEX WITH 12-MER FRNA/DNA HYBRID",
+   "resolution": 1.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 142
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "2261_30",
+    "uniprot:Q9KEI9"
+   ]
+  },
+  "5THE": {
+   "title": "Crystal structure of the C-terminal lobe of a budding yeast Argonaute",
+   "resolution": 2.097,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C",
+      "E",
+      "G"
+     ],
+     "length": 549
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D",
+      "F",
+      "H"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "94227_30"
+   ]
+  },
+  "5U31": {
+   "title": "Crystal structure of AacC2c1-sgRNA-8mer substrate DNA ternary complex",
+   "resolution": 2.89,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1130
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 112
+    }
+   ],
+   "clusters": [
+    "31926_30",
+    "uniprot:T0D7A2"
+   ]
+  },
+  "5UD5": {
+   "title": "Crystal structure of the tRNA binding domain of Pyrrolysyl-tRNA synthetase bound to tRNA(Pyl)",
+   "resolution": 2.347,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 109
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 72
+    }
+   ],
+   "clusters": [
+    "2828_30",
+    "uniprot:Q8PWY1"
+   ]
+  },
+  "5UDZ": {
+   "title": "Human LIN28A in complex with let-7f-1 microRNA pre-element",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 148
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "V",
+      "W"
+     ],
+     "length": 25
+    }
+   ],
+   "clusters": [
+    "13037_30",
+    "uniprot:Q9H9Z2"
+   ]
+  },
+  "5VOE": {
+   "title": "DesGla-XaS195A Bound to Aptamer 11F7t",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 233
+    },
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 51
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 36
+    }
+   ],
+   "clusters": [
+    "150_30",
+    "uniprot:P00742",
+    "150_30",
+    "uniprot:P00742"
+   ]
+  },
+  "5W0O": {
+   "title": "Structure of human TUT7 catalytic module (CM) in complex with dsRNA",
+   "resolution": 2.488,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 389
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "11005_30",
+    "uniprot:Q5VYS8"
+   ]
+  },
+  "5WLH": {
+   "title": "Crystal structure of LbaCas13a H328A (C2c2) bound to pre-crRNA (24-nt spacer)",
+   "resolution": 1.80001033182,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1440
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 54
+    }
+   ],
+   "clusters": [
+    "47148_30",
+    "uniprot:A0A2D0TCH1"
+   ]
+  },
+  "5WT1": {
+   "title": "Pyrococcus abyssi methyltransferase PaTrm5a bound by SAH and cognate tRNA",
+   "resolution": 2.598,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 333
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "28549_30",
+    "uniprot:Q9V2G1"
+   ]
+  },
+  "5WTK": {
+   "title": "Crystal structure of RNP complex",
+   "resolution": 2.651,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1397
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 58
+    }
+   ],
+   "clusters": [
+    "47233_30",
+    "uniprot:P0DOC6"
+   ]
+  },
+  "5WTY": {
+   "title": "Structure of Nop9 RNA complex",
+   "resolution": 2.785,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 587
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "8423_30",
+    "uniprot:P47077"
+   ]
+  },
+  "5WZJ": {
+   "title": "Structure of APUM23-GGAUUUGACGG",
+   "resolution": 2.101,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 582
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "28594_30",
+    "uniprot:Q9C552"
+   ]
+  },
+  "5X6B": {
+   "title": "Crystal structure of SepCysE-SepCysS in complex with tRNACys from Methanocaldococcus jannaschii",
+   "resolution": 2.596,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "I",
+      "J"
+     ],
+     "length": 417
+    },
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 216
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "7196_30",
+    "uniprot:Q59072",
+    "33488_30",
+    "uniprot:Q58876"
+   ]
+  },
+  "5XH6": {
+   "title": "Crystal structure of the Acidaminococcus sp. BV3L6 Cpf1 RVR variant in complex with crRNA and target DNA (TATA PAM)",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1310
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "3024_30",
+    "uniprot:U2UMQ6"
+   ]
+  },
+  "5Y58": {
+   "title": "Crystal structure of Ku70/80 and TLC1",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C",
+      "E"
+     ],
+     "length": 575
+    },
+    {
+     "chains": [
+      "B",
+      "D",
+      "F"
+     ],
+     "length": 628
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "27721_30",
+    "uniprot:P32807",
+    "33583_30",
+    "uniprot:Q04437"
+   ]
+  },
+  "5Z9X": {
+   "title": "Arabidopsis SMALL RNA DEGRADING NUCLEASE 1 in complex with an RNA substrate",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 409
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "34475_30",
+    "uniprot:A3KPE8"
+   ]
+  },
+  "5ZKJ": {
+   "title": "Human EXOG-H140A in complex with RNA/DNA hybrid duplex",
+   "resolution": 2.798,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 348
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "E"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "12526_30",
+    "uniprot:Q9Y2C4"
+   ]
+  },
+  "5ZQ0": {
+   "title": "Crystal structure of spRlmCD with U747loop RNA",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 453
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "554_30",
+    "uniprot:Q97R12"
+   ]
+  },
+  "5ZUU": {
+   "title": "Crystal structure of AtCPSF30 YTH domain in complex with 10mer m6A-modified RNA",
+   "resolution": 1.95,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 180
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "I"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "29803_30",
+    "uniprot:A9LNK9"
+   ]
+  },
+  "5ZW4": {
+   "title": "Crystal structure of tRNA bound TrmR",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 225
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "25070_30",
+    "uniprot:O32036"
+   ]
+  },
+  "6AAX": {
+   "title": "Crystal structure of TFB1M and h45 with SAM in homo sapiens",
+   "resolution": 2.994,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 319
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 28
+    }
+   ],
+   "clusters": [
+    "7190_30",
+    "uniprot:Q8WVM0"
+   ]
+  },
+  "6AAY": {
+   "title": "the Cas13b binary complex",
+   "resolution": 2.79,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1232
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 59
+    }
+   ],
+   "clusters": [
+    "120727_30",
+    "uniprot:K1LVU1"
+   ]
+  },
+  "6BM4": {
+   "title": "Pol II elongation complex with an abasic lesion at i-1 position,soaking UMPNPP",
+   "resolution": 2.951,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1733
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 1224
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 318
+    },
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 215
+    },
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 146
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 122
+    },
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 70
+    },
+    {
+     "chains": [
+      "K"
+     ],
+     "length": 120
+    },
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 70
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 155
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "267_30",
+    "uniprot:P04050",
+    "254_30",
+    "uniprot:P08518",
+    "265_30",
+    "uniprot:P16370",
+    "183_30",
+    "uniprot:P20434",
+    "115_30",
+    "uniprot:P20436",
+    "661_30",
+    "uniprot:P27999",
+    "414_30",
+    "uniprot:P22139",
+    "483_30",
+    "uniprot:P38902",
+    "399_30",
+    "uniprot:P40422",
+    "411_30",
+    "uniprot:P20435"
+   ]
+  },
+  "6BSG": {
+   "title": "Structure of HIV-1 RT complexed with RNA/DNA hybrid in an RNA hydrolysis-off mode",
+   "resolution": 2.44,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 558
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 441
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 25
+    }
+   ],
+   "clusters": [
+    "84_30",
+    "uniprot:P04585",
+    "84_30",
+    "uniprot:P04585"
+   ]
+  },
+  "6C6K": {
+   "title": "Structural basis for preferential recognition of cap 0 RNA by a human IFIT1-IFIT3 protein complex",
+   "resolution": 2.54,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 465
+    },
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 44
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "6041_30",
+    "uniprot:P09914",
+    "269325_30",
+    "uniprot:O14879"
+   ]
+  },
+  "6D12": {
+   "title": "Crystal structure of C-terminal xRRM domain of human Larp7 bound to 7SK stem-loop 4 RNA",
+   "resolution": 2.205,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 113
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 38
+    }
+   ],
+   "clusters": [
+    "16719_30",
+    "uniprot:Q4G0J3"
+   ]
+  },
+  "6D92": {
+   "title": "Ternary RsAgo Complex with Guide RNA and Target DNA Containing A-A non-canonical pair at position 3",
+   "resolution": 1.81,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "F"
+     ],
+     "length": 791
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "H"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "23864_30",
+    "uniprot:A4WYU7"
+   ]
+  },
+  "6DCB": {
+   "title": "Structure of methylphosphate capping enzyme methyltransferase domain in complex with 5' end of 7SK RNA",
+   "resolution": 1.998,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 309
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 36
+    }
+   ],
+   "clusters": [
+    "15167_30",
+    "uniprot:Q7L2J0"
+   ]
+  },
+  "6DTA": {
+   "title": "Bacteriophage N4 RNA polymerase II elongation complex 2",
+   "resolution": 2.694,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 404
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 269
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "60388_30",
+    "uniprot:Q8LTE3",
+    "60387_30",
+    "uniprot:Q8LTE4"
+   ]
+  },
+  "6DTD": {
+   "title": "High-resolution crystal structure of Cas13b from Prevotella buccae",
+   "resolution": 1.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1127
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 37
+    }
+   ],
+   "clusters": [
+    "95485_30",
+    "uniprot:E6K398"
+   ]
+  },
+  "6DU4": {
+   "title": "Crystal structure of hMettl16 catalytic domain in complex with MAT2A 3'UTR hairpin 1",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 313
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 29
+    }
+   ],
+   "clusters": [
+    "12930_30",
+    "uniprot:Q86W50"
+   ]
+  },
+  "6EEN": {
+   "title": "Crystal structure of a designer Pentatrico Peptide RNA binding protein, bound to a complex RNA target and featuring an infinite superhelix and microheterogeneity.",
+   "resolution": 2.01,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 315
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 315
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 315
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 315
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 9
+    },
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 9
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 9
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "18564_30",
+    "18564_30",
+    "18564_30",
+    "18564_30"
+   ]
+  },
+  "6F4G": {
+   "title": "'Crystal structure of the Drosophila melanogaster SNF/U2A'/U2-SL4 complex",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 98
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 176
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 25
+    }
+   ],
+   "clusters": [
+    "9609_30",
+    "uniprot:P43332",
+    "9294_30",
+    "uniprot:Q9V4Q8"
+   ]
+  },
+  "6FQ3": {
+   "title": "Crystal structure of Danio rerio Lin41 filamin-NHL domains in complex with lin-29A 5'UTR 13mer RNA",
+   "resolution": 1.901,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 409
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "6039_30",
+    "uniprot:E7FAM5"
+   ]
+  },
+  "6G3B": {
+   "title": "AvaII restriction endonuclease in complex with an RNA/DNA hybrid",
+   "resolution": 1.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 238
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "37447_30",
+    "uniprot:A0ACD6B950"
+   ]
+  },
+  "6H9H": {
+   "title": "Csf5, CRISPR-Cas type IV Cas6 crRNA endonuclease",
+   "resolution": 1.75,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 266
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 26
+    }
+   ],
+   "clusters": [
+    "100290_30",
+    "uniprot:Q5NWP0"
+   ]
+  },
+  "6HAU": {
+   "title": "KSHV PAN RNA Mta-response element fragment complexed with the globular domain of herpesvirus saimiri ORF57",
+   "resolution": 1.86,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 273
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "48373_30",
+    "uniprot:P13199"
+   ]
+  },
+  "6HTU": {
+   "title": "Structure of hStau1 dsRBD3-4 in complex with ARF1 RNA",
+   "resolution": 2.888,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 182
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 19
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "18542_30",
+    "uniprot:O95793"
+   ]
+  },
+  "6IV9": {
+   "title": "the Cas13d binary complex",
+   "resolution": 1.86,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 930
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 50
+    }
+   ],
+   "clusters": [
+    "10695_30",
+    "uniprot:A0ABP1WR80"
+   ]
+  },
+  "6JIM": {
+   "title": "Viral helicase protein",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 465
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "20244_30",
+    "uniprot:A0A2I7YVG5"
+   ]
+  },
+  "6JOO": {
+   "title": "Crystal structure of Corynebacterium diphtheriae Cas9 in complex with sgRNA and target DNA",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 927
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 113
+    }
+   ],
+   "clusters": [
+    "38838_30",
+    "uniprot:Q6NKI3"
+   ]
+  },
+  "6L5N": {
+   "title": "Crystal structure of human DEAD-box RNA helicase DDX21 at post-unwound state",
+   "resolution": 2.242,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 377
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "15282_30",
+    "uniprot:Q9NR30"
+   ]
+  },
+  "6LT7": {
+   "title": "Crystal structure of human RPP20-RPP25 proteins in complex with the P3 domain of lncRNA RMRP",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 198
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 141
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 50
+    }
+   ],
+   "clusters": [
+    "19117_30",
+    "uniprot:Q9BUL9",
+    "11997_30",
+    "uniprot:O75817"
+   ]
+  },
+  "6LTR": {
+   "title": "Crystal structure of Cas12i2 ternary complex with single Mg2+ bound in catalytic pocket",
+   "resolution": 2.51,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1055
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 56
+    }
+   ],
+   "clusters": [
+    "49990_30"
+   ]
+  },
+  "6LVR": {
+   "title": "Crystal structure of the PPR domain of Arabidopsis thaliana protein-only RNase P 1 (PRORP1) in complex with tRNA",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 208
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "14929_30",
+    "uniprot:Q66GI4"
+   ]
+  },
+  "6M0X": {
+   "title": "Crystal structure of Streptococcus thermophilus Cas9 in complex with AGGA PAM",
+   "resolution": 2.561,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1122
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 71
+    }
+   ],
+   "clusters": [
+    "23752_30",
+    "uniprot:Q03LF7"
+   ]
+  },
+  "6M6S": {
+   "title": "Crystal structure of Caenorhabditis elegans Dicer-related helicase 3 (DRH-3) C-terminal domain with 5'-ppp 12-mer dsRNA",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 170
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "49776_30",
+    "uniprot:Q93413"
+   ]
+  },
+  "6O16": {
+   "title": "Crystal structure of murine DHX37 in complex with RNA",
+   "resolution": 2.875,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 975
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "14473_30",
+    "uniprot:Q6NZL1"
+   ]
+  },
+  "6OZP": {
+   "title": "Crystal structure of Mus musculus (Mm) Endonuclease V in complex with a 23mer RNA oligo containing an inosine after a 180 min soak in 10 mM Mn2+",
+   "resolution": 1.96,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 245
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "1415_30",
+    "uniprot:Q8C9A2"
+   ]
+  },
+  "6QIC": {
+   "title": "Crystal structure of DEAH-box ATPase Prp22-S837A with bound ssRNA",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 677
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "1475_30"
+   ]
+  },
+  "6RID": {
+   "title": "Structure of Vaccinia Virus DNA-dependent RNA polymerase elongation complex",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "S"
+     ],
+     "length": 259
+    },
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 63
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 161
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 164
+    },
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 185
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 305
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 1164
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1286
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "10177_30",
+    "10428_30",
+    "10427_30",
+    "10431_30",
+    "10236_30",
+    "10430_30",
+    "10429_30",
+    "10432_30"
+   ]
+  },
+  "6RTI": {
+   "title": "X-ray structure of human glutamate carboxypeptidase II (GCPII) in complex with aptamer A9g",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 707
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "1524_30",
+    "uniprot:Q04609"
+   ]
+  },
+  "6SY4": {
+   "title": "TetR in complex with the TetR-binding RNA-aptamer K1",
+   "resolution": 2.695,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 208
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "2685_30",
+    "uniprot:P04483"
+   ]
+  },
+  "6TY9": {
+   "title": "In situ structure of BmCPV RNA dependent RNA polymerase at initiation state",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1225
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 561
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "M"
+     ],
+     "length": 2
+    },
+    {
+     "chains": [
+      "N"
+     ],
+     "length": 19
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "18439_30",
+    "uniprot:Q993A4",
+    "22200_30",
+    "uniprot:Q9IR43"
+   ]
+  },
+  "6U9X": {
+   "title": "Structure of T. brucei MERS1-RNA complex",
+   "resolution": 2.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 363
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "H",
+      "K"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "34597_30",
+    "uniprot:B6SBM0"
+   ]
+  },
+  "6UV3": {
+   "title": "Crystal structure of the core domain of RNA helicase DDX17 with RNA pri-125a-oligo2",
+   "resolution": 1.597,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 448
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "13738_30",
+    "uniprot:Q92841"
+   ]
+  },
+  "6V9Q": {
+   "title": "Cryo-EM structure of Cascade-TniQ binary complex",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 640
+    },
+    {
+     "chains": [
+      "I",
+      "J"
+     ],
+     "length": 394
+    },
+    {
+     "chains": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "length": 352
+    },
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 199
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "K"
+     ],
+     "length": 61
+    }
+   ],
+   "clusters": [
+    "14744_30",
+    "uniprot:A0A6I8WFX4",
+    "11149_30",
+    "uniprot:A0A6I8WFX7",
+    "14270_30",
+    "uniprot:A0A6I8WFX5",
+    "14745_30",
+    "uniprot:A0A6I8WFX3"
+   ]
+  },
+  "6VRD": {
+   "title": "Crystal structure of RNase H/RNA/PS-ASO complex at an atomic level",
+   "resolution": 1.299,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 294
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 20
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "12844_30",
+    "uniprot:O60930"
+   ]
+  },
+  "6WYB": {
+   "title": "RTX (Reverse Transcription Xenopolymerase) in complex with an RNA/DNA hybrid",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 774
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "2613_30",
+    "uniprot:D0VWU9"
+   ]
+  },
+  "6YYM": {
+   "title": "Structure of S. pombe Mei2 RRM3 domain bound to RNA",
+   "resolution": 2.63,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 182
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "34342_30",
+    "uniprot:P08965"
+   ]
+  },
+  "6ZDP": {
+   "title": "Structure of telomerase from Candida Tropicalis in complexe with TWJ fragment of telomeric RNA",
+   "resolution": 2.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 724
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 72
+    }
+   ],
+   "clusters": [
+    "28141_30"
+   ]
+  },
+  "6ZM2": {
+   "title": "Crystal structure of the DEAH-box ATPase Prp2 in complex with ADP-BeF3 and ssRNA",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 636
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "5841_30"
+   ]
+  },
+  "7A9X": {
+   "title": "Structure of yeast Rmd9p in complex with 16nt target RNA",
+   "resolution": 2.45,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 603
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "27219_30",
+    "uniprot:P53140"
+   ]
+  },
+  "7C45": {
+   "title": "The crystal structure of Trypanosoma brucei RNase D complex with RNA U12",
+   "resolution": 1.769,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 302
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "21434_30",
+    "uniprot:Q38DE2"
+   ]
+  },
+  "7CGF": {
+   "title": "Crystal Structure of PUF-8 in Complex with PBE-RNA",
+   "resolution": 1.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 360
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "4736_30",
+    "uniprot:Q09487"
+   ]
+  },
+  "7DIC": {
+   "title": "Mycoplasma genitalium RNase R in complex with single-stranded RNA",
+   "resolution": 2.242,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 747
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "31965_30",
+    "uniprot:P47350"
+   ]
+  },
+  "7E8O": {
+   "title": "Crystal structure of proteinaceous RNase P(PRORP) from Planctomycetes bacterium GWF2_40_8 complexed with Escherichia coli histidine pre-tRNA",
+   "resolution": 2.804,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 208
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 85
+    }
+   ],
+   "clusters": [
+    "5802_30"
+   ]
+  },
+  "7EL1": {
+   "title": "Structure of a protein from bacteria",
+   "resolution": 2.22,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 100
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1053
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 73
+    }
+   ],
+   "clusters": [
+    "49181_30",
+    "2531_30",
+    "uniprot:J7RUA5"
+   ]
+  },
+  "7EU9": {
+   "title": "Crystal structure of the selenomethionine(SeMet)-derived Cas12i1 R-loop complex before target DNA cleavage",
+   "resolution": 2.35,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1101
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "27748_30"
+   ]
+  },
+  "7K5L": {
+   "title": "Ebola virus VP40 octameric ring generated by an RNA oligonucleotide",
+   "resolution": 1.38,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 172
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 35
+    }
+   ],
+   "clusters": [
+    "6851_30",
+    "uniprot:Q05128"
+   ]
+  },
+  "7KFN": {
+   "title": "Structure of Human Adenosine Deaminase Acting on dsRNA (ADAR2) bound to dsRNA containing a 2'-deoxy Benner's Base Z opposite the edited base",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 403
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 23
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 23
+    }
+   ],
+   "clusters": [
+    "7939_30",
+    "uniprot:P78563"
+   ]
+  },
+  "7KKV": {
+   "title": "Crystal structure of Bacillus halodurans OapB in complex with its OLE RNA target (native, crystal form I)",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 98
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 60
+    }
+   ],
+   "clusters": [
+    "35520_30",
+    "uniprot:Q9KGD7"
+   ]
+  },
+  "7KQN": {
+   "title": "Ternary complex of TERT (telomerase reverse transcriptase) with RNA template, DNA primer, an incoming dGTP and a downstream hybrid duplex",
+   "resolution": 2.02,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 596
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "18862_30",
+    "uniprot:Q0QHL8"
+   ]
+  },
+  "7LJ3": {
+   "title": "Structure of human transfer RNA visualized in the cytomegalovirus, a DNA virus",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "0",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "y",
+      "z"
+     ],
+     "length": 285
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "19626_30",
+    "uniprot:P08318"
+   ]
+  },
+  "7MJW": {
+   "title": "Methylated MiaB in the complex with 5'-deoxyadenosine, methionine and RNA",
+   "resolution": 1.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 457
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G",
+      "M"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "3890_30",
+    "uniprot:A0A174NUT3"
+   ]
+  },
+  "7NQ4": {
+   "title": "Human tRNA guanine transglycosylase (TGT), RNA-bound covalent intermediate",
+   "resolution": 2.88,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 415
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 405
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "7749_30",
+    "uniprot:Q9H974",
+    "4858_30",
+    "uniprot:Q9BXR0"
+   ]
+  },
+  "7ODF": {
+   "title": "Structure of the mini-RNA-guided endonuclease CRISPR-Cas_phi3",
+   "resolution": 2.66,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 766
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "12776_30"
+   ]
+  },
+  "7OEA": {
+   "title": "Lassa virus L protein bound to 3' promoter RNA (well-resolved polymerase core) [3END-CORE]",
+   "resolution": 2.7,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 2217
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "4774_30",
+    "uniprot:A0A3S8NV63"
+   ]
+  },
+  "7OG0": {
+   "title": "Nontypeable Haemophillus influenzae SapA in open and closed conformations, in complex with double stranded RNA",
+   "resolution": 2.61,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 527
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "5347_30",
+    "uniprot:Q4QL73"
+   ]
+  },
+  "7OM6": {
+   "title": "Thosea asigna virus RdRP domain in complex with RNA",
+   "resolution": 2.18,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 684
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "23680_30",
+    "uniprot:Q6A562"
+   ]
+  },
+  "7OS0": {
+   "title": "Structure of the Rhodobacter capsulatus Cas13a-crRNA binary complex",
+   "resolution": 2.2,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 1304
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "F"
+     ],
+     "length": 54
+    }
+   ],
+   "clusters": [
+    "149278_30",
+    "uniprot:D5AUW0"
+   ]
+  },
+  "7P0V": {
+   "title": "Crystal structure of human SF3A1 ubiquitin-like domain in complex with U1 snRNA stem-loop 4",
+   "resolution": 1.56,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 93
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 24
+    }
+   ],
+   "clusters": [
+    "485_30",
+    "uniprot:Q15459"
+   ]
+  },
+  "7PMM": {
+   "title": "DEAD-box helicase DbpA in the active conformation bound to a ss/dsRNA junction and ADP/BeF3",
+   "resolution": 3.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 459
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 44
+    }
+   ],
+   "clusters": [
+    "21815_30",
+    "uniprot:P21693"
+   ]
+  },
+  "7PO6": {
+   "title": "Xist (m6A)UCG tetraloop RNA bound to the YTH domain of YTHDC1",
+   "resolution": 1.77,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 169
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "4061_30",
+    "uniprot:Q96MU7"
+   ]
+  },
+  "7R97": {
+   "title": "Crystal structure of postcleavge complex of Escherichia coli RNase III",
+   "resolution": 1.804,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 226
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 28
+    }
+   ],
+   "clusters": [
+    "556_30",
+    "uniprot:P0A7Y0"
+   ]
+  },
+  "7R9G": {
+   "title": "Catalytically inactive yeast Pseudouridine Synthase, PUS1, bound to RNA",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 544
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "9335_30",
+    "uniprot:Q12211"
+   ]
+  },
+  "7SOV": {
+   "title": "LaM domain of human LARP1 in complex with AAAAAAAAAAA RNA polynucleotide",
+   "resolution": 1.45,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 99
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "6384_30",
+    "uniprot:Q6PKG0"
+   ]
+  },
+  "7V4G": {
+   "title": "Crystal structure of human ALKBH5 in complex with m6A-containing ssRNA",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 220
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "11123_30",
+    "uniprot:Q6P6C2"
+   ]
+  },
+  "7V94": {
+   "title": "Cryo-EM structure of the Cas12c2-sgRNA-target DNA ternary complex",
+   "resolution": 2.7,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1232
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 112
+    }
+   ],
+   "clusters": [
+    "76631_30"
+   ]
+  },
+  "7VKI": {
+   "title": "ESRP1 qRRM2 in complex with 12mer-RNA",
+   "resolution": 1.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 119
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "9777_30",
+    "uniprot:Q6NXG1"
+   ]
+  },
+  "7VTI": {
+   "title": "Crystal structure of the Cas13bt3-crRNA binary complex",
+   "resolution": 1.89,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 777
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 41
+    }
+   ],
+   "clusters": [
+    "67202_30"
+   ]
+  },
+  "7WAH": {
+   "title": "Structure of Cas7-11 in complex with guide RNA and target RNA",
+   "resolution": 2.45,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1617
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 23
+    },
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 39
+    }
+   ],
+   "clusters": [
+    "4914_30",
+    "uniprot:A0A401FT36"
+   ]
+  },
+  "7WV3": {
+   "title": "Toll-like receptor3 linear cluster",
+   "resolution": 2.26,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 890
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 80
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 80
+    }
+   ],
+   "clusters": [
+    "7319_30",
+    "uniprot:O15455"
+   ]
+  },
+  "7XG0": {
+   "title": "CryoEM structure of type IV-A Csf-crRNA-dsDNA ternary complex",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 253
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 220
+    },
+    {
+     "chains": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "length": 348
+    },
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 268
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 61
+    }
+   ],
+   "clusters": [
+    "20995_30",
+    "uniprot:A0AAB0B1U3",
+    "20681_30",
+    "uniprot:A0AAB0B1V2",
+    "21935_30",
+    "uniprot:A0AAB0B1V3",
+    "23122_30",
+    "uniprot:A0AAB0B1V7"
+   ]
+  },
+  "7Y7Q": {
+   "title": "QDE-1 in complex with RNA template, RNA primer and 3'-dGTP",
+   "resolution": 2.05,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 1026
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "E"
+     ],
+     "length": 14
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 7
+    }
+   ],
+   "clusters": [
+    "22929_30"
+   ]
+  },
+  "7YEY": {
+   "title": "Structure of MmIGF2BP3-KH12 in complex with 8-mer RNA",
+   "resolution": 1.85,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 164
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 8
+    }
+   ],
+   "clusters": [
+    "6910_30",
+    "uniprot:Q9CPN8"
+   ]
+  },
+  "7YSE": {
+   "title": "Crystal structure of E. coli heterotetrameric GlyRS in complex with tRNA",
+   "resolution": 2.907,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 303
+    },
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 697
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "142_30",
+    "uniprot:P00960",
+    "142_30",
+    "uniprot:P00961"
+   ]
+  },
+  "7ZGR": {
+   "title": "Polymerase module of yeast CPF in complex with Mpe1, the yPIM of Cft2 and the pre-cleaved CYC1 RNA",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1357
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 208
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 720
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 465
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 441
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 42
+    }
+   ],
+   "clusters": [
+    "21221_30",
+    "uniprot:Q06632",
+    "11927_30",
+    "uniprot:Q06102",
+    "47228_30",
+    "uniprot:Q12102",
+    "13699_30",
+    "uniprot:P42841",
+    "27522_30",
+    "uniprot:P35728"
+   ]
+  },
+  "7ZHH": {
+   "title": "Complex structure of drosophila Unr CSD789 and a poly(A) RNA sequence",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 236
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "11296_30",
+    "uniprot:B7Z0E2"
+   ]
+  },
+  "7ZLQ": {
+   "title": "Crystal structure of ADAR1-dsRBD3 dimer in complex with dsRNA",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 86
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "11779_30",
+    "uniprot:P55265"
+   ]
+  },
+  "8AF0": {
+   "title": "Crystal structure of human angiogenin and RNA duplex",
+   "resolution": 2.43,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 123
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "2207_30",
+    "uniprot:P03950"
+   ]
+  },
+  "8AS7": {
+   "title": "Structure of the SFTSV L protein stalled at early elongation [EARLY-ELONGATION]",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 2084
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 26
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 26
+    },
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "11544_30",
+    "uniprot:U3GU88"
+   ]
+  },
+  "8AXF": {
+   "title": "Crystal structure of FMV N bound to 42-mer ssRNA",
+   "resolution": 2.54,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 315
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "Q"
+     ],
+     "length": 42
+    }
+   ],
+   "clusters": [
+    "87649_30",
+    "uniprot:I2FFM8"
+   ]
+  },
+  "8BH9": {
+   "title": "Structure of Est1 from Candida Tropicalis in complex with TLC1 telomerase RNA fragment 427-435 / 496-504",
+   "resolution": 2.09,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 532
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "58947_30",
+    "uniprot:C5MJA9"
+   ]
+  },
+  "8C8J": {
+   "title": "Long Interspersed Nuclear Element 1 (LINE-1) reverse transcriptase ternary complex with hybrid duplex and dTTP",
+   "resolution": 2.1,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 832
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "3681_30",
+    "uniprot:O00370"
+   ]
+  },
+  "8D2L": {
+   "title": "Structure of Acidothermus cellulolyticus Cas9 ternary complex (Cleavage Intermediate 1)",
+   "resolution": 2.21,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1138
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 106
+    }
+   ],
+   "clusters": [
+    "23766_30",
+    "uniprot:A0LWB3"
+   ]
+  },
+  "8D4A": {
+   "title": "Cas12a2 quaternary complex",
+   "resolution": 2.74,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1232
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 28
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 41
+    }
+   ],
+   "clusters": [
+    "67973_30"
+   ]
+  },
+  "8DEX": {
+   "title": "type I-C Cascade",
+   "resolution": 2.7,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "J",
+      "K"
+     ],
+     "length": 124
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 612
+    },
+    {
+     "chains": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 290
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 227
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 48
+    }
+   ],
+   "clusters": [
+    "7071_30",
+    "uniprot:Q72WF8",
+    "7071_30",
+    "uniprot:Q72WF8",
+    "12835_30",
+    "uniprot:Q72WF7",
+    "12678_30",
+    "uniprot:Q72WF9"
+   ]
+  },
+  "8E2A": {
+   "title": "Human Dis3L2 in complex with hairpin D-U7",
+   "resolution": 2.8,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 885
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 23
+    }
+   ],
+   "clusters": [
+    "16312_30",
+    "uniprot:Q8IYB7"
+   ]
+  },
+  "8E3I": {
+   "title": "CRYO-EM STRUCTURE OF the human MPSF IN COMPLEX WITH THE AUUAAA poly(A) signal",
+   "resolution": 2.53,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 572
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 245
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1443
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 11
+    }
+   ],
+   "clusters": [
+    "12964_30",
+    "uniprot:Q9C0J8",
+    "7918_30",
+    "uniprot:O95639",
+    "6457_30",
+    "uniprot:Q10570"
+   ]
+  },
+  "8EDJ": {
+   "title": "Crystal structure of rA3G-ssRNA-GA",
+   "resolution": 1.83,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 386
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "2066_30",
+    "uniprot:Q7YR23"
+   ]
+  },
+  "8ENK": {
+   "title": "Crystal structure of UAP56 in complex with Tho1, the yeast homolog of human SARNP",
+   "resolution": 2.5,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 61
+    },
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 390
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "M",
+      "N"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "29437_30",
+    "uniprot:P40040",
+    "2088_30",
+    "uniprot:Q13838"
+   ]
+  },
+  "8EWG": {
+   "title": "Cryo-EM structure of a riboendonclease",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1225
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 60
+    }
+   ],
+   "clusters": [
+    "68561_30",
+    "uniprot:A0A1M6GDI0"
+   ]
+  },
+  "8F5G": {
+   "title": "NusG-RNA complex",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 182
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 26
+    }
+   ],
+   "clusters": [
+    "159024_30",
+    "uniprot:B0KAR9"
+   ]
+  },
+  "8FVW": {
+   "title": "CryoEM structure of E.coli transcription elongation complex bound to ppGpp",
+   "resolution": 2.1,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 91
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 1416
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 1342
+    },
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 329
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "324_30",
+    "uniprot:P0A800",
+    "27_30",
+    "uniprot:P0A8T7",
+    "33_30",
+    "uniprot:P0A8V2",
+    "41_30",
+    "uniprot:P0A7Z4"
+   ]
+  },
+  "8G5M": {
+   "title": "Cryo-EM structure of the Mismatch Locking Complex (III) of Human Mitochondrial DNA Polymerase Gamma",
+   "resolution": 2.58,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "C"
+     ],
+     "length": 485
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1239
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 24
+    }
+   ],
+   "clusters": [
+    "4045_30",
+    "uniprot:Q9UHN1",
+    "3641_30",
+    "uniprot:P54098"
+   ]
+  },
+  "8G9Z": {
+   "title": "High-resolution crystal structure of the human selenomethionine-derived SepSecS-tRNASec complex",
+   "resolution": 2.07,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 521
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 90
+    }
+   ],
+   "clusters": [
+    "5921_30",
+    "uniprot:Q9HD40"
+   ]
+  },
+  "8GKH": {
+   "title": "Structure of the Spizellomyces punctatus Fanzor (SpuFz) in complex with omega RNA and target DNA",
+   "resolution": 2.7,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 1032
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "W"
+     ],
+     "length": 78
+    }
+   ],
+   "clusters": [
+    "15363_30",
+    "uniprot:P0AEX9",
+    "uniprot:A0A0L0H5U9"
+   ]
+  },
+  "8H1B": {
+   "title": "Crystal structure of MnmM from S. aureus complexed with SAM and tRNA anti-codon stem loop (ASL) (1.55 A)",
+   "resolution": 1.55,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 195
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "14453_30",
+    "uniprot:Q2FXG9"
+   ]
+  },
+  "8HHL": {
+   "title": "Cryo-EM structure of the Cas12m2-crRNA-target DNA full R-loop complex",
+   "resolution": 2.87,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 598
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 56
+    }
+   ],
+   "clusters": [
+    "33454_30",
+    "uniprot:P0DXB1"
+   ]
+  },
+  "8HMZ": {
+   "title": "Cryo-EM structure of the human post-catalytic TSEN/pre-tRNA complex",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 445
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 213
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 546
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 330
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 485
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "3"
+     ],
+     "length": 42
+    },
+    {
+     "chains": [
+      "5"
+     ],
+     "length": 72
+    }
+   ],
+   "clusters": [
+    "4389_30",
+    "uniprot:Q92989",
+    "19479_30",
+    "uniprot:Q8WW01",
+    "22400_30",
+    "uniprot:Q7Z6J9",
+    "20721_30",
+    "uniprot:Q9BSV6",
+    "18899_30",
+    "uniprot:Q8NCE0"
+   ]
+  },
+  "8IFK": {
+   "title": "Cryo-EM structure of monomeric SPARTA gRNA-ssDNA target complex",
+   "resolution": 2.54,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 507
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 450
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "5286_30",
+    "uniprot:A0A1I7NFD7",
+    "5422_30",
+    "uniprot:A0A1I7NFG5"
+   ]
+  },
+  "8J1J": {
+   "title": "Cryo-EM structure of the AsCas12f-YHAM-sgRNAS3-5v7-target DNA",
+   "resolution": 2.91,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 432
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 118
+    }
+   ],
+   "clusters": [
+    "19185_30",
+    "uniprot:A0A2U3D0N8"
+   ]
+  },
+  "8JOZ": {
+   "title": "Crystal structure of CmoM from E. coli complexed with sinefungin and cellularly expressed tRNA Ser",
+   "resolution": 2.22,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 282
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 88
+    }
+   ],
+   "clusters": [
+    "24395_30",
+    "uniprot:P36566"
+   ]
+  },
+  "8P1N": {
+   "title": "Structure of hantaan orthohantavirus (HTNV) polymerase bound to 5'vRNA",
+   "resolution": 2.79,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 2196
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "12924_30",
+    "uniprot:P23456"
+   ]
+  },
+  "8P7B": {
+   "title": "CryoEM structure of METTL6 tRNA SerRS complex in a 1:2:2 stoichiometry",
+   "resolution": 2.42,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 284
+    },
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 514
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 85
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 85
+    }
+   ],
+   "clusters": [
+    "7992_30",
+    "uniprot:Q8TCB7",
+    "2484_30",
+    "uniprot:P49591"
+   ]
+  },
+  "8PDS": {
+   "title": "Local refinement of dimeric HMPV N-RNA bound to the C-terminal region of P",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 7
+    },
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 394
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "uniprot:Q8B9Q8",
+    "7315_30",
+    "uniprot:Q6WBA1"
+   ]
+  },
+  "8PSO": {
+   "title": "Tilapia Lake Virus polymerase in vRNA initiation state (core only)",
+   "resolution": 2.4,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 419
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 519
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 478
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "S",
+      "V"
+     ],
+     "length": 40
+    }
+   ],
+   "clusters": [
+    "16649_30",
+    "uniprot:A0A142I7Z3",
+    "16651_30",
+    "uniprot:A0A1Y9SHW4",
+    "16650_30",
+    "uniprot:A0A7G3S745"
+   ]
+  },
+  "8PTX": {
+   "title": "Cryo-EM structure of human Elp123 in complex with tRNA, acetyl-CoA, 5'-deoxyadenosine and methionine",
+   "resolution": 2.87,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 581
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 826
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 1332
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "4005_30",
+    "uniprot:Q9H9T3",
+    "12947_30",
+    "uniprot:Q6IA86",
+    "7099_30",
+    "uniprot:O95163"
+   ]
+  },
+  "8R0S": {
+   "title": "Structure of reverse transcriptase from Cauliflower Mosaic Virus in complex with RNA/DNA hybrid",
+   "resolution": 2.35,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 577
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 17
+    }
+   ],
+   "clusters": [
+    "2406_30",
+    "uniprot:A0A2D2PYL0"
+   ]
+  },
+  "8S35": {
+   "title": "DNA-bound Type IV-A3 CRISPR effector in complex with DinG helicase from K. pneumoniae (state I)",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "M"
+     ],
+     "length": 624
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 263
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 235
+    },
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "L"
+     ],
+     "length": 350
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 61
+    }
+   ],
+   "clusters": [
+    "57945_30",
+    "uniprot:A0A422ZM74",
+    "46940_30",
+    "uniprot:A0A7Z7WW72",
+    "46939_30",
+    "uniprot:A0ABY6X646",
+    "46938_30",
+    "uniprot:A0A333ESG5"
+   ]
+  },
+  "8S9T": {
+   "title": "CRISPR-Cas type III-D effector complex",
+   "resolution": 2.52,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 795
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 522
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 575
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 193
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 791
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 37
+    }
+   ],
+   "clusters": [
+    "49822_30",
+    "uniprot:Q6ZED5",
+    "49826_30",
+    "uniprot:Q6ZED3",
+    "49825_30",
+    "uniprot:Q6ZED1",
+    "49824_30",
+    "uniprot:Q6ZED4",
+    "49823_30",
+    "uniprot:Q6ZED2"
+   ]
+  },
+  "8SSW": {
+   "title": "Crystal structure of DEAD-box RNA helicase DDX3X in complex with ADP at pre-unwound state",
+   "resolution": 2.4,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 476
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 28
+    }
+   ],
+   "clusters": [
+    "6079_30",
+    "uniprot:O00571"
+   ]
+  },
+  "8VM8": {
+   "title": "The crystal structure of coxsackievirus B3 RNA replication element sD-loop mutant in complex with Fab BL3-6",
+   "resolution": 1.54,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 232
+    },
+    {
+     "chains": [
+      "L"
+     ],
+     "length": 215
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 93
+    }
+   ],
+   "clusters": [
+    "38_30",
+    "1_30"
+   ]
+  },
+  "8VU0": {
+   "title": "Co-crystal structure of Aquifex aeolicus Trbp111 in complex with E. coli tRNA-Ile",
+   "resolution": 2.64,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 113
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "15264_30",
+    "uniprot:O66738"
+   ]
+  },
+  "8VV2": {
+   "title": "Cryo-EM Structure of DHX36 bound to a RNA G-quadruplex derived from the cMyc G-quadruplex, Class 1",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 972
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 27
+    }
+   ],
+   "clusters": [
+    "9104_30",
+    "uniprot:Q05B79"
+   ]
+  },
+  "8W35": {
+   "title": "Aca2 from Pectobacterium phage ZF40 bound to RNA",
+   "resolution": 2.61,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 120
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 42
+    }
+   ],
+   "clusters": [
+    "20239_30",
+    "uniprot:H9C180"
+   ]
+  },
+  "8WF8": {
+   "title": "Cryo-EM structure of the PspCas13b-crRNA complex",
+   "resolution": 2.59,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1094
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 66
+    }
+   ],
+   "clusters": [
+    "18919_30",
+    "uniprot:A0A926KZT7"
+   ]
+  },
+  "8WND": {
+   "title": "Crystal structure of Saccharomyces cerevisiae isoleucyl-tRNA synthetase in complex with tRNA(Ile) and isoleucine",
+   "resolution": 2.8,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 1080
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R",
+      "T"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "1579_30",
+    "uniprot:P09436"
+   ]
+  },
+  "8X5V": {
+   "title": "BlCas9-sgRNA-target DNA complex",
+   "resolution": 2.0,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 933
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 110
+    }
+   ],
+   "clusters": [
+    "4419_30"
+   ]
+  },
+  "8XC1": {
+   "title": "C. elegans SID1 in complex with dsRNA",
+   "resolution": 2.21,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 792
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D",
+      "F"
+     ],
+     "length": 50
+    },
+    {
+     "chains": [
+      "C",
+      "E"
+     ],
+     "length": 50
+    }
+   ],
+   "clusters": [
+    "26977_30",
+    "uniprot:Q9GZC8"
+   ]
+  },
+  "8XJW": {
+   "title": "Structure of the Argonaute protein from Kurthia massiliensis in complex with guide DNA and 19-mer target RNA",
+   "resolution": 2.84,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 737
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "27895_30",
+    "uniprot:A0ABF7PQ65"
+   ]
+  },
+  "8XX4": {
+   "title": "ASFV RNAP elongation complex",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 80
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 103
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 80
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 205
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 358
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 1233
+    },
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 109
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1441
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "14480_30",
+    "uniprot:P42488",
+    "14481_30",
+    "uniprot:Q65157",
+    "13583_30",
+    "uniprot:Q89907",
+    "14478_30",
+    "uniprot:Q65181",
+    "14476_30",
+    "uniprot:Q65184",
+    "14479_30",
+    "uniprot:P42487",
+    "14477_30",
+    "uniprot:P42484",
+    "13151_30",
+    "uniprot:P42486"
+   ]
+  },
+  "8Y2O": {
+   "title": "The Cryo-EM structure of human tRNA methyltransferase FTSJ1-THADA with substrate tRNA and S-adenosyl homocysteine (SAH)",
+   "resolution": 2.66,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 347
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1981
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "2414_30",
+    "uniprot:Q9UET6",
+    "26319_30",
+    "uniprot:Q6YHU6"
+   ]
+  },
+  "8Y7Z": {
+   "title": "Cryo-EM structure of the monomeric SPARSA gRNA-ssDNA complex",
+   "resolution": 2.57,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 587
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 473
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "24412_30",
+    "uniprot:Q74DF6",
+    "24413_30",
+    "uniprot:Q74DF5"
+   ]
+  },
+  "8Y9M": {
+   "title": "Cas12h1(D465A)-crRNA-dsDNA ternary complex",
+   "resolution": 2.76,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 870
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 62
+    }
+   ],
+   "clusters": [
+    "44875_30"
+   ]
+  },
+  "8Z85": {
+   "title": "Cryo-EM structure of Thogoto virus polymerase in transcription pre-initiation conformation 1",
+   "resolution": 2.3,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 827
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 710
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 622
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 17
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 18
+    }
+   ],
+   "clusters": [
+    "13599_30",
+    "uniprot:Q9YNA4",
+    "16675_30",
+    "uniprot:O41353",
+    "13648_30",
+    "uniprot:P27194"
+   ]
+  },
+  "8ZLU": {
+   "title": "Cryo-EM strcuture of Cas5-HNH Cascade,Conf1",
+   "resolution": 2.47,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 272
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 388
+    },
+    {
+     "chains": [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K"
+     ],
+     "length": 378
+    },
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 174
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 546
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 61
+    }
+   ],
+   "clusters": [
+    "29321_30",
+    "21067_30",
+    "10469_30",
+    "34034_30",
+    "36066_30"
+   ]
+  },
+  "8ZNJ": {
+   "title": "Cryo-EM structure of a short prokaryotic Argonaute system from archaeon Suldolobus islandicus",
+   "resolution": 3.0,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 243
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 459
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "90142_30",
+    "uniprot:C4KI00",
+    "90141_30",
+    "uniprot:C4KI01"
+   ]
+  },
+  "8ZTY": {
+   "title": "Cryo-EM structure of the Cas13a-rAcrVIA1 complex",
+   "resolution": 2.85,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1120
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 65
+    }
+   ],
+   "clusters": [
+    "54360_30",
+    "uniprot:P0DPB8"
+   ]
+  },
+  "8ZYC": {
+   "title": "Cryo-EM structure of uropathogenic Escherichia coli CysK:CdiA:tRNA complex A",
+   "resolution": 2.99,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 234
+    },
+    {
+     "chains": [
+      "A",
+      "E"
+     ],
+     "length": 323
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "51139_30",
+    "uniprot:Q0T963",
+    "1676_30",
+    "uniprot:P0ABK5"
+   ]
+  },
+  "9BDC": {
+   "title": "Cryo-EM Structure of the TEFM-bound Human Mitochondrial Transcription Substrate Rejection Complex",
+   "resolution": 2.54,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 1119
+    },
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 232
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "5979_30",
+    "uniprot:O00411",
+    "16614_30",
+    "uniprot:Q96QE5"
+   ]
+  },
+  "9CP2": {
+   "title": "Post-targeting aCASCADE Type IA CRISPR_Cas Surveillance Complexes",
+   "resolution": 2.94,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 240
+    },
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 321
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "S"
+     ],
+     "length": 63
+    }
+   ],
+   "clusters": [
+    "25343_30",
+    "uniprot:Q97Y92",
+    "24187_30",
+    "uniprot:Q97Y91"
+   ]
+  },
+  "9DPL": {
+   "title": "Human LysRS bound to cellular modified tRNA-Lys3 and AIMP2",
+   "resolution": 2.8,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "D",
+      "E"
+     ],
+     "length": 36
+    },
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 597
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "12423_30",
+    "uniprot:Q13155",
+    "1086_30",
+    "uniprot:Q15046"
+   ]
+  },
+  "9DSX": {
+   "title": "Crystal structure of the complex of M. tuberculosis PheRS with cognate precursor tRNA and fragment DDD00107555",
+   "resolution": 2.05,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 835
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 342
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "F"
+     ],
+     "length": 77
+    }
+   ],
+   "clusters": [
+    "6705_30",
+    "uniprot:P9WFU1",
+    "201_30",
+    "uniprot:P9WFU3"
+   ]
+  },
+  "9DTS": {
+   "title": "Crystal structure of the human eIF4A1/AMPPNP/amidino-rocaglate/polypurine RNA complex",
+   "resolution": 1.69,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 388
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "W",
+      "X",
+      "Y",
+      "Z"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "1411_30",
+    "uniprot:P60842"
+   ]
+  },
+  "9ENB": {
+   "title": "Human pseudouridine synthase 3 (PUS3 R116A mutant) and two tRNA-Gln",
+   "resolution": 2.66,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 481
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "12697_30",
+    "uniprot:Q9BZE2"
+   ]
+  },
+  "9ERF": {
+   "title": "SLFN11 dimer bound to tRNA-Met-CAT",
+   "resolution": 2.64,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 929
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "U"
+     ],
+     "length": 10
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 65
+    }
+   ],
+   "clusters": [
+    "4759_30",
+    "uniprot:Q7Z7L1"
+   ]
+  },
+  "9F37": {
+   "title": "Replication-like initiation state of influenza polymerase with GTP and CTP at respectively the -1 and +1 positions (strain A/little yellow-shouldered bat/Guatemala/060/2010/H17N10)",
+   "resolution": 1.905,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 809
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 776
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 738
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "V"
+     ],
+     "length": 16
+    },
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 21
+    }
+   ],
+   "clusters": [
+    "1007_30",
+    "uniprot:H6QM90",
+    "1528_30",
+    "uniprot:H6QM91",
+    "543_30",
+    "uniprot:H6QM92"
+   ]
+  },
+  "9G9C": {
+   "title": "CryoEM structure of Enterococcus italicus Csm-crRNA-CTR (3.2) complex",
+   "resolution": 2.72,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 379
+    },
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 307
+    },
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 214
+    },
+    {
+     "chains": [
+      "B",
+      "C"
+     ],
+     "length": 140
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 774
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 47
+    },
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 45
+    }
+   ],
+   "clusters": [
+    "9712_30",
+    "uniprot:E6LHV3",
+    "11144_30",
+    "uniprot:E6LHV4",
+    "3713_30",
+    "uniprot:E6LHV5",
+    "11145_30",
+    "uniprot:E6LHV6",
+    "5573_30",
+    "uniprot:E6LHV7"
+   ]
+  },
+  "9GCH": {
+   "title": "Human mitochondrial RNase Z with tRNA-His-CCA, SDR5C1/TRMT10C focus",
+   "resolution": 1.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 356
+    },
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 261
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 71
+    }
+   ],
+   "clusters": [
+    "11908_30",
+    "uniprot:Q7L0Y3",
+    "3534_30",
+    "uniprot:Q99714"
+   ]
+  },
+  "9GJU": {
+   "title": "Structure of replicating Nipah Virus RNA Polymerase Complex - RNA-bound state",
+   "resolution": 2.8,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 2246
+    },
+    {
+     "chains": [
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 709
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G"
+     ],
+     "length": 12
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "4176_30",
+    "uniprot:Q997F0",
+    "8367_30",
+    "uniprot:Q9IK91"
+   ]
+  },
+  "9GMT": {
+   "title": "Mtb PNPase Rv2783c Mutant L328F",
+   "resolution": 1.93,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 593
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 15
+    }
+   ],
+   "clusters": [
+    "419_30",
+    "uniprot:P9WI57"
+   ]
+  },
+  "9H1K": {
+   "title": "RlmR 23S rRNA methyltransferase from Thermus thermophilus in complex with rRNA and S-adenosyl-L-homocysteine (SAH)",
+   "resolution": 1.89499696041,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 280
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 59
+    }
+   ],
+   "clusters": [
+    "13281_30",
+    "uniprot:Q72GY4"
+   ]
+  },
+  "9HBR": {
+   "title": "TiLV-NP pentamer (pseudo-C5) (local refinement around 2 TiLV-NPs)",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 354
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "N",
+      "O"
+     ],
+     "length": 52
+    }
+   ],
+   "clusters": [
+    "22774_30",
+    "uniprot:A0A142I7Z4"
+   ]
+  },
+  "9HFL": {
+   "title": "Cryo-EM structure of the human snRNA export complex comprising CBC-PHAX-CRM1-RanGTP and capped-RNA",
+   "resolution": 2.62,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1071
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 216
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 790
+    },
+    {
+     "chains": [
+      "N",
+      "P"
+     ],
+     "length": 394
+    },
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 156
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 14
+    }
+   ],
+   "clusters": [
+    "1301_30",
+    "uniprot:O14980",
+    "905_30",
+    "uniprot:P62826",
+    "4374_30",
+    "uniprot:Q09161",
+    "21383_30",
+    "uniprot:Q9H814",
+    "4605_30",
+    "uniprot:P52298"
+   ]
+  },
+  "9I0V": {
+   "title": "Crystal structure of DasR in complex with a synthetic DasR-binding RNA aptamer",
+   "resolution": 2.02,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 254
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 32
+    }
+   ],
+   "clusters": [
+    "8895_30",
+    "uniprot:Q9K492"
+   ]
+  },
+  "9IMB": {
+   "title": "The crystal structure of human m5C methyltransferase NSUN6 bound to its S-adenosyl-L-methionine analog and a NECTIN-2 3'-UTR RNA substrate",
+   "resolution": 2.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 469
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 24
+    }
+   ],
+   "clusters": [
+    "15566_30",
+    "uniprot:Q8TEA1"
+   ]
+  },
+  "9IZS": {
+   "title": "Cryo-EM structure of CasLambda2-crRNA-target DNA ternary complex in the TS-cleaving state",
+   "resolution": 2.84,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 751
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 58
+    }
+   ],
+   "clusters": [
+    "33601_30"
+   ]
+  },
+  "9JKD": {
+   "title": "Crystal structure of Aspergillus fumigatus polymycovirus 1 ploymerase elongation complex",
+   "resolution": 2.34,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 690
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 30
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "80718_30",
+    "uniprot:A0A0H5BRR0"
+   ]
+  },
+  "9KLN": {
+   "title": "Cryo-EM structure of ChCas12b-sgRNA-target DNA ternary complex (Complex-A)",
+   "resolution": 2.55,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1496
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 115
+    }
+   ],
+   "clusters": [
+    "44854_30"
+   ]
+  },
+  "9LPC": {
+   "title": "Crystal structure of Escherichia coli trptophanyl-tRNA synthetase in complex with tRNA(Trp)",
+   "resolution": 2.82,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 340
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 75
+    }
+   ],
+   "clusters": [
+    "1233_30",
+    "uniprot:E2QFN4"
+   ]
+  },
+  "9LQ7": {
+   "title": "Cryo-EM structure of NTR-bound type III-B CRISPR-Cas effector complex",
+   "resolution": 2.81,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 469
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 600
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 423
+    },
+    {
+     "chains": [
+      "D",
+      "E",
+      "F"
+     ],
+     "length": 279
+    },
+    {
+     "chains": [
+      "G",
+      "H"
+     ],
+     "length": 136
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 314
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "K"
+     ],
+     "length": 49
+    },
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 49
+    }
+   ],
+   "clusters": [
+    "44856_30",
+    "uniprot:A0A5M5QTL0",
+    "44857_30",
+    "uniprot:A0A5C6J4N7",
+    "44858_30",
+    "uniprot:A0A9X9IKM4",
+    "44859_30",
+    "uniprot:A0A9X9NER2",
+    "44860_30",
+    "uniprot:A0A2M9V7H9",
+    "44861_30",
+    "uniprot:A0A2M9V7I0"
+   ]
+  },
+  "9LRI": {
+   "title": "Crystal Structure of Thermus thermophilus KhpB/EloR complexed with RNA",
+   "resolution": 2.65,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 189
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "79470_30",
+    "uniprot:Q5SL51"
+   ]
+  },
+  "9M86": {
+   "title": "Crystal structure of SpMETTL16 kinase associated 1 domain in complex with U6 snRNA internal stem loop",
+   "resolution": 2.795,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "C"
+     ],
+     "length": 129
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B",
+      "D"
+     ],
+     "length": 31
+    }
+   ],
+   "clusters": [
+    "5103_30",
+    "uniprot:O42662"
+   ]
+  },
+  "9NJB": {
+   "title": "hPNPase RNA pre-catalytic state",
+   "resolution": 2.15,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C"
+     ],
+     "length": 773
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 59
+    }
+   ],
+   "clusters": [
+    "7253_30",
+    "uniprot:Q8TCS8"
+   ]
+  },
+  "9NYB": {
+   "title": "Crystal structure of the pre-reactive state of porcine OAS1 in complex with dsRNA, two ApCpp substrate analogs, three catalytic Mn2+ ions.",
+   "resolution": 1.6,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 357
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 19
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "6569_30",
+    "uniprot:Q29599"
+   ]
+  },
+  "9PFS": {
+   "title": "Cryo-EM structure of the respiratory syncytial virus polymerase (L:P) in pre-reaction elongation state",
+   "resolution": 2.75,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 2165
+    },
+    {
+     "chains": [
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 241
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "P"
+     ],
+     "length": 3
+    },
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "8921_30",
+    "uniprot:P28887",
+    "12345_30",
+    "uniprot:G3C7Q7"
+   ]
+  },
+  "9PMM": {
+   "title": "Crystal structure of C. elegans PUF-3 in complex with RNA I-1",
+   "resolution": 2.15,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 379
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "12508_30",
+    "uniprot:Q9U2G4"
+   ]
+  },
+  "9PQ8": {
+   "title": "Crystal structure of DND1-NANOS3-RNA complex",
+   "resolution": 1.71,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 231
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 60
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "23180_30",
+    "uniprot:Q8IYX4",
+    "16935_30",
+    "uniprot:P60323"
+   ]
+  },
+  "9QRP": {
+   "title": "Thermus thermophilus seryl-tRNA synthetase bound to tRNA(ser)(GGA) and seryl-adenylate analogue.",
+   "resolution": 2.7,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 421
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 94
+    }
+   ],
+   "clusters": [
+    "161_30",
+    "uniprot:P34945"
+   ]
+  },
+  "9RVP": {
+   "title": "Protein 2A from Theiler's murine encephalomyelitis virus (TMEV) bound to RNA pseudoknot",
+   "resolution": 1.9,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 137
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 34
+    }
+   ],
+   "clusters": [
+    "73413_30",
+    "uniprot:B4YYP2"
+   ]
+  },
+  "9RVY": {
+   "title": "Egalitarian-BicD in complex with K10 TLS RNA (Structure A)",
+   "resolution": 3.0,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 782
+    },
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 1012
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 60
+    }
+   ],
+   "clusters": [
+    "6442_30",
+    "uniprot:P16568",
+    "13105_30",
+    "uniprot:Q9W1K4"
+   ]
+  },
+  "9SFQ": {
+   "title": "Structure at 1.9 A resolution of Thermus thermophilus tyrosyl-tRNA synthetase bound to wild-type tRNATyr(GUC).",
+   "resolution": 1.89,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 432
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "T"
+     ],
+     "length": 86
+    }
+   ],
+   "clusters": [
+    "1877_30",
+    "uniprot:P83453"
+   ]
+  },
+  "9SIT": {
+   "title": "Type I-F_HNH variant Cascade bound to dsDNA, HNH domain in inwards position",
+   "resolution": 1.75,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 344
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 255
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 181
+    },
+    {
+     "chains": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 335
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 60
+    }
+   ],
+   "clusters": [
+    "12449_30",
+    "uniprot:A0AAX7FM29",
+    "12450_30",
+    "uniprot:A0AAX7FM22",
+    "12451_30",
+    "uniprot:A0AAX7FM27",
+    "3279_30",
+    "uniprot:A0AAX7FM28"
+   ]
+  },
+  "9T0E": {
+   "title": "Structure of Crimean Congo hemorrhagic fever virus (CCHFV) L protein bound to 5' vRNA and nanobody 20096.",
+   "resolution": 2.3,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 130
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 3990
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 16
+    }
+   ],
+   "clusters": [
+    "1574_30",
+    "4208_30",
+    "uniprot:Q6TQR6"
+   ]
+  },
+  "9T3B": {
+   "title": "yeast core m6A Methyltransferase Complex (ycMTC) bound to mRNA",
+   "resolution": 2.69,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 335
+    },
+    {
+     "chains": [
+      "E",
+      "F",
+      "G",
+      "H"
+     ],
+     "length": 366
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 298
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 600
+    },
+    {
+     "chains": [
+      "C",
+      "D"
+     ],
+     "length": 909
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "J"
+     ],
+     "length": 27
+    }
+   ],
+   "clusters": [
+    "47974_30",
+    "uniprot:P25583",
+    "48131_30",
+    "uniprot:P38236",
+    "61450_30",
+    "uniprot:P40167",
+    "61449_30",
+    "uniprot:P41833",
+    "50937_30",
+    "uniprot:P53185"
+   ]
+  },
+  "9T56": {
+   "title": "Cryo-EM structure of ISCro4-DBL-TBL-tDNA-dDNA synaptic complex",
+   "resolution": 2.81,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "length": 341
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 111
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 79
+    }
+   ],
+   "clusters": [
+    "13674_30",
+    "uniprot:D2TGM5"
+   ]
+  },
+  "9T99": {
+   "title": "Structure of C. elegans Dicer-related helicase 1 (DRH1) bound to blunt end 5'P-dsRNA",
+   "resolution": 2.18,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 728
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "S"
+     ],
+     "length": 11
+    },
+    {
+     "chains": [
+      "X",
+      "Y"
+     ],
+     "length": 12
+    }
+   ],
+   "clusters": [
+    "55192_30",
+    "uniprot:G5EDI8"
+   ]
+  },
+  "9TEL": {
+   "title": "Structure of chicken LGP2 bound to 10-mer RNA mismatched duplex that mimics the influenza B virus vRNA promoter (panhandle) and to ADP-AlF4-Mg.",
+   "resolution": 1.436,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 673
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "X"
+     ],
+     "length": 10
+    },
+    {
+     "chains": [
+      "Y"
+     ],
+     "length": 10
+    }
+   ],
+   "clusters": [
+    "3769_30",
+    "uniprot:G0YYQ5"
+   ]
+  },
+  "9TJU": {
+   "title": "Ternary complex of E. coli leucyl-tRNA synthetase bound to tRNA(leu) and Leucinol in the editing state",
+   "resolution": 1.782,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 880
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 87
+    }
+   ],
+   "clusters": [
+    "147_30",
+    "uniprot:P07813"
+   ]
+  },
+  "9TKV": {
+   "title": "Structure of duck RIG-I (delta CARDS) bound to 31-mer RNA mismatched hairpin with 5'pppG-C blunt end, mimicking the influenza B virus vRNA promoter (panhandle).",
+   "resolution": 1.488,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 692
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "R"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "3777_30",
+    "uniprot:D3TI84"
+   ]
+  },
+  "9U0F": {
+   "title": "Bovine ephemeral fever virus nucleoprotein in complex with RNA",
+   "resolution": 2.9,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 433
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "K"
+     ],
+     "length": 9
+    }
+   ],
+   "clusters": [
+    "10267_30",
+    "uniprot:Q65474"
+   ]
+  },
+  "9UCX": {
+   "title": "Cryo-EM structure of R2Tg bound to template RNA and target DNA in the target-primed reverse transcription initiation state (state 1)",
+   "resolution": 2.19,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 1287
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 117
+    }
+   ],
+   "clusters": [
+    "24323_30"
+   ]
+  },
+  "9UTW": {
+   "title": "Structure of dimeric FKS1 in complex with tRNA",
+   "resolution": 2.96,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "C",
+      "G"
+     ],
+     "length": 197
+    },
+    {
+     "chains": [
+      "B",
+      "H"
+     ],
+     "length": 1876
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "26083_30",
+    "uniprot:Q03559",
+    "5537_30",
+    "uniprot:P38631"
+   ]
+  },
+  "9V7S": {
+   "title": "Structure of the Argonaute protein from Verrucomicrobia bacterium in complex with guide DNA and target RNA",
+   "resolution": 2.5,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "a"
+     ],
+     "length": 782
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C",
+      "c"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "24813_30"
+   ]
+  },
+  "9VHE": {
+   "title": "cryoEM structure of retron-Eco7 complex",
+   "resolution": 2.5,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 216
+    },
+    {
+     "chains": [
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "length": 550
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 311
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 65
+    }
+   ],
+   "clusters": [
+    "10196_30",
+    "uniprot:P0DV92",
+    "7732_30",
+    "uniprot:P0DV91",
+    "7122_30",
+    "uniprot:Q46666"
+   ]
+  },
+  "9VX1": {
+   "title": "The cryo-EM structure of gRNA-bound SPARDA complex",
+   "resolution": 2.77,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 442
+    },
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 485
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "Z",
+      "a"
+     ],
+     "length": 20
+    }
+   ],
+   "clusters": [
+    "20226_30",
+    "18697_30"
+   ]
+  },
+  "9W04": {
+   "title": "Cryo-EM structure of TasH-tigRNA-dsDNA complex",
+   "resolution": 2.33,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 354
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 37
+    }
+   ],
+   "clusters": [
+    "24531_30",
+    "uniprot:A0AAX3C923"
+   ]
+  },
+  "9W2K": {
+   "title": "Structural basis of substrate promiscuity in the archaeal RNA-splicing endonuclease from Candidatus Micrarchaeum acidiphilum (ARMAN-2)",
+   "resolution": 1.798,
+   "method": "X-ray",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "B"
+     ],
+     "length": 395
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "H"
+     ],
+     "length": 4
+    },
+    {
+     "chains": [
+      "F"
+     ],
+     "length": 8
+    },
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 13
+    }
+   ],
+   "clusters": [
+    "97347_30",
+    "uniprot:C7DIA5"
+   ]
+  },
+  "9WMH": {
+   "title": "Cryo-EM strucutre of MbpAgo-gDNA-tgRNA complex",
+   "resolution": 2.55,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 811
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 19
+    }
+   ],
+   "clusters": [
+    "46773_30",
+    "uniprot:H1YCU5"
+   ]
+  },
+  "9WXH": {
+   "title": "Cryo-EM structure of the type III-D2 CRISPR-Cas effector complex bound to a cognate target RNA in the pre-cleavage state",
+   "resolution": 2.6,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "D"
+     ],
+     "length": 1235
+    },
+    {
+     "chains": [
+      "C"
+     ],
+     "length": 635
+    },
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 592
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "E"
+     ],
+     "length": 47
+    },
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 43
+    }
+   ],
+   "clusters": [
+    "69843_30",
+    "69844_30",
+    "69845_30"
+   ]
+  },
+  "9XXF": {
+   "title": "Structure of PETISCO-PID-1 bound to a piRNA precursor(cel-piR-4413)",
+   "resolution": 2.7,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 307
+    },
+    {
+     "chains": [
+      "B",
+      "H"
+     ],
+     "length": 113
+    },
+    {
+     "chains": [
+      "C",
+      "I"
+     ],
+     "length": 169
+    },
+    {
+     "chains": [
+      "E",
+      "F"
+     ],
+     "length": 377
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "G",
+      "J"
+     ],
+     "length": 30
+    }
+   ],
+   "clusters": [
+    "13999_30",
+    "uniprot:O76616",
+    "18820_30",
+    "uniprot:Q20057",
+    "31412_30",
+    "uniprot:Q19541",
+    "17023_30",
+    "uniprot:Q09293"
+   ]
+  },
+  "9YFM": {
+   "title": "insect H/ACA snoRNP class II composite",
+   "resolution": 2.95,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A",
+      "D"
+     ],
+     "length": 514
+    },
+    {
+     "chains": [
+      "F",
+      "H"
+     ],
+     "length": 64
+    },
+    {
+     "chains": [
+      "C",
+      "G"
+     ],
+     "length": 156
+    },
+    {
+     "chains": [
+      "B",
+      "E"
+     ],
+     "length": 233
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "I"
+     ],
+     "length": 96
+    }
+   ],
+   "clusters": [
+    "48009_30",
+    "uniprot:A0A7E5VBG0",
+    "7093_30",
+    "uniprot:A0A7E5W2Q0",
+    "4700_30",
+    "uniprot:A0A7E5W3Q7",
+    "167512_30",
+    "uniprot:A0A7E5WAP8"
+   ]
+  },
+  "9Z2N": {
+   "title": "CryoEM structure of human NSUN2(C271A) with SAH cross-linked to tRNA Lys(CTT) (D-arm conformation)",
+   "resolution": 2.57,
+   "method": "EM",
+   "protein": [
+    {
+     "chains": [
+      "A"
+     ],
+     "length": 782
+    }
+   ],
+   "rna": [
+    {
+     "chains": [
+      "B"
+     ],
+     "length": 76
+    }
+   ],
+   "clusters": [
+    "5079_30",
+    "uniprot:Q08J23"
+   ]
+  }
+ }
+}

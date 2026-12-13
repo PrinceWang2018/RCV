@@ -74,7 +74,9 @@ export function analysisMethods(app, ens) {
   if (ens._confidence?.info) {
     refs.add('lddt');
     const i = ens._confidence.info;
-    paras.push(`Per-nucleotide confidence was predicted with the RCV confidence model (a two-layer neural network on ${i.features?.length ?? 41} structural features per nucleotide, trained on decoys of ${i.training?.targets ?? '–'} RNA structures that share no family with the evaluation benchmark; cross-validated per-nucleotide Pearson r = ${i.cv?.per_nucleotide_r ?? '–'} against lDDT).`);
+    paras.push(i.source === 'alphafold3'
+      ? 'Per-nucleotide reliability is the pLDDT AlphaFold 3 reports for each nucleotide (0–100).'
+      : `Per-nucleotide reliability (predicted lDDT × 100, the scale pLDDT uses) was computed with the RCV confidence model (a two-layer neural network on ${i.features?.length ?? 41} structural features per nucleotide, trained on decoys of ${i.training?.targets ?? '–'} RNA structures that share no family with the evaluation benchmark; cross-validated per-nucleotide Pearson r = ${i.cv?.per_nucleotide_r ?? '–'} against lDDT). Paired and unpaired nucleotides are reported separately, since the two differ by about a factor of two on the benchmark.`);
   }
   if (!r && (cond.sodium !== 1.021 || cond.ligand || cond.temperature !== 37)) paras.push(`Secondary-structure energies were computed at ${conditionsText(cond, ens)}.`);
   return { text: paras.join(' '), references: [...refs].map(k => REFERENCES[k]) };

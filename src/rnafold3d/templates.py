@@ -15,6 +15,7 @@ hypothesis()      turns a hit into a secondary structure (template pairs that ar
 from __future__ import annotations
 
 import json
+import os
 import math
 from functools import lru_cache
 from pathlib import Path
@@ -58,10 +59,41 @@ class Library:
         self.codes = CODE[np.frombuffer(self.seq.encode(), np.uint8)]
         self.n_chains = len(self.meta)
         self.class_of = [m['class'] for m in self.meta]
+        self.supplement = None                          # name and number of chains of a dated supplement
+        self.supplement_path = None
+        self.n_db = int(self.off[-1])                   # residues that count in the E-value of a hit: a supplement
+                                                        # holds further copies of molecules already counted
 
     @property
     def version(self):
-        return f"{self.path.name} ({self.info.get('created')}, {self.n_chains} chains)"
+        v = f"{self.path.name} ({self.info.get('created')}, {self.n_chains} chains)"
+        if self.supplement:
+            v = (f"{self.path.name} ({self.info.get('created')}, {self.n_chains - self.supplement[1]} chains) + "
+                 f"{self.supplement[0]} ({self.supplement[1]} earlier class members, used under a cutoff date)")
+        return v
+
+    def extend(self, other):
+        """Append the chains of a dated supplement (tools/build_template_library.py --dated-supplement): earlier
+        structures of molecules whose library chain was released later. They are marked 'dated' and allowed()
+        admits them only under a cutoff date, so a search without a cutoff sees the library as before."""
+        if not (self.compact and other.compact) or other.atoms != self.atoms or other.scale != self.scale:
+            raise ValueError('template supplement: not the storage format of the library')
+        n_res = int(self.off[-1])
+        self.meta += [{**m, 'dated': True} for m in other.meta]   # self.info['chains'] is the same list
+        self.seq += other.seq
+        self.off = np.concatenate([self.off, other.off[1:] + n_res])
+        self.c4_q = np.concatenate([self.c4_q, other.c4_q])
+        self.rel_q = np.concatenate([self.rel_q, other.rel_q])
+        self.tor_q = np.concatenate([self.tor_q, other.tor_q])
+        self.origin = np.concatenate([self.origin, other.origin])
+        self.pairs_global = np.concatenate([self.pairs_global, other.pairs_global + n_res])
+        self.pair_chain = np.concatenate([self.pair_chain, other.pair_chain + self.n_chains])
+        self.codes = np.concatenate([self.codes, other.codes])
+        self.class_of += other.class_of
+        self.supplement = (other.path.name, other.n_chains)
+        self.supplement_path = other.path             # profiles.py looks for the family maps of its chains beside it
+        self.n_chains = len(self.meta)
+        return self
 
     def chain_seq(self, k):
         return self.seq[self.off[k]:self.off[k + 1]]
@@ -102,7 +134,10 @@ class Library:
         return [(int(i) - o, int(j) - o) for i, j in self.pairs_global[a:b]]
 
     def allowed(self, cutoff=None, exclude=()):
-        """Chains usable as templates: released before `cutoff` (YYYY-MM-DD) and not in `exclude` (PDB ids)."""
+        """Chains usable as templates: released before `cutoff` (YYYY-MM-DD) and not in `exclude` (PDB ids).
+
+        Chains of a dated supplement (extend) stand in for a library chain of the same class that the cutoff
+        removes: they are allowed only under a cutoff, and only when no better-ranked chain of their class is."""
         ex = {e.upper()[:4] for e in exclude}
         ok = np.ones(self.n_chains, bool)
         for k, m in enumerate(self.meta):
@@ -110,7 +145,20 @@ class Library:
                 ok[k] = False
             elif cutoff and (not m['release'] or m['release'] >= cutoff):
                 ok[k] = False
+        if self.supplement:
+            best = {}                                   # class -> best rank among the allowed chains
+            for k, m in enumerate(self.meta):
+                if ok[k] and (cutoff or not m.get('dated')):
+                    best[m['class']] = min(best.get(m['class'], 10 ** 9), m['rank'])
+            for k, m in enumerate(self.meta):
+                if m.get('dated') and ok[k]:
+                    ok[k] = bool(cutoff) and m['rank'] <= best[m['class']]
         return ok
+
+
+# Benchmarks that restrict templates to a date name here a file of earlier-released class members
+# (tools/build_template_library.py --dated-supplement). It is not part of the installed program.
+SUPPLEMENT_ENV = 'RNAFOLD3D_TEMPLATE_SUPPLEMENT'
 
 
 @lru_cache(maxsize=2)
@@ -118,7 +166,13 @@ def load_library(path=None):
     p = Path(path) if path else LIBRARY_FILE
     if not p.exists():
         return None
-    return Library(p)
+    lib = Library(p)
+    extra = os.environ.get(SUPPLEMENT_ENV, '') if path is None else ''
+    if extra:
+        if not Path(extra).exists():
+            raise FileNotFoundError(f'{SUPPLEMENT_ENV}: {extra} does not exist')
+        lib.extend(Library(extra))
+    return lib
 
 
 # ----------------------------------------------------------------------------------------- alignment
@@ -301,7 +355,7 @@ def bits(score):
 def homologs(query, lib: Library, scan=None, max_evalue=1e-2):
     """Boolean mask of library chains with a significant local sequence match to the query."""
     per = sw_scan(query, lib) if scan is None else scan
-    n_db = int(lib.off[-1])
+    n_db = lib.n_db
     smin = (math.log(K_KA * len(query) * n_db) - math.log(max_evalue)) / LAMBDA
     return per >= smin
 
@@ -568,7 +622,7 @@ def structure_hits(query, lib, per, allowed_classes_seen, profile, max_hits=8, r
     can pair in the query, and >= 45% of the aligned residues are identical. A family member that sequence
     alone cannot prove (a tRNA of another species, a riboswitch of another organism) passes; an unrelated RNA
     with a similar shape does not."""
-    n_db = int(lib.off[-1])
+    n_db = lib.n_db
     m = len(query)
     lens = np.diff(lib.off)
     out, seen = [], set(allowed_classes_seen)
@@ -624,7 +678,7 @@ def search(query, lib: Library | None = None, cutoff=None, exclude=(), max_hits=
         return []
     allowed = lib.allowed(cutoff, exclude)
     per = np.where(allowed, sw_scan(query, lib) if scan is None else scan, -1)
-    n_db = int(lib.off[-1])
+    n_db = lib.n_db
     m = len(query)
     order = np.argsort(-per)
     hits, seen = [], set()

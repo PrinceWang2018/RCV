@@ -248,7 +248,9 @@ of 255–393 nt. More data types: done (SAXS, FRET, cryo-EM maps in the viewer).
   trajectories, and trajectories are accuracy at fixed quality: the number of valid trajectories is
   already the limit on the coarse-template targets (R1256: 6 of 40).
 * **Complexes.** Two chains (a duplex, an RNA–RNA kissing loop) — the engine is single-chain throughout,
-  so this is a larger change than it sounds and should wait.
+  so this is a larger change than it sounds and should wait. *(0.7.8: an RNA with a **protein** is now
+  handled, but by docking a given protein structure against the predicted conformations
+  (`rnafold3d.rnp`, `docs/RNP_DOCKING.md`), not by folding the two together. RNA–RNA is still open.)*
 * **Long RNAs.** A domain finder that cuts a 500-nt RNA into independently folded domains at the junctions
   the 2D makes obvious, folds each, and reassembles. The current limit is practical, not principled.
 * **More data types for reweighting.** Beyond SHAPE/DMS: SAXS profiles, FRET distances, cryo-EM maps as

@@ -2,15 +2,15 @@
  "targets": 15,
  "methods": {
   "rcv": {
-   "label": "RCV 0.7.7 (physics + templates)",
+   "label": "RCV 0.7.8 (physics + templates)",
    "n": 15,
-   "mean_top1_tm": 0.501,
+   "mean_top1_tm": 0.504,
    "mean_best5_tm": 0.53,
-   "median_top1_rmsd": 6.02,
-   "median_best5_rmsd": 5.87,
+   "median_top1_rmsd": 6.78,
+   "median_best5_rmsd": 6.05,
    "top1_tm_ge_0.45": 9,
-   "mean_top1_inf_wc": 0.81,
-   "mean_top1_tm_template_targets": 0.648,
+   "mean_top1_inf_wc": 0.83,
+   "mean_top1_tm_template_targets": 0.653,
    "mean_top1_tm_other_targets": 0.281
   },
   "rcv072": {
@@ -102,14 +102,14 @@
  "rcv_vs_af3": {
   "targets": 15,
   "rcv_top1_higher": 8,
-  "rcv_top1_better_or_within_0.02": 8,
-  "rcv_best5_better_or_within_0.02": 9
+  "rcv_top1_better_or_within_0.02": 9,
+  "rcv_best5_better_or_within_0.02": 10
  },
  "casp_median_group_mean_top1_tm": 0.453,
  "casp_best_model1_mean_tm": 0.588,
- "rcv_mean_fraction_of_groups_beaten": 0.622,
+ "rcv_mean_fraction_of_groups_beaten": 0.635,
  "rcv_wall_time_s": {
-  "median": 135,
-  "max": 492
+  "median": 121,
+  "max": 471
  }
 }

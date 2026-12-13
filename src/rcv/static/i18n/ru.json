@@ -1883,6 +1883,20 @@
   "suboptimal with probing data": "субоптимальная с данными зондирования",
   "consensus of your alignment": "консенсус вашего выравнивания",
   "with a pseudoknot": "с псевдоузлом",
-  "Z-RNA form of {0} ({1})": "Z-RNA-форма {0} ({1})"
+  "Z-RNA form of {0} ({1})": "Z-RNA-форма {0} ({1})",
+  "RNA–protein docking": "Докинг РНК–белок",
+  "RNA–protein docking (experimental)…": "Докинг РНК–белок (экспериментально)…",
+  "Docking needs the local RCV engine.": "Для докинга нужен локальный движок RCV.",
+  "Open or predict an RNA first.": "Сначала откройте или предскажите РНК.",
+  "Reliability (predicted lDDT)": "Надёжность (предсказанный lDDT)",
+  "Reliability: how much of this model to trust": "Надёжность: какой части этой модели можно доверять",
+  "Colour 3D by reliability": "Раскрасить 3D по надёжности",
+  "Loops and free ends": "Петли и свободные концы",
+  "Start the docking": "Запустить докинг",
+  "Choose a protein structure…": "Выберите структуру белка…",
+  "Which conformation the protein binds": "Какую конформацию связывает белок",
+  "Footprint on the sequence": "Отпечаток на последовательности",
+  "Does the protein make this RNA more defined?": "Делает ли белок эту РНК более определённой?",
+  "Poses of that conformation": "Позы этой конформации"
  }
 }

@@ -218,7 +218,9 @@ class TestAlphaFold3(unittest.TestCase):
             self.assertIn('plddt', doc['conformations'][0]['values'])
             conf = confidence_of(doc)
             self.assertEqual(conf['info']['source'], 'alphafold3')
-            self.assertAlmostEqual(conf['conformations'][0]['per_residue'][0], 0.55, places=2)
+            # 0.7.8: the index is reported on the 0-100 pLDDT scale, not 0 to 1
+            self.assertAlmostEqual(conf['conformations'][0]['per_residue'][0], 55.0, places=1)
+            self.assertEqual(conf['scale'], [0, 100])
             # the same through the generic path reader (Open files / rcv convert)
             from rcv.data import collect_paths
             nm2, confs2, _, _, src = collect_paths([zp])

@@ -954,6 +954,51 @@ class Handler(BaseHTTPRequestHandler):
                 body = self._body()
                 return self._json(screening.pose_for(job, int(body.get('index', 0)),
                                                      str(body.get('state') or 'a')))
+        if parts and parts[0] == 'rnpdock':
+            # RNA-protein docking (its own window): a protein the user supplies against the conformations
+            # of the open ensemble. Engine: rnafold3d.rnp; rnpdock.py holds the proteins and the job.
+            from . import rnpdock
+            if method == 'POST' and parts == ['rnpdock', 'protein']:
+                path = unquote(self.headers.get('X-Path', ''))
+                chains = [c for c in unquote(self.headers.get('X-Chains', '')).split(',') if c]
+                if path:
+                    return self._json(rnpdock.protein_from_path(path, chains=chains))
+                data = self._raw_body()
+                if not data:
+                    raise ValueError('no protein file was sent')
+                name = unquote(self.headers.get('X-Name', '')) or 'protein'
+                return self._json(rnpdock.parse_protein(data, name=name, chains=chains))
+            if method == 'POST' and len(parts) == 1:
+                job = rnpdock.RnpDockJob(st, self._body())
+                with st.lock:
+                    st.jobs[job.id] = job
+                job.start()
+                return self._json(job.info())
+            job = st.jobs.get(parts[1]) if len(parts) >= 2 else None
+            if job is None or getattr(job, 'kind', '') != 'rnpdock':
+                return self._error(404, 'unknown docking run')
+            if method == 'GET' and len(parts) == 2:
+                return self._json(job.info())
+            if method == 'GET' and parts[2:] == ['results']:
+                return self._json(job.table())
+            if method == 'GET' and parts[2:] == ['csv']:
+                return self._send(200, rnpdock.to_csv(job).encode('utf-8'), 'text/csv')
+            if method == 'GET' and parts[2:] == ['pdb']:
+                index = int((query.get('pose') or ['0'])[0])
+                return self._send(200, rnpdock.complex_pdb(job, index).encode('utf-8'), 'chemical/x-pdb')
+            if method == 'POST' and parts[2:] == ['pose']:
+                body = self._body()
+                return self._json(rnpdock.pose_for(job, int(body.get('index', 0))))
+        if method == 'POST' and parts == ['reliability']:
+            # the reliability index per nucleotide, and the stem / loop reading of it
+            from .reliability import report as reliability_report
+            body, doc = self._doc_body()
+            key = ('reliability', doc['id'])
+            res = st.cache_get(key)
+            if res is None:
+                res = reliability_report(doc, confidence_of)
+                st.cache_put(key, res)
+            return self._json(res)
         if method == 'POST' and parts == ['transition', 'scan']:
             # in-silico phi-value scan along a route of 2D structures
             from .transition import phi_scan
@@ -1099,19 +1144,23 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def confidence_of(doc):
-    """Predicted per-nucleotide lDDT (confidence model) of every conformation of a document.
+    """The reliability index of every nucleotide of every conformation, on the 0-100 pLDDT scale.
 
-    Models from AlphaFold 3 carry their own per-nucleotide pLDDT, which is shown instead."""
+    One quantity, from two sources: a model from AlphaFold 3 carries its own per-nucleotide pLDDT and that
+    is what is shown; anything else is scored by the RCV confidence model, whose output is a predicted
+    lDDT - the same quantity, multiplied by 100 so that both read on the scale the field knows (0.7.8;
+    before 0.7.8 the RCV values were reported as 0 to 1)."""
     import json as _json
     if doc['conformations'] and all(c.get('plddt') for c in doc['conformations']):
         out = []
         for c in doc['conformations']:
-            vals = [None if v is None else round(float(v) / 100.0, 3) for v in c['plddt']]
+            vals = [None if v is None else round(float(v), 1) for v in c['plddt']]
             known = [v for v in vals if v is not None]
-            out.append({'global': round(sum(known) / len(known), 4) if known else None,
+            out.append({'global': round(sum(known) / len(known), 2) if known else None,
                         'per_residue': [v if v is not None else 0.0 for v in vals]})
-        return {'available': True, 'version': 'alphafold3-plddt', 'conformations': out,
-                'info': {'source': 'alphafold3', 'label': 'AlphaFold 3 pLDDT (per nucleotide)'}}
+        return {'available': True, 'version': 'alphafold3-plddt', 'conformations': out, 'scale': [0, 100],
+                'info': {'source': 'alphafold3', 'label': 'AlphaFold 3 pLDDT (per nucleotide)',
+                         'bands': 'alphafold'}}
     from rnafold3d import qa
     from rnafold3d.structure_io import Residue
     coords = rcvfile.doc_coords(doc)
@@ -1125,9 +1174,14 @@ def confidence_of(doc):
             atoms = {names[r['first_atom'] + q]: X[r['first_atom'] + q].astype(float) for q in range(r['n_atoms'])}
             residues.append(Residue(ri + 1, doc['sequence'][ri], r.get('comp') or doc['sequence'][ri], atoms))
         p = qa.predict(doc['sequence'], residues, w)
-        out.append({'global': round(p['global'], 4), 'per_residue': [round(float(v), 3) for v in p['per_residue']]})
+        out.append({'global': round(p['global'] * 100.0, 2),
+                    'per_residue': [round(float(v) * 100.0, 1) for v in p['per_residue']]})
     info = _json.loads(str(w['info'])) if 'info' in w else {}
-    return {'available': True, 'version': qa.FEATURE_VERSION, 'conformations': out, 'info': info}
+    info.setdefault('source', 'rcv')
+    info.setdefault('label', 'Predicted lDDT of the RCV confidence model (per nucleotide)')
+    info.setdefault('bands', 'rcv')
+    return {'available': True, 'version': qa.FEATURE_VERSION, 'conformations': out, 'scale': [0, 100],
+            'info': info}
 
 
 class AppServer(ThreadingHTTPServer):

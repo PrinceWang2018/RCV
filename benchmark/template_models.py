@@ -12,6 +12,14 @@ CASP16 stays a blind check for anything tuned here.
     python benchmark/template_models.py run --label fit4 --workers 16
     python benchmark/template_models.py run --label fit1 --workers 16 --set template_fit_attempts=1
     python benchmark/template_models.py report --labels fit1,fit4
+
+--queries names the chains instead (PDB_CHAIN,... or @file; also chains for which the built-in search finds no
+template), and --family gives each its alignments through the covariance model of its Rfam family
+(library_alignments.json of benchmark/rfam_bridge.py), which the engine uses under its rule (2.7.0):
+
+    python benchmark/template_models.py run --label fam_off --queries @changed.txt
+    python benchmark/template_models.py run --label fam_on --queries @changed.txt --family benchmark/rfam_bridge/library_alignments.json
+    python benchmark/template_models.py report --labels fam_off,fam_on --queries @changed.txt
 """
 from __future__ import annotations
 
@@ -36,15 +44,21 @@ def targets(a):
     lib = load_library()
     idx = {f"{m['pdb']}_{m['chain']}": k for k, m in enumerate(lib.meta)}
     casp = {t['pdb'].upper() for t in json.loads((HERE / 'casp16' / 'targets.json').read_text()) if t.get('pdb')}
-    rows = [r for r in json.loads(Path(a.selection).read_text())['queries']
-            if r['structure'] and a.min_len <= r['length'] <= a.max_len and r['query'].split('_')[0].upper() not in casp]
-    rows = rows[::max(1, len(rows) // a.n)][:a.n]
+    if a.queries:                              # named chains, with or without a template of the built-in search
+        text = Path(a.queries[1:]).read_text() if a.queries.startswith('@') else a.queries
+        names = [q for q in text.replace('\n', ',').split(',') if q.strip()]
+        rows = [{'query': q.strip()} for q in names if q.strip() in idx and q.split('_')[0].upper() not in casp]
+    else:
+        rows = [r for r in json.loads(Path(a.selection).read_text())['queries']
+                if r['structure'] and a.min_len <= r['length'] <= a.max_len and r['query'].split('_')[0].upper() not in casp]
+        rows = rows[::max(1, len(rows) // a.n)][:a.n]
+    family = json.loads(Path(a.family).read_text()) if getattr(a, 'family', '') else {}
     out = []
     for r in rows:
         k = idx[r['query']]
         m = lib.meta[k]
         out.append({'id': r['query'], 'index': k, 'pdb': m['pdb'], 'release': m['release'], 'sequence': lib.chain_seq(k),
-                    'title': m['title']})
+                    'title': m['title'], 'alignments': tuple(family.get(str(k)) or ())})
     return lib, out
 
 
@@ -99,7 +113,8 @@ def cmd_run(a):
         if out.exists():
             shutil.rmtree(out)
         cfg = PredictConfig(n_models=5, trajectories=a.trajectories, seed=a.seed, workers=a.workers,
-                            template_cutoff=t['release'], template_exclude=(t['pdb'],), **_extra(a))
+                            template_cutoff=t['release'], template_exclude=(t['pdb'],),
+                            template_alignments=t['alignments'], **_extra(a))
         print(f"== {t['id']} ({len(t['sequence'])} nt, before {t['release']})", flush=True)
         man = predict(t['sequence'], out, name=t['id'], config=cfg, log=None)
         print('   ', man['statistics'], [h['label'] for h in man['input']['templates'].get('hits', [])], flush=True)
@@ -191,6 +206,8 @@ def main():
     ap.add_argument('--workers', type=int, default=16)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--set', default='', help='PredictConfig fields, key=value,...')
+    ap.add_argument('--queries', default='', help='these chains (PDB_CHAIN,... or @file) instead of the spaced selection')
+    ap.add_argument('--family', default='', help='run: library_alignments.json, the family alignments of each chain')
     a = ap.parse_args()
     {'run': cmd_run, 'report': cmd_report}[a.command](a)
 

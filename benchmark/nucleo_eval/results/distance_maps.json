@@ -1,0 +1,2237 @@
+{
+ "targets": [
+  {
+   "target": "9cfn",
+   "length": 59,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 59,
+    "pairs": 18,
+    "crossing": 9,
+    "tertiary": 17,
+    "pair_recall": 0.8888888888888888,
+    "pair_f1": 0.5161290322580645,
+    "crossing_recall": 0.7777777777777778,
+    "tertiary_precision_top_k": 0.23529411764705882,
+    "tertiary_recall": 0.11764705882352941,
+    "distance_mae": 2.882119728757938
+   },
+   "msa": {
+    "n": 59,
+    "pairs": 18,
+    "crossing": 9,
+    "tertiary": 17,
+    "pair_recall": 0.7777777777777778,
+    "pair_f1": 0.6875,
+    "crossing_recall": 0.5555555555555556,
+    "tertiary_precision_top_k": 0.29411764705882354,
+    "tertiary_recall": 0.23529411764705882,
+    "distance_mae": 2.394203138376836
+   },
+   "vienna_mfe_f1": 0.42424242424242425
+  },
+  {
+   "target": "9e74",
+   "length": 255,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 255,
+    "pairs": 81,
+    "crossing": 8,
+    "tertiary": 88,
+    "pair_recall": 0.654320987654321,
+    "pair_f1": 0.4931506849315068,
+    "crossing_recall": 0.0,
+    "tertiary_precision_top_k": 0.20454545454545456,
+    "tertiary_recall": 0.1590909090909091,
+    "distance_mae": 4.176332666571445
+   },
+   "msa": {
+    "n": 255,
+    "pairs": 81,
+    "crossing": 8,
+    "tertiary": 88,
+    "pair_recall": 1.0,
+    "pair_f1": 0.8289473684210527,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.8295454545454546,
+    "tertiary_recall": 0.875,
+    "distance_mae": 0.6769001438033083
+   },
+   "vienna_mfe_f1": 0.38095238095238093
+  },
+  {
+   "target": "9e75",
+   "length": 165,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 165,
+    "pairs": 47,
+    "crossing": 7,
+    "tertiary": 63,
+    "pair_recall": 0.7659574468085106,
+    "pair_f1": 0.6436781609195402,
+    "crossing_recall": 0.8571428571428571,
+    "tertiary_precision_top_k": 0.19047619047619047,
+    "tertiary_recall": 0.15873015873015872,
+    "distance_mae": 3.4223929351880904
+   },
+   "msa": {
+    "n": 165,
+    "pairs": 47,
+    "crossing": 7,
+    "tertiary": 63,
+    "pair_recall": 0.9787234042553191,
+    "pair_f1": 0.8387096774193549,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.7936507936507936,
+    "tertiary_recall": 0.7619047619047619,
+    "distance_mae": 0.9070076517839557
+   },
+   "vienna_mfe_f1": 0.29411764705882354
+  },
+  {
+   "target": "9e9q",
+   "length": 101,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 101,
+    "pairs": 36,
+    "crossing": 0,
+    "tertiary": 17,
+    "pair_recall": 0.9722222222222222,
+    "pair_f1": 0.7619047619047619,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.6470588235294118,
+    "tertiary_recall": 0.5882352941176471,
+    "distance_mae": 0.91223193984044
+   },
+   "msa": {
+    "n": 101,
+    "pairs": 36,
+    "crossing": 0,
+    "tertiary": 17,
+    "pair_recall": 0.9722222222222222,
+    "pair_f1": 0.8484848484848485,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.6470588235294118,
+    "tertiary_recall": 0.5882352941176471,
+    "distance_mae": 0.8984900127651038
+   },
+   "vienna_mfe_f1": 0.9142857142857143
+  },
+  {
+   "target": "9ebp",
+   "length": 81,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 81,
+    "pairs": 24,
+    "crossing": 5,
+    "tertiary": 21,
+    "pair_recall": 0.9583333333333334,
+    "pair_f1": 0.7755102040816326,
+    "crossing_recall": 0.8,
+    "tertiary_precision_top_k": 0.8571428571428571,
+    "tertiary_recall": 0.8571428571428571,
+    "distance_mae": 0.9308447866998515
+   },
+   "msa": {
+    "n": 81,
+    "pairs": 24,
+    "crossing": 5,
+    "tertiary": 21,
+    "pair_recall": 0.9583333333333334,
+    "pair_f1": 0.84,
+    "crossing_recall": 0.8,
+    "tertiary_precision_top_k": 0.8095238095238095,
+    "tertiary_recall": 0.8571428571428571,
+    "distance_mae": 0.9857945053820546
+   },
+   "vienna_mfe_f1": 0.35294117647058826
+  },
+  {
+   "target": "9g4qmono",
+   "length": 52,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 52,
+    "pairs": 18,
+    "crossing": 2,
+    "tertiary": 19,
+    "pair_recall": 0.6666666666666666,
+    "pair_f1": 0.6470588235294118,
+    "crossing_recall": 0.0,
+    "tertiary_precision_top_k": 0.0,
+    "tertiary_recall": 0.0,
+    "distance_mae": 4.7401770830495185
+   },
+   "msa": {
+    "n": 52,
+    "pairs": 18,
+    "crossing": 2,
+    "tertiary": 19,
+    "pair_recall": 0.9444444444444444,
+    "pair_f1": 0.9714285714285714,
+    "crossing_recall": 0.5,
+    "tertiary_precision_top_k": 0.6842105263157895,
+    "tertiary_recall": 0.3684210526315789,
+    "distance_mae": 1.851992308040091
+   },
+   "vienna_mfe_f1": 0.32432432432432434
+  },
+  {
+   "target": "9g4r",
+   "length": 47,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 47,
+    "pairs": 14,
+    "crossing": 2,
+    "tertiary": 16,
+    "pair_recall": 0.8571428571428571,
+    "pair_f1": 0.6666666666666666,
+    "crossing_recall": 0.0,
+    "tertiary_precision_top_k": 0.75,
+    "tertiary_recall": 0.375,
+    "distance_mae": 2.083432228306736
+   },
+   "msa": {
+    "n": 47,
+    "pairs": 14,
+    "crossing": 2,
+    "tertiary": 16,
+    "pair_recall": 0.9285714285714286,
+    "pair_f1": 0.7407407407407407,
+    "crossing_recall": 0.5,
+    "tertiary_precision_top_k": 0.6875,
+    "tertiary_recall": 0.25,
+    "distance_mae": 1.5757253253588985
+   },
+   "vienna_mfe_f1": 0.7407407407407407
+  },
+  {
+   "target": "9hrdmono",
+   "length": 68,
+   "group": "synthetic",
+   "origin": "selected",
+   "single": {
+    "n": 68,
+    "pairs": 21,
+    "crossing": 0,
+    "tertiary": 17,
+    "pair_recall": 0.9047619047619048,
+    "pair_f1": 0.8780487804878049,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.35294117647058826,
+    "tertiary_recall": 0.17647058823529413,
+    "distance_mae": 2.4157685522666283
+   },
+   "msa": {
+    "n": 68,
+    "pairs": 21,
+    "crossing": 0,
+    "tertiary": 17,
+    "pair_recall": 0.9047619047619048,
+    "pair_f1": 0.9047619047619048,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.35294117647058826,
+    "tertiary_recall": 0.17647058823529413,
+    "distance_mae": 2.634513940849732
+   },
+   "vienna_mfe_f1": 0.5909090909090909
+  },
+  {
+   "target": "9k9j",
+   "length": 251,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 251,
+    "pairs": 73,
+    "crossing": 5,
+    "tertiary": 120,
+    "pair_recall": 0.9726027397260274,
+    "pair_f1": 0.6461538461538462,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.5833333333333334,
+    "tertiary_recall": 0.4,
+    "distance_mae": 2.15331710560979
+   },
+   "msa": {
+    "n": 251,
+    "pairs": 73,
+    "crossing": 5,
+    "tertiary": 120,
+    "pair_recall": 0.9726027397260274,
+    "pair_f1": 0.5954198473282443,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.7,
+    "tertiary_recall": 0.6166666666666667,
+    "distance_mae": 1.36801721927458
+   },
+   "vienna_mfe_f1": 0.76
+  },
+  {
+   "target": "9kgg",
+   "length": 267,
+   "group": "natural",
+   "origin": "natural",
+   "single": {
+    "n": 267,
+    "pairs": 79,
+    "crossing": 8,
+    "tertiary": 149,
+    "pair_recall": 0.7974683544303798,
+    "pair_f1": 0.6530612244897959,
+    "crossing_recall": 0.0,
+    "tertiary_precision_top_k": 0.436241610738255,
+    "tertiary_recall": 0.26174496644295303,
+    "distance_mae": 3.1755860803053615
+   },
+   "msa": {
+    "n": 267,
+    "pairs": 79,
+    "crossing": 8,
+    "tertiary": 149,
+    "pair_recall": 0.9620253164556962,
+    "pair_f1": 0.684931506849315,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.7919463087248322,
+    "tertiary_recall": 0.6577181208053692,
+    "distance_mae": 1.2462363413187025
+   },
+   "vienna_mfe_f1": 0.7692307692307693
+  },
+  {
+   "target": "9m6cmono",
+   "length": 32,
+   "group": "synthetic",
+   "origin": "selected",
+   "single": {
+    "n": 32,
+    "pairs": 9,
+    "crossing": 0,
+    "tertiary": 2,
+    "pair_recall": 1.0,
+    "pair_f1": 0.9473684210526315,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.0,
+    "tertiary_recall": 0.0,
+    "distance_mae": 2.2152292464692724
+   },
+   "msa": {
+    "n": 32,
+    "pairs": 9,
+    "crossing": 0,
+    "tertiary": 2,
+    "pair_recall": 1.0,
+    "pair_f1": 0.9473684210526315,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.0,
+    "tertiary_recall": 0.0,
+    "distance_mae": 2.222909343760908
+   },
+   "vienna_mfe_f1": 0.5714285714285714
+  },
+  {
+   "target": "9m6dmono",
+   "length": 42,
+   "group": "synthetic",
+   "origin": "selected",
+   "single": {
+    "n": 42,
+    "pairs": 14,
+    "crossing": 0,
+    "tertiary": 2,
+    "pair_recall": 1.0,
+    "pair_f1": 0.9285714285714286,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.0,
+    "tertiary_recall": 0.0,
+    "distance_mae": 1.3472672479951067
+   },
+   "msa": {
+    "n": 42,
+    "pairs": 14,
+    "crossing": 0,
+    "tertiary": 2,
+    "pair_recall": 0.7857142857142857,
+    "pair_f1": 0.6875,
+    "crossing_recall": null,
+    "tertiary_precision_top_k": 0.0,
+    "tertiary_recall": 0.0,
+    "distance_mae": 2.2304147027195595
+   },
+   "vienna_mfe_f1": 0.7096774193548387
+  },
+  {
+   "target": "9nam",
+   "length": 129,
+   "group": "synthetic",
+   "origin": "designed",
+   "single": {
+    "n": 129,
+    "pairs": 28,
+    "crossing": 6,
+    "tertiary": 13,
+    "pair_recall": 0.8928571428571429,
+    "pair_f1": 0.6,
+    "crossing_recall": 0.5,
+    "tertiary_precision_top_k": 0.9230769230769231,
+    "tertiary_recall": 0.46153846153846156,
+    "distance_mae": 1.5265156754099176
+   },
+   "msa": {
+    "n": 129,
+    "pairs": 28,
+    "crossing": 6,
+    "tertiary": 13,
+    "pair_recall": 0.9642857142857143,
+    "pair_f1": 0.676923076923077,
+    "crossing_recall": 0.8333333333333334,
+    "tertiary_precision_top_k": 0.9230769230769231,
+    "tertiary_recall": 0.7692307692307693,
+    "distance_mae": 1.0551131753561223
+   },
+   "vienna_mfe_f1": 0.27692307692307694
+  },
+  {
+   "target": "mol13",
+   "length": 100,
+   "group": "synthetic",
+   "origin": "designed",
+   "single": {
+    "n": 100,
+    "pairs": 36,
+    "crossing": 4,
+    "tertiary": 11,
+    "pair_recall": 0.8888888888888888,
+    "pair_f1": 0.696969696969697,
+    "crossing_recall": 0.5,
+    "tertiary_precision_top_k": 0.36363636363636365,
+    "tertiary_recall": 0.36363636363636365,
+    "distance_mae": 2.6907804914254787
+   },
+   "msa": {
+    "n": 100,
+    "pairs": 36,
+    "crossing": 4,
+    "tertiary": 11,
+    "pair_recall": 0.8888888888888888,
+    "pair_f1": 0.7058823529411765,
+    "crossing_recall": 0.5,
+    "tertiary_precision_top_k": 0.36363636363636365,
+    "tertiary_recall": 0.36363636363636365,
+    "distance_mae": 2.6451797891869533
+   },
+   "vienna_mfe_f1": 0.7887323943661971
+  },
+  {
+   "target": "mol14",
+   "length": 100,
+   "group": "synthetic",
+   "origin": "designed",
+   "single": {
+    "n": 100,
+    "pairs": 35,
+    "crossing": 5,
+    "tertiary": 14,
+    "pair_recall": 0.9428571428571428,
+    "pair_f1": 0.7076923076923077,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.21428571428571427,
+    "tertiary_recall": 0.21428571428571427,
+    "distance_mae": 2.1391222965902266
+   },
+   "msa": {
+    "n": 100,
+    "pairs": 35,
+    "crossing": 5,
+    "tertiary": 14,
+    "pair_recall": 0.9428571428571428,
+    "pair_f1": 0.8695652173913043,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.2857142857142857,
+    "tertiary_recall": 0.21428571428571427,
+    "distance_mae": 2.184953334389546
+   },
+   "vienna_mfe_f1": 0.8405797101449275
+  },
+  {
+   "target": "mol9",
+   "length": 100,
+   "group": "synthetic",
+   "origin": "designed",
+   "single": {
+    "n": 100,
+    "pairs": 39,
+    "crossing": 5,
+    "tertiary": 18,
+    "pair_recall": 1.0,
+    "pair_f1": 0.8333333333333334,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.6666666666666666,
+    "tertiary_recall": 0.5,
+    "distance_mae": 1.5570793110352026
+   },
+   "msa": {
+    "n": 100,
+    "pairs": 39,
+    "crossing": 5,
+    "tertiary": 18,
+    "pair_recall": 1.0,
+    "pair_f1": 0.8333333333333334,
+    "crossing_recall": 1.0,
+    "tertiary_precision_top_k": 0.6666666666666666,
+    "tertiary_recall": 0.5,
+    "distance_mae": 1.5567387629676601
+   },
+   "vienna_mfe_f1": 0.918918918918919
+  },
+  {
+   "target": "tc19z",
+   "length": 198,
+   "group": "synthetic",
+   "origin": "selected",
+   "single": {
+    "n": 198,
+    "pairs": 53,
+    "crossing": 6,
+    "tertiary": 76,
+    "pair_recall": 0.8679245283018868,
+    "pair_f1": 0.6666666666666666,
+    "crossing_recall": 0.8333333333333334,
+    "tertiary_precision_top_k": 0.34210526315789475,
+    "tertiary_recall": 0.2631578947368421,
+    "distance_mae": 3.36098163227792
+   },
+   "msa": {
+    "n": 198,
+    "pairs": 53,
+    "crossing": 6,
+    "tertiary": 76,
+    "pair_recall": 0.8867924528301887,
+    "pair_f1": 0.6923076923076923,
+    "crossing_recall": 0.8333333333333334,
+    "tertiary_precision_top_k": 0.5263157894736842,
+    "tertiary_recall": 0.3684210526315789,
+    "distance_mae": 2.9688362489695153
+   },
+   "vienna_mfe_f1": 0.6363636363636364
+  }
+ ],
+ "contact_classes": {
+  "targets": [
+   "9cfn",
+   "9e75",
+   "9e9q",
+   "9ebp",
+   "9g4qmono",
+   "9g4r",
+   "9hrdmono",
+   "9m6cmono",
+   "9m6dmono",
+   "9nam",
+   "mol13",
+   "mol14",
+   "mol9",
+   "tc19z"
+  ],
+  "found": {
+   "Nucleo map, sequence alone": {
+    "next to a helix": [
+     53,
+     82
+    ],
+    "inside one loop": [
+     18,
+     55
+    ],
+    "around one junction": [
+     11,
+     60
+    ],
+    "long range": [
+     9,
+     109
+    ]
+   },
+   "Nucleo map, with alignment": {
+    "next to a helix": [
+     64,
+     82
+    ],
+    "inside one loop": [
+     24,
+     55
+    ],
+    "around one junction": [
+     27,
+     60
+    ],
+    "long range": [
+     33,
+     109
+    ]
+   },
+   "RCV model 1": {
+    "next to a helix": [
+     33,
+     82
+    ],
+    "inside one loop": [
+     28,
+     55
+    ],
+    "around one junction": [
+     24,
+     60
+    ],
+    "long range": [
+     36,
+     109
+    ]
+   },
+   "Nucleo model 1, with alignment": {
+    "next to a helix": [
+     70,
+     82
+    ],
+    "inside one loop": [
+     33,
+     55
+    ],
+    "around one junction": [
+     38,
+     60
+    ],
+    "long range": [
+     37,
+     109
+    ]
+   },
+   "Nucleo model 1, sequence alone": {
+    "next to a helix": [
+     57,
+     82
+    ],
+    "inside one loop": [
+     18,
+     55
+    ],
+    "around one junction": [
+     19,
+     60
+    ],
+    "long range": [
+     18,
+     109
+    ]
+   }
+  },
+  "per_target": {
+   "Nucleo map, sequence alone": {
+    "9cfn": {
+     "next to a helix": [
+      2,
+      2
+     ],
+     "inside one loop": [
+      0,
+      7
+     ],
+     "around one junction": [
+      0,
+      4
+     ],
+     "long range": [
+      0,
+      4
+     ]
+    },
+    "9e74": {
+     "next to a helix": [
+      6,
+      20
+     ],
+     "inside one loop": [
+      8,
+      30
+     ],
+     "around one junction": [
+      0,
+      11
+     ],
+     "long range": [
+      0,
+      27
+     ]
+    },
+    "9e75": {
+     "next to a helix": [
+      4,
+      11
+     ],
+     "inside one loop": [
+      5,
+      19
+     ],
+     "around one junction": [
+      1,
+      12
+     ],
+     "long range": [
+      0,
+      21
+     ]
+    },
+    "9e9q": {
+     "next to a helix": [
+      7,
+      11
+     ],
+     "inside one loop": [
+      3,
+      4
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "9ebp": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      3,
+      5
+     ],
+     "around one junction": [
+      3,
+      4
+     ],
+     "long range": [
+      7,
+      7
+     ]
+    },
+    "9g4qmono": {
+     "next to a helix": [
+      0,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      0,
+      9
+     ],
+     "long range": [
+      0,
+      3
+     ]
+    },
+    "9g4r": {
+     "next to a helix": [
+      3,
+      6
+     ],
+     "inside one loop": [
+      2,
+      4
+     ],
+     "around one junction": [
+      1,
+      4
+     ],
+     "long range": [
+      0,
+      2
+     ]
+    },
+    "9hrdmono": {
+     "next to a helix": [
+      3,
+      4
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      11
+     ]
+    },
+    "9k9j": {
+     "next to a helix": [
+      13,
+      20
+     ],
+     "inside one loop": [
+      18,
+      33
+     ],
+     "around one junction": [
+      6,
+      23
+     ],
+     "long range": [
+      11,
+      44
+     ]
+    },
+    "9kgg": {
+     "next to a helix": [
+      8,
+      13
+     ],
+     "inside one loop": [
+      15,
+      41
+     ],
+     "around one junction": [
+      8,
+      29
+     ],
+     "long range": [
+      8,
+      66
+     ]
+    },
+    "9m6cmono": {
+     "next to a helix": [
+      0,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9m6dmono": {
+     "next to a helix": [
+      0,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9nam": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      2
+     ],
+     "around one junction": [
+      0,
+      6
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "mol13": {
+     "next to a helix": [
+      3,
+      5
+     ],
+     "inside one loop": [
+      1,
+      3
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "mol14": {
+     "next to a helix": [
+      3,
+      3
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      10
+     ]
+    },
+    "mol9": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      3,
+      3
+     ],
+     "long range": [
+      1,
+      9
+     ]
+    },
+    "tc19z": {
+     "next to a helix": [
+      13,
+      18
+     ],
+     "inside one loop": [
+      3,
+      7
+     ],
+     "around one junction": [
+      3,
+      12
+     ],
+     "long range": [
+      1,
+      39
+     ]
+    }
+   },
+   "Nucleo map, with alignment": {
+    "9cfn": {
+     "next to a helix": [
+      2,
+      2
+     ],
+     "inside one loop": [
+      0,
+      7
+     ],
+     "around one junction": [
+      1,
+      4
+     ],
+     "long range": [
+      1,
+      4
+     ]
+    },
+    "9e74": {
+     "next to a helix": [
+      19,
+      20
+     ],
+     "inside one loop": [
+      26,
+      30
+     ],
+     "around one junction": [
+      10,
+      11
+     ],
+     "long range": [
+      22,
+      27
+     ]
+    },
+    "9e75": {
+     "next to a helix": [
+      8,
+      11
+     ],
+     "inside one loop": [
+      14,
+      19
+     ],
+     "around one junction": [
+      9,
+      12
+     ],
+     "long range": [
+      17,
+      21
+     ]
+    },
+    "9e9q": {
+     "next to a helix": [
+      7,
+      11
+     ],
+     "inside one loop": [
+      3,
+      4
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "9ebp": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      3,
+      5
+     ],
+     "around one junction": [
+      3,
+      4
+     ],
+     "long range": [
+      7,
+      7
+     ]
+    },
+    "9g4qmono": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      2,
+      9
+     ],
+     "long range": [
+      0,
+      3
+     ]
+    },
+    "9g4r": {
+     "next to a helix": [
+      4,
+      6
+     ],
+     "inside one loop": [
+      0,
+      4
+     ],
+     "around one junction": [
+      0,
+      4
+     ],
+     "long range": [
+      0,
+      2
+     ]
+    },
+    "9hrdmono": {
+     "next to a helix": [
+      3,
+      4
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      11
+     ]
+    },
+    "9k9j": {
+     "next to a helix": [
+      13,
+      20
+     ],
+     "inside one loop": [
+      20,
+      33
+     ],
+     "around one junction": [
+      7,
+      23
+     ],
+     "long range": [
+      34,
+      44
+     ]
+    },
+    "9kgg": {
+     "next to a helix": [
+      10,
+      13
+     ],
+     "inside one loop": [
+      22,
+      41
+     ],
+     "around one junction": [
+      23,
+      29
+     ],
+     "long range": [
+      43,
+      66
+     ]
+    },
+    "9m6cmono": {
+     "next to a helix": [
+      0,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9m6dmono": {
+     "next to a helix": [
+      0,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9nam": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      2
+     ],
+     "around one junction": [
+      4,
+      6
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "mol13": {
+     "next to a helix": [
+      3,
+      5
+     ],
+     "inside one loop": [
+      1,
+      3
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "mol14": {
+     "next to a helix": [
+      3,
+      3
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      10
+     ]
+    },
+    "mol9": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      3,
+      3
+     ],
+     "long range": [
+      1,
+      9
+     ]
+    },
+    "tc19z": {
+     "next to a helix": [
+      14,
+      18
+     ],
+     "inside one loop": [
+      2,
+      7
+     ],
+     "around one junction": [
+      5,
+      12
+     ],
+     "long range": [
+      7,
+      39
+     ]
+    }
+   },
+   "RCV model 1": {
+    "9cfn": {
+     "next to a helix": [
+      0,
+      2
+     ],
+     "inside one loop": [
+      3,
+      7
+     ],
+     "around one junction": [
+      0,
+      4
+     ],
+     "long range": [
+      0,
+      4
+     ]
+    },
+    "9e74": {
+     "next to a helix": [
+      10,
+      20
+     ],
+     "inside one loop": [
+      12,
+      30
+     ],
+     "around one junction": [
+      6,
+      11
+     ],
+     "long range": [
+      21,
+      27
+     ]
+    },
+    "9e75": {
+     "next to a helix": [
+      9,
+      11
+     ],
+     "inside one loop": [
+      17,
+      19
+     ],
+     "around one junction": [
+      10,
+      12
+     ],
+     "long range": [
+      18,
+      21
+     ]
+    },
+    "9e9q": {
+     "next to a helix": [
+      7,
+      11
+     ],
+     "inside one loop": [
+      1,
+      4
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "9ebp": {
+     "next to a helix": [
+      2,
+      5
+     ],
+     "inside one loop": [
+      5,
+      5
+     ],
+     "around one junction": [
+      4,
+      4
+     ],
+     "long range": [
+      7,
+      7
+     ]
+    },
+    "9g4j": {
+     "next to a helix": [
+      13,
+      17
+     ],
+     "inside one loop": [
+      31,
+      32
+     ],
+     "around one junction": [
+      17,
+      21
+     ],
+     "long range": [
+      40,
+      42
+     ]
+    },
+    "9g4qmono": {
+     "next to a helix": [
+      0,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      2,
+      9
+     ],
+     "long range": [
+      0,
+      3
+     ]
+    },
+    "9g4r": {
+     "next to a helix": [
+      1,
+      6
+     ],
+     "inside one loop": [
+      1,
+      4
+     ],
+     "around one junction": [
+      0,
+      4
+     ],
+     "long range": [
+      0,
+      2
+     ]
+    },
+    "9hrdmono": {
+     "next to a helix": [
+      1,
+      4
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      11
+     ]
+    },
+    "9k9g": {
+     "next to a helix": [
+      5,
+      21
+     ],
+     "inside one loop": [
+      7,
+      53
+     ],
+     "around one junction": [
+      0,
+      21
+     ],
+     "long range": [
+      0,
+      47
+     ]
+    },
+    "9k9j": {
+     "next to a helix": [
+      11,
+      20
+     ],
+     "inside one loop": [
+      20,
+      33
+     ],
+     "around one junction": [
+      8,
+      23
+     ],
+     "long range": [
+      29,
+      44
+     ]
+    },
+    "9kgg": {
+     "next to a helix": [
+      7,
+      13
+     ],
+     "inside one loop": [
+      15,
+      41
+     ],
+     "around one junction": [
+      9,
+      29
+     ],
+     "long range": [
+      29,
+      66
+     ]
+    },
+    "9lec": {
+     "next to a helix": [
+      12,
+      21
+     ],
+     "inside one loop": [
+      18,
+      39
+     ],
+     "around one junction": [
+      4,
+      23
+     ],
+     "long range": [
+      11,
+      58
+     ]
+    },
+    "9lel": {
+     "next to a helix": [
+      15,
+      29
+     ],
+     "inside one loop": [
+      19,
+      50
+     ],
+     "around one junction": [
+      9,
+      31
+     ],
+     "long range": [
+      14,
+      63
+     ]
+    },
+    "9m6cmono": {
+     "next to a helix": [
+      1,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      1,
+      1
+     ]
+    },
+    "9m6dmono": {
+     "next to a helix": [
+      0,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9nam": {
+     "next to a helix": [
+      2,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      5,
+      6
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "mol13": {
+     "next to a helix": [
+      2,
+      5
+     ],
+     "inside one loop": [
+      1,
+      3
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "mol14": {
+     "next to a helix": [
+      0,
+      3
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      0,
+      10
+     ]
+    },
+    "mol9": {
+     "next to a helix": [
+      0,
+      5
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      0,
+      3
+     ],
+     "long range": [
+      0,
+      9
+     ]
+    },
+    "tc19z": {
+     "next to a helix": [
+      8,
+      18
+     ],
+     "inside one loop": [
+      0,
+      7
+     ],
+     "around one junction": [
+      3,
+      12
+     ],
+     "long range": [
+      10,
+      39
+     ]
+    }
+   },
+   "Nucleo model 1, with alignment": {
+    "9cfn": {
+     "next to a helix": [
+      2,
+      2
+     ],
+     "inside one loop": [
+      0,
+      7
+     ],
+     "around one junction": [
+      2,
+      4
+     ],
+     "long range": [
+      1,
+      4
+     ]
+    },
+    "9e74": {
+     "next to a helix": [
+      20,
+      20
+     ],
+     "inside one loop": [
+      29,
+      30
+     ],
+     "around one junction": [
+      10,
+      11
+     ],
+     "long range": [
+      27,
+      27
+     ]
+    },
+    "9e75": {
+     "next to a helix": [
+      11,
+      11
+     ],
+     "inside one loop": [
+      15,
+      19
+     ],
+     "around one junction": [
+      10,
+      12
+     ],
+     "long range": [
+      18,
+      21
+     ]
+    },
+    "9e9q": {
+     "next to a helix": [
+      7,
+      11
+     ],
+     "inside one loop": [
+      3,
+      4
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "9ebp": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      5,
+      5
+     ],
+     "around one junction": [
+      3,
+      4
+     ],
+     "long range": [
+      7,
+      7
+     ]
+    },
+    "9g4j": {
+     "next to a helix": [
+      14,
+      17
+     ],
+     "inside one loop": [
+      32,
+      32
+     ],
+     "around one junction": [
+      19,
+      21
+     ],
+     "long range": [
+      41,
+      42
+     ]
+    },
+    "9g4qmono": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      5,
+      9
+     ],
+     "long range": [
+      0,
+      3
+     ]
+    },
+    "9g4r": {
+     "next to a helix": [
+      5,
+      6
+     ],
+     "inside one loop": [
+      4,
+      4
+     ],
+     "around one junction": [
+      4,
+      4
+     ],
+     "long range": [
+      1,
+      2
+     ]
+    },
+    "9hrdmono": {
+     "next to a helix": [
+      3,
+      4
+     ],
+     "inside one loop": [
+      1,
+      1
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      1,
+      11
+     ]
+    },
+    "9k9g": {
+     "next to a helix": [
+      20,
+      21
+     ],
+     "inside one loop": [
+      33,
+      53
+     ],
+     "around one junction": [
+      14,
+      21
+     ],
+     "long range": [
+      34,
+      47
+     ]
+    },
+    "9k9j": {
+     "next to a helix": [
+      15,
+      20
+     ],
+     "inside one loop": [
+      26,
+      33
+     ],
+     "around one junction": [
+      10,
+      23
+     ],
+     "long range": [
+      40,
+      44
+     ]
+    },
+    "9kgg": {
+     "next to a helix": [
+      9,
+      13
+     ],
+     "inside one loop": [
+      29,
+      41
+     ],
+     "around one junction": [
+      23,
+      29
+     ],
+     "long range": [
+      53,
+      66
+     ]
+    },
+    "9m6cmono": {
+     "next to a helix": [
+      1,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      1,
+      1
+     ]
+    },
+    "9m6dmono": {
+     "next to a helix": [
+      1,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9nam": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      2
+     ],
+     "around one junction": [
+      5,
+      6
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "mol13": {
+     "next to a helix": [
+      2,
+      5
+     ],
+     "inside one loop": [
+      0,
+      3
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "mol14": {
+     "next to a helix": [
+      3,
+      3
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      1,
+      10
+     ]
+    },
+    "mol9": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      1
+     ],
+     "around one junction": [
+      3,
+      3
+     ],
+     "long range": [
+      1,
+      9
+     ]
+    },
+    "tc19z": {
+     "next to a helix": [
+      15,
+      18
+     ],
+     "inside one loop": [
+      3,
+      7
+     ],
+     "around one junction": [
+      6,
+      12
+     ],
+     "long range": [
+      6,
+      39
+     ]
+    }
+   },
+   "Nucleo model 1, sequence alone": {
+    "9cfn": {
+     "next to a helix": [
+      2,
+      2
+     ],
+     "inside one loop": [
+      0,
+      7
+     ],
+     "around one junction": [
+      0,
+      4
+     ],
+     "long range": [
+      0,
+      4
+     ]
+    },
+    "9e75": {
+     "next to a helix": [
+      5,
+      11
+     ],
+     "inside one loop": [
+      5,
+      19
+     ],
+     "around one junction": [
+      0,
+      12
+     ],
+     "long range": [
+      3,
+      21
+     ]
+    },
+    "9e9q": {
+     "next to a helix": [
+      7,
+      11
+     ],
+     "inside one loop": [
+      3,
+      4
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "9ebp": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      4,
+      5
+     ],
+     "around one junction": [
+      3,
+      4
+     ],
+     "long range": [
+      7,
+      7
+     ]
+    },
+    "9g4qmono": {
+     "next to a helix": [
+      0,
+      5
+     ],
+     "inside one loop": [
+      0,
+      2
+     ],
+     "around one junction": [
+      0,
+      9
+     ],
+     "long range": [
+      0,
+      3
+     ]
+    },
+    "9g4r": {
+     "next to a helix": [
+      6,
+      6
+     ],
+     "inside one loop": [
+      1,
+      4
+     ],
+     "around one junction": [
+      2,
+      4
+     ],
+     "long range": [
+      0,
+      2
+     ]
+    },
+    "9hrdmono": {
+     "next to a helix": [
+      2,
+      4
+     ],
+     "inside one loop": [
+      0,
+      1
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      2,
+      11
+     ]
+    },
+    "9m6cmono": {
+     "next to a helix": [
+      1,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9m6dmono": {
+     "next to a helix": [
+      1,
+      1
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      0
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "9nam": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      2
+     ],
+     "around one junction": [
+      6,
+      6
+     ],
+     "long range": [
+      0,
+      0
+     ]
+    },
+    "mol13": {
+     "next to a helix": [
+      2,
+      5
+     ],
+     "inside one loop": [
+      0,
+      3
+     ],
+     "around one junction": [
+      0,
+      2
+     ],
+     "long range": [
+      0,
+      1
+     ]
+    },
+    "mol14": {
+     "next to a helix": [
+      3,
+      3
+     ],
+     "inside one loop": [
+      0,
+      0
+     ],
+     "around one junction": [
+      0,
+      1
+     ],
+     "long range": [
+      1,
+      10
+     ]
+    },
+    "mol9": {
+     "next to a helix": [
+      5,
+      5
+     ],
+     "inside one loop": [
+      1,
+      1
+     ],
+     "around one junction": [
+      3,
+      3
+     ],
+     "long range": [
+      3,
+      9
+     ]
+    },
+    "tc19z": {
+     "next to a helix": [
+      13,
+      18
+     ],
+     "inside one loop": [
+      3,
+      7
+     ],
+     "around one junction": [
+      5,
+      12
+     ],
+     "long range": [
+      2,
+      39
+     ]
+    }
+   }
+  }
+ }
+}

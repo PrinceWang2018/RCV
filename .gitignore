@@ -16,3 +16,7 @@ benchmark/data_qa/samples/
 benchmark/data_qa/entry_info.json
 benchmark/casp16/runs_*/
 benchmark/casp16/runs_*.log
+# dated supplement of the template library (benchmarks; rebuilt by tools/build_template_library.py --dated-supplement,
+# its chains are listed in benchmark/data/pdb_rna_dated_v2.json) and the work folder of benchmark/rfam_bridge.py
+benchmark/data/pdb_rna_dated_v2.npz
+benchmark/rfam_bridge/

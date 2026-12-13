@@ -1427,10 +1427,10 @@ export async function confidence1(app, w, log, sleep) {
   app.selectEnsemble(byName(app, /1EHZ|tRNA/i));
   if (!await waitFor(sleep, () => app.ens._confidence, 20000)) throw new Error('no confidence values');
   const v = app.ens.value(app.state.conf, 'confidence');
-  if (!(v > 0 && v < 1)) throw new Error('confidence out of range: ' + v);
+  if (!(v > 1 && v <= 100)) throw new Error('reliability out of range (0.7.8: the 0–100 pLDDT scale): ' + v);
   app.setColorScheme('confidence');
   await sleep(200);
-  log('confidence', app.ens.conformations.map((c, k) => app.ens.value(k, 'confidence').toFixed(2)).join(' '), '| scheme', app.state.colorScheme);
+  log('reliability', app.ens.conformations.map((c, k) => app.ens.value(k, 'confidence').toFixed(0)).join(' '), '| scheme', app.state.colorScheme);
 }
 // Screenshot: the confidence colour scheme on the tRNA prediction.
 export async function confshot(app, w, log, sleep) { await confidence1(app, w, log, sleep); app.setMetric('confidence'); }
@@ -2278,4 +2278,122 @@ export async function audit76(app, w, log, sleep) {
     log('context lost and restored; view redrawn');
   } else log('WEBGL_lose_context not offered by this browser: skipped');
   if (app.unexpected.length) throw new Error('unexpected errors: ' + JSON.stringify(app.unexpected));
+}
+
+// ---------------------------------------------------------------- RCV 0.7.8: RNA–protein docking, reliability
+// A small protein for the docking window: an ideal alpha helix of arginines, written as PDB text. The window
+// reads structures through the API, so the harness can hand it one without a file dialog.
+function helixPdb(n = 14) {
+  const lines = [];
+  let serial = 1;
+  for (let i = 0; i < n; i++) {
+    const a = i * (100 * Math.PI / 180), ca = [2.3 * Math.cos(a), 2.3 * Math.sin(a), i * 1.5];
+    const out = [Math.cos(a), Math.sin(a), 0];
+    const atoms = {
+      N: [ca[0] - 0.6, ca[1] - 0.9, ca[2] - 0.5], CA: ca, C: [ca[0] + 0.9, ca[1] + 0.6, ca[2] + 0.5],
+      O: [ca[0] + 1.4, ca[1] + 1.4, ca[2] + 1.1],
+      CB: ca.map((v, k) => v + out[k] * 1.5), CG: ca.map((v, k) => v + out[k] * 2.9),
+      CD: ca.map((v, k) => v + out[k] * 4.2), NE: ca.map((v, k) => v + out[k] * 5.4),
+      CZ: ca.map((v, k) => v + out[k] * 6.6),
+      NH1: ca.map((v, k) => v + out[k] * 7.6 + (k === 2 ? 0.9 : 0)),
+      NH2: ca.map((v, k) => v + out[k] * 7.6 - (k === 2 ? 0.9 : 0)),
+    };
+    for (const [name, p] of Object.entries(atoms)) {
+      const f = v => v.toFixed(3).padStart(8);
+      lines.push(`ATOM  ${String(serial++).padStart(5)}  ${name.padEnd(3)} ARG A${String(i + 1).padStart(4)}    `
+        + `${f(p[0])}${f(p[1])}${f(p[2])}  1.00  0.00          ${name[0].padStart(2)}`);
+    }
+  }
+  return lines.join('\n') + '\nTER\nEND\n';
+}
+
+async function loadHelix(app, rnp) {
+  const text = new TextEncoder().encode(helixPdb()).buffer;
+  await rnp._loadProtein(() => app.api.raw('POST', '/api/rnpdock/protein', text,
+    { 'Content-Type': 'application/octet-stream', 'X-Name': encodeURIComponent('helix.pdb') }));
+}
+
+// The docking window: the cards, a protein read through the API, a real (small) run, the result tables and the
+// pose put back into the main window. One conformation, quick search, so it takes about a minute.
+export async function rnpwindow(app, w, log, sleep) {
+  app.selectEnsemble(byName(app, /TAR_NMR|1ANR/i));            // 29 nt: a small grid
+  const rnp = await app.openRnpDock();
+  if (!rnp) throw new Error('the docking window did not open');
+  if (app.page !== 'rnpdock') throw new Error('the docking page is not shown');
+  if (w.document.querySelectorAll('#rnppage .wl-card').length < 4) throw new Error('four cards are expected');
+  await loadHelix(app, rnp);
+  if (!await waitFor(sleep, () => rnp.protein?.residues === 14)) throw new Error('the protein did not load: ' + rnp.protInfo.textContent);
+  if (!/net charge \+/.test(rnp.protInfo.textContent)) throw new Error('the protein card should report the net charge: ' + rnp.protInfo.textContent);
+  rnp.which.value = 'shown';
+  rnp.exh.value = 'quick';
+  rnp.poses.value = '3';
+  rnp.cores.value = String(Math.min(4, w.navigator.hardwareConcurrency || 2));
+  rnp.motif.value = '';
+  rnp._estimate();
+  if (!/about /.test(rnp.estimate.textContent)) throw new Error('no time estimate: ' + rnp.estimate.textContent);
+  await rnp._start();
+  if (!await waitFor(sleep, () => rnp.job && ['done', 'failed', 'cancelled'].includes(rnp.job.status), 600000))
+    throw new Error('the run did not finish: ' + JSON.stringify(rnp.job?.status));
+  if (rnp.job.status !== 'done') throw new Error('the run ' + rnp.job.status + ': ' + (rnp.job.error || ''));
+  if (!await waitFor(sleep, () => rnp.results?.poses?.length)) throw new Error('no poses came back');
+  const rows = [...w.document.querySelectorAll('#rnppage .scr-results table tbody tr')];
+  if (!rows.length) throw new Error('the pose table is empty');
+  const scores = rnp.results.poses.map(p => p.score);
+  if (!scores.every((v, i) => i === 0 || scores[i - 1] <= v)) throw new Error('the poses are not ranked: ' + JSON.stringify(scores));
+  const one = rnp.results.poses[0];
+  if (one.stem_contacts + one.loop_contacts <= 0) throw new Error('the interface is not split into stem and loop');
+  if (!w.document.querySelector('#rnppage .fp-row')) throw new Error('the footprint is missing');
+  if (!/verdict|covers/.test(JSON.stringify(rnp.results.analysis?.stability?.verdict || ''))) log('verdict', rnp.results.analysis?.stability?.verdict);
+  const poseBtn = [...rows[0].querySelectorAll('button')].find(b => /3D/.test(b.textContent));
+  poseBtn.click();
+  if (!await waitFor(sleep, () => app.page === 'viewer' && app.viewer.overlays.has('rnp-pose'), 20000))
+    throw new Error('showing the pose did not put the protein into the main window');
+  log('poses', rnp.results.poses.length, '| best', one.score, '| contacts', one.contacts,
+      '| single-stranded share', one.single_stranded_share, '| selected', app.state.selection.size);
+}
+
+// Screenshot: the docking window with the RNA and a protein chosen, before a run.
+export async function rnppage(app, w, log, sleep) {
+  app.selectEnsemble(byName(app, /TAR_NMR|1ANR/i));
+  const rnp = await app.openRnpDock();
+  await loadHelix(app, rnp);
+  await waitFor(sleep, () => rnp.protein?.residues === 14);
+  rnp._estimate();
+  await sleep(400);
+  log('cards', w.document.querySelectorAll('#rnppage .wl-card').length, '| protein', rnp.protein?.residues);
+}
+
+// Details tab: the reliability section, its two halves and the colour scheme it switches to.
+export async function reliability(app, w, log, sleep) {
+  app.selectEnsemble(byName(app, /TAR|1ANR/i));
+  app.showTab('details');
+  const body = app.tabBody('details');
+  const sec = await openAdv(w, sleep, body, 'Reliability');
+  if (!await waitFor(sleep, () => /of 100/.test(sec().textContent), 60000))
+    throw new Error('the reliability section did not fill: ' + sec().textContent.slice(0, 200));
+  const text = sec().textContent;
+  for (const want of ['Helices', 'Loops and free ends', 'Bands']) {
+    if (!text.includes(want)) throw new Error(`the section does not report "${want}"`);
+  }
+  if (!sec().querySelector('table tbody tr')) throw new Error('no table of regions');
+  clickBtn(sec(), /Colour 3D by reliability/);
+  await sleep(300);
+  if (app.state.colorScheme !== 'confidence') throw new Error('the colour scheme did not change');
+  log('reliability', text.replace(/\s+/g, ' ').slice(0, 160), '| scheme', app.state.colorScheme);
+}
+
+// 0.7.8 bug fix: the tab bar wraps instead of cutting a tab name off, at any panel width.
+export async function tabwrap(app, w, log, sleep) {
+  const tabs = w.document.getElementById('tabs');
+  const widths = [];
+  for (const px of [760, 520, 380, 312]) {
+    app.wm.setWidth('right', px);
+    await sleep(250);
+    const clipped = [...tabs.querySelectorAll('.tab')].filter(t => t.scrollWidth > t.clientWidth + 1);
+    if (clipped.length) throw new Error(`a tab name is cut off at ${px} px: ` + clipped.map(t => t.textContent).join(', '));
+    if (tabs.scrollWidth > tabs.clientWidth + 2) throw new Error(`the tab bar still scrolls sideways at ${px} px`);
+    widths.push(`${px}:${tabs.getBoundingClientRect().height.toFixed(0)}px`);
+  }
+  app.wm.setWidth('right', null);                      // back to the default
+  log('tab bar heights', widths.join(' '));
 }

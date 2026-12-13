@@ -245,6 +245,8 @@ class App extends Emitter {
     $('#app').hidden = page !== 'viewer';
     const scr = $('#screenpage');                     // the compound screening window (screening.js)
     if (scr) scr.hidden = page !== 'screen';
+    const rnp = $('#rnppage');                        // the RNA-protein docking window (rnpdock.js)
+    if (rnp) rnp.hidden = page !== 'rnpdock';
     if (page === 'welcome') this.welcome.refresh();
     else if (page === 'viewer') { this.viewer.resize(); this.viewer.needsRender = true; }
     this.emit('page', page);
@@ -321,13 +323,8 @@ class App extends Emitter {
     // right tabs
     this._tabBodies = {};
     this._tabs = [];
-    // tabs that do not fit fade out at the right edge; the mouse wheel scrolls them
-    const tabs = $('#tabs');
-    const fitTabs = () => tabs.classList.toggle('overflow', tabs.scrollWidth > tabs.clientWidth + 2 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
-    new ResizeObserver(fitTabs).observe(tabs);
-    new MutationObserver(fitTabs).observe(tabs, { childList: true, subtree: true, characterData: true });
-    tabs.addEventListener('scroll', fitTabs);
-    tabs.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { tabs.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+    // tabs that do not fit go to a second row (app.css .tabs): a tab name is never cut off, whatever the
+    // panel width, the language or the number of plugin tabs
     this.addTab('energy', 'Energy');
     this.addTab('switch', 'Switch');
     this.addTab('pathway', 'Pathway');
@@ -1299,6 +1296,7 @@ class App extends Emitter {
   }
   openPlotStudio(type = null) { if (this.ens) plotStudio(this, type); }
   openScreening() { return import('./screening.js').then(m => m.openScreening(this)); }
+  openRnpDock() { return import('./rnpdock.js').then(m => m.openRnpDock(this)); }
   fetchDialog() { fetchDialog(this); }
   conditionsDialog() { conditionsDialog(this); }
 

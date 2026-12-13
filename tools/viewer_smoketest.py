@@ -31,9 +31,9 @@ sys.path.insert(0, str(ROOT / 'src'))
 from rcv.desktop import find_browser, _is_wsl  # noqa: E402
 
 SCREENSHOT = ['overview', 'morph', 'dark', 'overlay', 'welcome', 'welcomedark', 'welcomebatch', 'ss2d', 'console1', 'switchtab', 'panels', 'transitionframe',
-              'tools2', 'plots', 'plotsall', 'surface1', 'pathwayshot', 'pathwayshot2', 'landmap', 'plots07', 'confshot', 'pathwayzh', 'docpathway', 'plugindev', 'panelsize', 'winmax', 'langzh', 'langde', 'langja', 'langnotes', 'guide1', 'insightswitch', 'insightpathway', 'insightdetails', 'insightpockets', 'update1', 'railshot', 'presentshot', 'libraryshot', 'recipeshot', 'expdatashot', 'screenpage', 'modeditor', 'zrnashot', 'boundshot']
+              'tools2', 'plots', 'plotsall', 'surface1', 'pathwayshot', 'pathwayshot2', 'landmap', 'plots07', 'confshot', 'pathwayzh', 'docpathway', 'plugindev', 'panelsize', 'winmax', 'langzh', 'langde', 'langja', 'langnotes', 'guide1', 'insightswitch', 'insightpathway', 'insightdetails', 'insightpockets', 'update1', 'railshot', 'presentshot', 'libraryshot', 'recipeshot', 'expdatashot', 'screenpage', 'modeditor', 'zrnashot', 'boundshot', 'rnppage']
 REALTIME = ['pull', 'plugins', 'trackersave', 'pathway1', 'pathwaybasin', 'probing1', 'conditions1', 'htmlpage07', 'confidence1', 'i18n07', 'exports', 'video', 'transition', 'rcvsave', 'htmlexport', 'ctxmenu', 'script1', 'tools1', 'pdffont', 'native1', 'perf',
-            'welcomedemo', 'batchui', 'windows1', 'lang1', 'langstart', 'layout1', 'workflow1', 'expdata1', 'screenwindow', 'modapply', 'modview', 'zrna',
+            'welcomedemo', 'batchui', 'windows1', 'lang1', 'langstart', 'layout1', 'workflow1', 'expdata1', 'screenwindow', 'rnpwindow', 'reliability', 'tabwrap', 'modapply', 'modview', 'zrna',
             'bound', 'audit76', 'predict', 'explore']   # pull needs real time
 LAST = ['empty']            # closes every ensemble; must run last
 
@@ -171,7 +171,7 @@ def run(args):
                     limit = args.timeout
                 else:
                     cmd = common + ['--remote-debugging-port=0', page]
-                    limit = args.timeout * (6 if name in ('predict', 'explore', 'batchui', 'screenwindow') else 1)
+                    limit = args.timeout * (6 if name in ('predict', 'explore', 'batchui', 'screenwindow', 'rnpwindow') else 1)
                 p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 t1 = time.time()
                 lost = False                         # the browser never loaded the test page

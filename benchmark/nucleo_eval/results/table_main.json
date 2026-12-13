@@ -1,0 +1,1321 @@
+{
+ "columns": [
+  "RCV 0.7.8",
+  "RCV as in 0.7.7",
+  "closure rescue alone",
+  "2.7.0 before the tree and the family profiles",
+  "RCV + family models (Infernal)",
+  "RCV from the Nucleo model (alignment)",
+  "RCV from the Nucleo model (sequence alone)",
+  "Nucleo published",
+  "Nucleo here, with alignment",
+  "Nucleo here, sequence alone"
+ ],
+ "rows": [
+  {
+   "target": "9cfn",
+   "length": 59,
+   "group": "natural",
+   "name": "tlaRNA xrRNA (9CFN)",
+   "Nucleo published": [
+    0.4026,
+    0.4026,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.2376,
+    0.3461,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.2376,
+    0.3461,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.2376,
+    0.3461,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.2376,
+    0.3461,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.4273,
+    0.4273,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.4107,
+    0.4107,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.4263,
+    0.5141,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.4065,
+    0.4065,
+    ""
+   ]
+  },
+  {
+   "target": "9e74",
+   "length": 255,
+   "group": "natural",
+   "name": "raiA RNA, Nocardioides (9E74)",
+   "Nucleo published": [
+    0.9192,
+    0.9192,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.6001,
+    0.6001,
+    "9G7C_A"
+   ],
+   "RCV as in 0.7.7": [
+    0.4737,
+    0.4826,
+    "9G7C_A"
+   ],
+   "closure rescue alone": [
+    0.4737,
+    0.4826,
+    "9G7C_A"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6001,
+    0.6001,
+    "*9G7C_A"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6001,
+    0.6001,
+    "*9G7C_A"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.9155,
+    0.9155,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.9175,
+    0.9198,
+    ""
+   ]
+  },
+  {
+   "target": "9e75",
+   "length": 165,
+   "group": "natural",
+   "name": "raiA RNA, M. pumilum (9E75)",
+   "Nucleo published": [
+    0.8176,
+    0.8297,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.7691,
+    0.7783,
+    "9ELY_A"
+   ],
+   "RCV as in 0.7.7": [
+    0.7557,
+    0.7696,
+    "9ELY_A"
+   ],
+   "closure rescue alone": [
+    0.7557,
+    0.7557,
+    "9ELY_A"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.7691,
+    0.7783,
+    "*9ELY_A"
+   ],
+   "RCV + family models (Infernal)": [
+    0.7691,
+    0.7783,
+    "*9ELY_A"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.8152,
+    0.8152,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.2687,
+    0.7865,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.8173,
+    0.8313,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.2675,
+    0.2962,
+    ""
+   ]
+  },
+  {
+   "target": "9e9q",
+   "length": 101,
+   "group": "natural",
+   "name": "SARS-CoV-2 SL5 (9E9Q)",
+   "Nucleo published": [
+    0.5875,
+    0.6105,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.5483,
+    0.5483,
+    "8UYS_A"
+   ],
+   "RCV as in 0.7.7": [
+    0.5473,
+    0.5473,
+    "8UYS_A"
+   ],
+   "closure rescue alone": [
+    0.5473,
+    0.5473,
+    "8UYS_A"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.5483,
+    0.5483,
+    "*8UYS_A"
+   ],
+   "RCV + family models (Infernal)": [
+    0.5483,
+    0.5483,
+    "*8UYS_A"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5818,
+    0.5818,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.5588,
+    0.5588,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5864,
+    0.6024,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.5607,
+    0.6099,
+    ""
+   ]
+  },
+  {
+   "target": "9ebp",
+   "length": 81,
+   "group": "natural",
+   "name": "yjdF riboswitch (9EBP)",
+   "Nucleo published": [
+    0.5334,
+    0.5657,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.5063,
+    0.5445,
+    "8UIW_N"
+   ],
+   "RCV as in 0.7.7": [
+    0.1955,
+    0.1955,
+    ""
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.1955,
+    0.1955,
+    ""
+   ],
+   "RCV + family models (Infernal)": [
+    0.5625,
+    0.5625,
+    "8UIW_N"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.563,
+    0.563,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.5394,
+    0.5394,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.564,
+    0.564,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.5377,
+    0.5474,
+    ""
+   ]
+  },
+  {
+   "target": "9g4j",
+   "length": 334,
+   "group": "natural",
+   "name": "O. iheyensis intron D1-3 (9G4J)",
+   "Nucleo published": [
+    0.8017,
+    0.8017,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.7709,
+    0.7932,
+    "3IGI_A"
+   ],
+   "RCV as in 0.7.7": [
+    0.7521,
+    0.7521,
+    "3IGI_A"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.7709,
+    0.7932,
+    "3IGI_A"
+   ],
+   "RCV + family models (Infernal)": [
+    0.7709,
+    0.7932,
+    "*3IGI_A"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.8097,
+    0.8097,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.8108,
+    0.8146,
+    ""
+   ]
+  },
+  {
+   "target": "9g4qmono",
+   "length": 52,
+   "group": "natural",
+   "name": "salivarius-1 motif (9G4Q)",
+   "Nucleo published": [
+    0.5318,
+    0.5396,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.2076,
+    0.2503,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.2076,
+    0.2503,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.2076,
+    0.2503,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.2076,
+    0.2503,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5196,
+    0.5196,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.2538,
+    0.3044,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5134,
+    0.5232,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.2518,
+    0.2574,
+    ""
+   ]
+  },
+  {
+   "target": "9g4r",
+   "length": 47,
+   "group": "natural",
+   "name": "DUF2693-FD motif (9G4R)",
+   "Nucleo published": [
+    0.5265,
+    0.6123,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.3131,
+    0.3131,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.3131,
+    0.3131,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.3131,
+    0.3131,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.3131,
+    0.3131,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5417,
+    0.5417,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.626,
+    0.626,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5343,
+    0.5568,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.6215,
+    0.6215,
+    ""
+   ]
+  },
+  {
+   "target": "9hrdmono",
+   "length": 68,
+   "group": "synthetic",
+   "name": "GTP aptamer class V (9HRD)",
+   "Nucleo published": [
+    0.4646,
+    0.4646,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.3019,
+    0.3184,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.3019,
+    0.3184,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.3019,
+    0.3184,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.3019,
+    0.3184,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.4213,
+    0.4213,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.3735,
+    0.3735,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.4205,
+    0.5265,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.3785,
+    0.5057,
+    ""
+   ]
+  },
+  {
+   "target": "9k9g",
+   "length": 334,
+   "group": "natural",
+   "name": "Anabaena pre-tRNA-Leu (9K9G)",
+   "Nucleo published": [
+    0.6033,
+    0.6087,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.1527,
+    0.2525,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.1527,
+    0.2525,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.1527,
+    0.2525,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.4309,
+    0.4309,
+    "2RKJ_C+2BTE_E"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.6215,
+    0.6215,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.6226,
+    0.6226,
+    ""
+   ]
+  },
+  {
+   "target": "9k9j",
+   "length": 251,
+   "group": "natural",
+   "name": "Anabaena group I intron (9K9J)",
+   "Nucleo published": [
+    0.8445,
+    0.8538,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.6765,
+    0.6765,
+    "9X6B_B"
+   ],
+   "RCV as in 0.7.7": [
+    0.6879,
+    0.6879,
+    "9X6B_B"
+   ],
+   "closure rescue alone": [
+    0.6879,
+    0.6879,
+    "9X6B_B"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6765,
+    0.6765,
+    "*9X6B_B"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6765,
+    0.6765,
+    "9X6B_B"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.8494,
+    0.8494,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.8494,
+    0.8646,
+    ""
+   ]
+  },
+  {
+   "target": "9kgg",
+   "length": 267,
+   "group": "natural",
+   "name": "T4 td intron (9KGG)",
+   "Nucleo published": [
+    0.9198,
+    0.9198,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.5886,
+    0.6075,
+    "2RKJ_C"
+   ],
+   "RCV as in 0.7.7": [
+    0.1833,
+    0.1833,
+    ""
+   ],
+   "closure rescue alone": [
+    0.502,
+    0.5993,
+    "2RKJ_C"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6167,
+    0.6198,
+    "2RKJ_C"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6056,
+    0.6056,
+    "2RKJ_C"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.9067,
+    0.9067,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.9077,
+    0.9077,
+    ""
+   ]
+  },
+  {
+   "target": "9lec",
+   "length": 378,
+   "group": "natural",
+   "name": "GOLLD RNA (9LEC)",
+   "Nucleo published": [
+    0.7284,
+    0.7561,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.8398,
+    0.8554,
+    "9L0R_G"
+   ],
+   "RCV as in 0.7.7": [
+    0.8229,
+    0.8229,
+    "9L0R_G"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.8398,
+    0.8554,
+    "*9L0R_G"
+   ],
+   "RCV + family models (Infernal)": [
+    0.8398,
+    0.8554,
+    "*9L0R_G"
+   ]
+  },
+  {
+   "target": "9lel",
+   "length": 476,
+   "group": "natural",
+   "name": "GOLLD RNA with tRNA-Ser (9LEL)",
+   "Nucleo published": [
+    0.6475,
+    0.6475,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.6799,
+    0.692,
+    "9L0R_G"
+   ],
+   "RCV as in 0.7.7": [
+    0.1175,
+    0.1514,
+    ""
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6914,
+    0.6914,
+    "9L0R_G"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6799,
+    0.692,
+    "*9L0R_G"
+   ]
+  },
+  {
+   "target": "9m6cmono",
+   "length": 32,
+   "group": "synthetic",
+   "name": "xanthine aptamer (9M6C)",
+   "Nucleo published": [
+    0.6546,
+    0.6653,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.6501,
+    0.6501,
+    "9M6E_B"
+   ],
+   "RCV as in 0.7.7": [
+    0.6486,
+    0.6486,
+    "9M6E_B"
+   ],
+   "closure rescue alone": [
+    0.6486,
+    0.6486,
+    "9M6E_B"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6501,
+    0.6501,
+    "*9M6E_B"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6501,
+    0.6501,
+    "*9M6E_B"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5125,
+    0.5125,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.3981,
+    0.6449,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5277,
+    0.6186,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.4036,
+    0.4993,
+    ""
+   ]
+  },
+  {
+   "target": "9m6dmono",
+   "length": 42,
+   "group": "synthetic",
+   "name": "xanthine aptamer, long P1 (9M6D)",
+   "Nucleo published": [
+    0.5495,
+    0.583,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.5043,
+    0.5043,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.5043,
+    0.5043,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.5043,
+    0.5043,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.5043,
+    0.5043,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5879,
+    0.5879,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.5664,
+    0.5664,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5759,
+    0.5964,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.5766,
+    0.5881,
+    ""
+   ]
+  },
+  {
+   "target": "9nam",
+   "length": 129,
+   "group": "synthetic",
+   "name": "RNA scaffold with Mango (9NAM)",
+   "Nucleo published": [
+    0.5085,
+    0.5264,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.6274,
+    0.6274,
+    "9DID_B"
+   ],
+   "RCV as in 0.7.7": [
+    0.4599,
+    0.4818,
+    "9DID_B"
+   ],
+   "closure rescue alone": [
+    0.4599,
+    0.4818,
+    "9DID_B"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.6274,
+    0.6274,
+    "*9DID_B"
+   ],
+   "RCV + family models (Infernal)": [
+    0.6274,
+    0.6274,
+    "*9DID_B"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5353,
+    0.6326,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.48,
+    0.6326,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5309,
+    0.5405,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.4804,
+    0.5526,
+    ""
+   ]
+  },
+  {
+   "target": "mol13",
+   "length": 100,
+   "group": "synthetic",
+   "name": "Struct2SeQ design (11EH)",
+   "Nucleo published": [
+    0.2426,
+    0.2551,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.1802,
+    0.2142,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.1802,
+    0.2142,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.1802,
+    0.2142,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.1802,
+    0.2142,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.2456,
+    0.2456,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.2472,
+    0.2472,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.2452,
+    0.2639,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.2496,
+    0.2584,
+    ""
+   ]
+  },
+  {
+   "target": "mol14",
+   "length": 100,
+   "group": "synthetic",
+   "name": "MPNN-fixbb design (10ZU)",
+   "Nucleo published": [
+    0.4064,
+    0.4444,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.1746,
+    0.1798,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.1746,
+    0.1798,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.1746,
+    0.1798,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.1746,
+    0.1798,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.4053,
+    0.4053,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.3844,
+    0.3844,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.406,
+    0.4186,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.385,
+    0.4333,
+    ""
+   ]
+  },
+  {
+   "target": "mol9",
+   "length": 100,
+   "group": "synthetic",
+   "name": "gRNAde design (10ZT)",
+   "Nucleo published": [
+    0.4639,
+    0.4639,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.2064,
+    0.3261,
+    ""
+   ],
+   "RCV as in 0.7.7": [
+    0.2064,
+    0.3261,
+    "*"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.2064,
+    0.3261,
+    "*"
+   ],
+   "RCV + family models (Infernal)": [
+    0.2064,
+    0.3261,
+    "*"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.5144,
+    0.5144,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.5191,
+    0.5191,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.5127,
+    0.5127,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.5194,
+    0.5194,
+    ""
+   ]
+  },
+  {
+   "target": "tc19z",
+   "length": 198,
+   "group": "synthetic",
+   "name": "tC19Z polymerase ribozyme (37SO)",
+   "Nucleo published": [
+    0.4405,
+    0.4615,
+    ""
+   ],
+   "RCV 0.7.8": [
+    0.3569,
+    0.3573,
+    "8T2P_B"
+   ],
+   "RCV as in 0.7.7": [
+    0.3487,
+    0.3487,
+    "8T2P_B"
+   ],
+   "closure rescue alone": [
+    0.3487,
+    0.3528,
+    "8T2P_B"
+   ],
+   "2.7.0 before the tree and the family profiles": [
+    0.3569,
+    0.3573,
+    "*8T2P_B"
+   ],
+   "RCV + family models (Infernal)": [
+    0.3569,
+    0.3573,
+    "*8T2P_B"
+   ],
+   "RCV from the Nucleo model (alignment)": [
+    0.4619,
+    0.4619,
+    "model nucleo_model1.pdb"
+   ],
+   "RCV from the Nucleo model (sequence alone)": [
+    0.3678,
+    0.3678,
+    "model nucleo_model1.pdb"
+   ],
+   "Nucleo here, with alignment": [
+    0.4629,
+    0.4629,
+    ""
+   ],
+   "Nucleo here, sequence alone": [
+    0.3694,
+    0.3917,
+    ""
+   ]
+  }
+ ],
+ "means": {
+  "all, 5 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published": {
+   "RCV 0.7.8": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.552,
+    "best5": 0.559,
+    "fold_right": 4
+   },
+   "closure rescue alone": {
+    "model1": 0.552,
+    "best5": 0.557,
+    "fold_right": 4
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.581,
+    "best5": 0.601,
+    "fold_right": 5
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.415,
+    "best5": 0.598,
+    "fold_right": 2
+   },
+   "Nucleo published": {
+    "model1": 0.602,
+    "best5": 0.619,
+    "fold_right": 4
+   }
+  },
+  "natural, 2 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published": {
+   "RCV 0.7.8": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.651,
+    "best5": 0.658,
+    "fold_right": 2
+   },
+   "closure rescue alone": {
+    "model1": 0.651,
+    "best5": 0.651,
+    "fold_right": 2
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.699,
+    "best5": 0.699,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.414,
+    "best5": 0.673,
+    "fold_right": 1
+   },
+   "Nucleo published": {
+    "model1": 0.703,
+    "best5": 0.72,
+    "fold_right": 2
+   }
+  },
+  "synthetic, 3 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published": {
+   "RCV 0.7.8": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.486,
+    "best5": 0.493,
+    "fold_right": 2
+   },
+   "closure rescue alone": {
+    "model1": 0.486,
+    "best5": 0.494,
+    "fold_right": 2
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.503,
+    "best5": 0.536,
+    "fold_right": 3
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.415,
+    "best5": 0.548,
+    "fold_right": 1
+   },
+   "Nucleo published": {
+    "model1": 0.535,
+    "best5": 0.551,
+    "fold_right": 2
+   }
+  },
+  "all, 5 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published, Nucleo here, with alignment, Nucleo here, sequence alone": {
+   "RCV 0.7.8": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.552,
+    "best5": 0.559,
+    "fold_right": 4
+   },
+   "closure rescue alone": {
+    "model1": 0.552,
+    "best5": 0.557,
+    "fold_right": 4
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.59,
+    "best5": 0.592,
+    "fold_right": 4
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.581,
+    "best5": 0.601,
+    "fold_right": 5
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.415,
+    "best5": 0.598,
+    "fold_right": 2
+   },
+   "Nucleo published": {
+    "model1": 0.602,
+    "best5": 0.619,
+    "fold_right": 4
+   },
+   "Nucleo here, with alignment": {
+    "model1": 0.585,
+    "best5": 0.611,
+    "fold_right": 5
+   },
+   "Nucleo here, sequence alone": {
+    "model1": 0.416,
+    "best5": 0.47,
+    "fold_right": 2
+   }
+  },
+  "natural, 2 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published, Nucleo here, with alignment, Nucleo here, sequence alone": {
+   "RCV 0.7.8": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.651,
+    "best5": 0.658,
+    "fold_right": 2
+   },
+   "closure rescue alone": {
+    "model1": 0.651,
+    "best5": 0.651,
+    "fold_right": 2
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.659,
+    "best5": 0.663,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.699,
+    "best5": 0.699,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.414,
+    "best5": 0.673,
+    "fold_right": 1
+   },
+   "Nucleo published": {
+    "model1": 0.703,
+    "best5": 0.72,
+    "fold_right": 2
+   },
+   "Nucleo here, with alignment": {
+    "model1": 0.702,
+    "best5": 0.717,
+    "fold_right": 2
+   },
+   "Nucleo here, sequence alone": {
+    "model1": 0.414,
+    "best5": 0.453,
+    "fold_right": 1
+   }
+  },
+  "synthetic, 3 targets with: RCV 0.7.8, RCV as in 0.7.7, closure rescue alone, 2.7.0 before the tree and the family profiles, RCV + family models (Infernal), RCV from the Nucleo model (alignment), RCV from the Nucleo model (sequence alone), Nucleo published, Nucleo here, with alignment, Nucleo here, sequence alone": {
+   "RCV 0.7.8": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV as in 0.7.7": {
+    "model1": 0.486,
+    "best5": 0.493,
+    "fold_right": 2
+   },
+   "closure rescue alone": {
+    "model1": 0.486,
+    "best5": 0.494,
+    "fold_right": 2
+   },
+   "2.7.0 before the tree and the family profiles": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV + family models (Infernal)": {
+    "model1": 0.545,
+    "best5": 0.545,
+    "fold_right": 2
+   },
+   "RCV from the Nucleo model (alignment)": {
+    "model1": 0.503,
+    "best5": 0.536,
+    "fold_right": 3
+   },
+   "RCV from the Nucleo model (sequence alone)": {
+    "model1": 0.415,
+    "best5": 0.548,
+    "fold_right": 1
+   },
+   "Nucleo published": {
+    "model1": 0.535,
+    "best5": 0.551,
+    "fold_right": 2
+   },
+   "Nucleo here, with alignment": {
+    "model1": 0.507,
+    "best5": 0.541,
+    "fold_right": 3
+   },
+   "Nucleo here, sequence alone": {
+    "model1": 0.418,
+    "best5": 0.481,
+    "fold_right": 1
+   }
+  }
+ }
+}

@@ -129,6 +129,10 @@ class Docker:
         return float(self.weights['repulsion'] * np.sum(np.where(d < 0, d * d, 0.0))
                      + self.weights['gauss1'] * np.sum(np.exp(-(d / 0.5) ** 2)))
 
+    def exact_score(self, xyz, receptor):
+        """Rescore this placement against the receptor atoms, including internal strain."""
+        return S.score(xyz, self.lig, receptor, self.weights) + self.internal_energy(xyz)
+
     def energy(self, p):
         """The score of a pose, from the grid, with the compound's own strain added."""
         xyz = self.coordinates(p)
@@ -231,7 +235,8 @@ class Docker:
                        options={'maxiter': steps})
         return res.x, float(res.fun)
 
-    def run(self, exhaustiveness='standard', seed=0, n_poses=9, receptor=None, temperature=1.2):
+    def run(self, exhaustiveness='standard', seed=0, n_poses=9, receptor=None, temperature=1.2,
+            inside_only=False):
         """Dock the compound: a list of `Pose`, best first.
 
         With `receptor`, every kept pose is scored again from the atoms rather than from the grid, which is
@@ -259,8 +264,9 @@ class Docker:
         candidates = []
         for e, p in found:
             xyz = self.coordinates(p)
-            exact = None if receptor is None else S.score(xyz, self.lig, receptor, self.weights) \
-                + self.internal_energy(xyz)
+            if inside_only and (np.any(xyz < self.grid.lo) or np.any(xyz > self.grid.hi)):
+                continue
+            exact = None if receptor is None else self.exact_score(xyz, receptor)
             candidates.append(Pose(xyz, e, exact, p))
         poses = []
         for cand in sorted(candidates, key=lambda c: c.score):     # the exact score decides the order

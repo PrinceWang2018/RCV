@@ -86,6 +86,7 @@ def _predict(a):
                         workers=a.workers, anneal_steps=a.steps, temperature=a.temperature,
                         cluster_rmsd=a.cluster_rmsd, templates=a.templates, template_cutoff=a.template_cutoff,
                         template_exclude=tuple(x for x in a.template_exclude.replace(' ', '').split(',') if x),
+                        template_models=tuple(a.template_model or ()), family=a.family,
                         pseudoknots=a.pseudoknots, fragments=a.fragments, domains=a.domains,
                         zrna=a.zrna, zrna_salt=a.zrna_salt, zrna_binder=a.zrna_binder, **extra)
     m = predict(seq, a.out, name=name, dbn=dbn, config=cfg, log=None if a.quiet else print)
@@ -259,14 +260,188 @@ def _dock(a):
     return 0
 
 
+def _parse_residue_list(text, numbers=None):
+    """'5-12,20' as 0-based indices; `numbers` maps the file's own numbering when it is given."""
+    out = []
+    for part in str(text or '').replace(' ', '').split(','):
+        if not part:
+            continue
+        if '-' in part[1:]:
+            lo, hi = part.split('-', 1)
+            vals = range(int(lo), int(hi) + 1)
+        else:
+            vals = [int(part)]
+        for v in vals:
+            if numbers and v in numbers:
+                out.append(numbers.index(v))
+            else:
+                out.append(v - 1)
+    return sorted({i for i in out if i >= 0})
+
+
+def _rna_targets(path, chain=None, conformation=0, log=print):
+    """Every conformation of the RNA as an `RnaTarget`: an .rcv ensemble, or the models of a structure file."""
+    from pathlib import Path
+
+    from rnafold3d.rnp.rnaside import RnaTarget
+    p = Path(path)
+    if p.suffix.lower() == '.rcv':
+        from rcv import rcvfile
+        doc, _, _ = rcvfile.read(p)
+        coords = rcvfile.doc_coords(doc)
+        n = len(doc['conformations'])
+        which = range(n) if not conformation else [conformation - 1]
+        return [RnaTarget.from_document(doc, coords, k) for k in which], doc
+    text = p.read_text(errors='replace')
+    looks_cif = '_atom_site.' in text[:400000] or text.lstrip().startswith('data_')
+    models = []
+    if looks_cif:
+        from rnafold3d.rnp.protein import _cif_atoms
+        ids = []
+        from rnafold3d.structure_io import parse_cif
+        site = parse_cif(text).get('_atom_site') or {}
+        if 'pdbx_PDB_model_num' in site:
+            seen = []
+            for m in site['pdbx_PDB_model_num']:
+                if m not in seen:
+                    seen.append(m)
+            ids = seen
+        models = ids or [None]
+    else:
+        import re as _re
+        ids = _re.findall(r'^MODEL\s+(\d+)', text, _re.M)
+        models = [int(m) for m in ids] or [None]
+    if conformation:
+        models = [models[conformation - 1]]
+    out = []
+    for m in models[:60]:
+        out.append(RnaTarget.from_structure(text=text, chain=chain, model=m, label=p.name))
+    return out, None
+
+
+def write_complex(path, target, protein, remarks=()):
+    """The RNA and the docked protein as one PDB file (chain R for the RNA, P for the protein)."""
+    lines = [f'REMARK   {r}'[:80] for r in remarks]
+    serial = 1
+
+    def number(v, fallback):
+        """A residue number as an integer; files and documents give it as a string often enough."""
+        try:
+            return int(str(v).strip() or fallback)
+        except (TypeError, ValueError):
+            return int(fallback)
+
+    def atom(name, resname, chain, resnum, xyz, element):
+        """One ATOM record in the columns the format fixes (13-16 name, 18-20 residue, 22 chain, 31-54 xyz)."""
+        nonlocal serial
+        nm = name[:4] if len(name) >= 4 else f' {name:<3s}'
+        lines.append(f'ATOM  {serial % 100000:5d} {nm:4s} {resname[:3]:>3s} {str(chain)[:1]:1s}'
+                     f'{int(resnum) % 10000:4d}    {xyz[0]:8.3f}{xyz[1]:8.3f}{xyz[2]:8.3f}'
+                     f'  1.00  0.00          {element[:2]:>2s}')
+        serial += 1
+
+    rec = target.receptor
+    res = [int(x) for x in rec.residue]
+    for k in range(len(rec.xyz)):
+        i = res[k]
+        atom(str(rec.name[k]).strip(), str(rec.resname[k]).strip(), 'R',
+             number(target.numbers[i] if i < len(target.numbers) else i + 1, i + 1),
+             rec.xyz[k], rec.element[k])
+    lines.append('TER')
+    for k in range(len(protein.xyz)):
+        i = int(protein.residue[k])
+        atom(protein.name_of[k], protein.res_name[i], 'P', number(protein.res_number[i], i + 1),
+             protein.xyz[k], protein.element[k])
+    lines.append('TER')
+    lines.append('END')
+    from pathlib import Path
+    Path(path).write_text('\n'.join(lines) + '\n')
+
+
+def _rnpdock(a):
+    """Dock a protein onto an RNA ensemble (rnafold3d.rnp): stems rigid, loops flexible."""
+    import json
+    import os
+
+    from rnafold3d.rnp import dock as D, protein as PR, report as RP, potential as KB
+    targets, doc = _rna_targets(a.rna, chain=a.rna_chain, conformation=a.conformation)
+    chains = [c.strip() for c in a.protein_chains.split(',')] if a.protein_chains else None
+    prot = PR.read_protein(a.protein, chains=chains)
+    numbers = targets[0].numbers if targets else []
+    site = tuple(_parse_residue_list(a.site, numbers)) if a.site else ()
+    cores = a.cores or max(1, (os.cpu_count() or 2) // 2)
+    cfg = D.DockConfig(exhaustiveness=a.exhaustiveness, keep_poses=a.poses, site=site, seed=a.seed,
+                       workers=cores, flexible_loops=not a.rigid_loops, soft_loops=not a.hard_loops)
+    info = prot.summary()
+    print(f'protein {info["residues"]} residues, {info["atoms"]} atoms, net charge {info["net_charge"]:+.1f}'
+          + (f', metals {", ".join(info["metals"])}' if info['metals'] else ''))
+    t0 = targets[0]
+    print(f'RNA {t0.n} nt, {t0.composition()["stem"]} in helices and {t0.composition()["flexible"]} in loops '
+          f'or free ends, {len(targets)} conformation(s)')
+    if not KB.available():
+        print('note: the knowledge-based contact table is not installed; the score runs on its physical terms only')
+    result = D.dock_ensemble(targets, prot, config=cfg, log=print)
+    best_k = result['best_conformation']
+    best = result['conformations'][best_k]
+    print(f'\nbest: conformation {best_k + 1} of {len(targets)}, score {best["best"]:.2f}')
+    for k, p in enumerate(best['poses'][:5]):
+        print(f'  pose {k + 1}: score {p["score"]:7.2f}  cluster {p["cluster_size"]:3d}  '
+              f'buried {p["buried_area"]["total"]:6.0f} A^2  contacts {p["contacts"]:4d}  '
+              f'H-bonds {p["hydrogen_bonds"]:3d}  salt bridges {p["salt_bridges"]:2d}  '
+              f'single-stranded {p["single_stranded_share"] * 100:3.0f}%')
+    fp = RP.footprint(best['poses'], t0.n)
+    mapped = RP.mapping(fp, t0.sequence, expected=site or None, motif=a.motif)
+    if mapped.get('available'):
+        print(f'mapping score ({mapped["what"]}): {mapped["mapping_score"]:.2f} '
+              f'(precision {mapped["precision"]:.2f}, recall {mapped["recall"]:.2f})')
+    stab = RP.stability(result, targets[best_k], t0.sequence, poses=best['poses'])
+    print('\n' + stab['verdict'])
+    table = RP.conformation_table(result)
+    if len(targets) > 1:
+        print('\nconformation  score   poses  single-stranded share')
+        for row in table['rows']:
+            print(f"  {row['conformation'] + 1:3d} (prediction rank {row['prediction_rank']:2d})  "
+                  f"{row['score']:7.2f}  {row['poses']:3d}   {row['single_stranded_share']}")
+    if a.out:
+        payload = {'protein': info, 'rna': {'sequence': t0.sequence, 'elements': t0.elements,
+                                            'composition': t0.composition()},
+                   'result': _jsonable(result), 'mapping': mapped, 'stability': stab,
+                   'conformations': table}
+        with open(a.out, 'w') as fh:
+            json.dump(payload, fh, indent=1)
+        print(f'\nfull result written to {a.out}')
+    if a.out_pdb and best['poses']:
+        pose = best['poses'][0]
+        placed = D._place(prot, pose['rotation'], pose['centroid'])
+        tgt = pose.get('refined_target') or targets[best_k]
+        write_complex(a.out_pdb, tgt, placed,
+                      remarks=['RCV rnafold3d rnpdock: a ranking, not an affinity',
+                               f'score {pose["score"]:.2f}, conformation {best_k + 1}'])
+        print(f'best complex written to {a.out_pdb}')
+    print('\nThe score ranks poses; it is not an affinity and not kcal/mol.')
+    return 0
+
+
+def _jsonable(obj):
+    """numpy arrays and RnaTargets out of a result tree, so that it can be written as JSON."""
+    import numpy as _np
+    if isinstance(obj, dict):
+        return {k: _jsonable(v) for k, v in obj.items() if k != 'refined_target'}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if isinstance(obj, _np.ndarray):
+        return obj.tolist()
+    if isinstance(obj, (_np.floating, _np.integer)):
+        return obj.item()
+    return obj
+
+
 def _screen(a):
     """Screen a library against one or two conformations of an RNA (rnafold3d.screening.screen)."""
     import json
 
-    import numpy as np
-
     from rnafold3d.screening import chem, pockets as P, screen as SC
-    from rnafold3d.screening.receptor import Receptor, read_complex
+    from rnafold3d.screening.receptor import read_complex
 
     def receptor_of(path, chain=None):
         rec, ligands = read_complex(path, chain=chain)
@@ -280,7 +455,8 @@ def _screen(a):
             ref = [m for m in ligands if a.site_of in m.properties.get('residues', [])]
             if not ref:
                 raise ValueError(f'{a.site_of} is not a compound in the {which} structure')
-            return SC.Site.from_atoms(ref[0].xyz, pad=a.pad, label=f'the site of {a.site_of}')
+            lining = P.lining_residues(ref[0].xyz, rec.xyz, rec.residue)
+            return SC.Site.from_atoms(ref[0].xyz, pad=a.pad, label=f'the site of {a.site_of}', residues=lining)
         found = P.find(rec.xyz, elements=rec.element, residue_of=rec.residue, burial_min=a.burial_min)
         if not found:
             raise ValueError('no pocket found: give --centre x,y,z or --site-of RES')
@@ -299,11 +475,9 @@ def _screen(a):
         if not a.same_site:
             site_b = site_of(rec_b, lig_b, 'state B')
         elif site_a.residues:               # the same nucleotides, wherever they have moved to in B
-            res = np.isin(rec_b.residue, np.asarray(site_a.residues, int))
-            site_b = SC.Site.from_atoms(rec_b.xyz[res], pad=a.pad, label='the same nucleotides',
-                                        residues=site_a.residues)
+            site_b = SC.match_pdb_site(site_a, rec_a, rec_b)
         else:                               # a box, not a pocket: the same box, since A and B are aligned
-            site_b = SC.Site(centre=site_a.centre, size=site_a.size, label='the same box')
+            site_b = site_a.fixed_partner()
     compounds = [m for m in chem.read(a.library) if len(m) and 'error' not in (m.properties or {})]
     if not compounds:
         raise ValueError('no compound could be read from the library')
@@ -386,6 +560,15 @@ def main(argv=None):
     p.add_argument('--template-cutoff', default='', metavar='YYYY-MM-DD',
                    help='only use templates released before this date (blind benchmarks)')
     p.add_argument('--template-exclude', default='', metavar='PDB,PDB', help='PDB ids never used as templates')
+    p.add_argument('--family', choices=('auto', 'profiles', 'infernal', 'off'), default=PredictConfig.family,
+                   help='templates of remote relatives through the RNA family. profiles (default): the family '
+                        'profiles that come with RCV, used where the built-in search finds no template; infernal: '
+                        'the covariance models of Rfam (needs Infernal and Rfam.cm on this computer, see '
+                        'rnafold3d/family.py), also beside a remote template; auto: both; off: no family step')
+    p.add_argument('--template-model', action='append', metavar='FILE',
+                   help='a 3D model of this sequence from another program (PDB or mmCIF; a deep-learning '
+                        'prediction, a homology model) used as a template: its base pairs, distances and '
+                        'torsions guide the search. Repeat the option for several models')
     p.add_argument('--pseudoknots', choices=('contacts', 'auto', 'off'), default=PredictConfig.pseudoknots,
                    help='also try a 2D with one crossing helix when it is more stable than the nested MFE: "contacts" asks '
                         'only that its paired nucleotides are near each other, "auto" asks for base-pair geometry '
@@ -490,6 +673,27 @@ def main(argv=None):
     sn.add_argument('--top', type=int, default=20)
     sn.add_argument('--out', help='write the ranked table as JSON')
     sn.set_defaults(func=_screen)
+    rp = sub.add_parser('rnpdock', help='dock a protein onto an RNA, stems rigid and loops flexible '
+                                        '(experimental: no affinity is predicted)')
+    rp.add_argument('--rna', required=True, help='the RNA: a PDB/mmCIF structure or an .rcv ensemble')
+    rp.add_argument('--protein', required=True, help='the protein structure (PDB or mmCIF)')
+    rp.add_argument('--rna-chain', dest='rna_chain', help='which RNA chain of the file (default: the longest)')
+    rp.add_argument('--protein-chains', dest='protein_chains', help='comma-separated protein chains to dock')
+    rp.add_argument('--conformation', type=int, default=0,
+                    help='only this conformation of an ensemble (1-based); 0 = every conformation')
+    rp.add_argument('--exhaustiveness', choices=('quick', 'standard', 'thorough'), default='standard')
+    rp.add_argument('--poses', type=int, default=10, help='poses kept per conformation')
+    rp.add_argument('--site', help='restrain the search to poses that touch these nucleotides (e.g. 5-12,20)')
+    rp.add_argument('--motif', help='an IUPAC motif of the expected site, for the mapping score')
+    rp.add_argument('--rigid-loops', action='store_true', dest='rigid_loops',
+                    help='do not re-sample the loops after docking')
+    rp.add_argument('--hard-loops', action='store_true', dest='hard_loops',
+                    help='treat loops as rigid as helices during the search')
+    rp.add_argument('--cores', type=int, default=0, help='worker processes (default: half the cores)')
+    rp.add_argument('--seed', type=int, default=20260101)
+    rp.add_argument('--out', help='write the full result as JSON')
+    rp.add_argument('--out-pdb', dest='out_pdb', help='write the best complex as a PDB file')
+    rp.set_defaults(func=_rnpdock)
     ev = sub.add_parser('export-view', help='write the viewer document (JSON) for an ensemble, e.g. for sessions')
     ev.add_argument('paths', nargs='+')
     ev.add_argument('--out', required=True, help="output JSON file ('-' for stdout)")

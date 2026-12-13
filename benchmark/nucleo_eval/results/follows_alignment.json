@@ -1,0 +1,192 @@
+[
+ {
+  "target": "9cfn",
+  "length": 59,
+  "rcv": 0.42727,
+  "given": 0.42625,
+  "similarity": 0.94796,
+  "from": "model nucleo_model1.pdb",
+  "valid": 39,
+  "trajectories": 40
+ },
+ {
+  "target": "9e74",
+  "length": 255,
+  "rcv": 0.91547,
+  "given": 0.91746,
+  "similarity": 0.99862,
+  "from": "model nucleo_model1.pdb",
+  "valid": 27,
+  "trajectories": 40
+ },
+ {
+  "target": "9e75",
+  "length": 165,
+  "rcv": 0.81522,
+  "given": 0.81728,
+  "similarity": 0.99736,
+  "from": "model nucleo_model1.pdb",
+  "valid": 37,
+  "trajectories": 40
+ },
+ {
+  "target": "9e9q",
+  "length": 101,
+  "rcv": 0.58177,
+  "given": 0.58639,
+  "similarity": 0.99595,
+  "from": "model nucleo_model1.pdb",
+  "valid": 38,
+  "trajectories": 40
+ },
+ {
+  "target": "9ebp",
+  "length": 81,
+  "rcv": 0.56298,
+  "given": 0.56398,
+  "similarity": 0.99345,
+  "from": "model nucleo_model1.pdb",
+  "valid": 38,
+  "trajectories": 40
+ },
+ {
+  "target": "9g4j",
+  "length": 334,
+  "rcv": 0.80973,
+  "given": 0.81078,
+  "similarity": 0.99506,
+  "from": "model nucleo_model1.pdb",
+  "valid": 33,
+  "trajectories": 40
+ },
+ {
+  "target": "9g4qmono",
+  "length": 52,
+  "rcv": 0.51965,
+  "given": 0.51339,
+  "similarity": 0.98987,
+  "from": "model nucleo_model1.pdb",
+  "valid": 39,
+  "trajectories": 40
+ },
+ {
+  "target": "9g4r",
+  "length": 47,
+  "rcv": 0.54175,
+  "given": 0.53432,
+  "similarity": 0.97397,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "9hrdmono",
+  "length": 68,
+  "rcv": 0.42129,
+  "given": 0.42051,
+  "similarity": 0.96388,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "9k9g",
+  "length": 334,
+  "rcv": 0.62147,
+  "given": 0.62264,
+  "similarity": 0.99487,
+  "from": "model nucleo_model1.pdb",
+  "valid": 34,
+  "trajectories": 40
+ },
+ {
+  "target": "9k9j",
+  "length": 251,
+  "rcv": 0.84937,
+  "given": 0.8494,
+  "similarity": 0.99857,
+  "from": "model nucleo_model1.pdb",
+  "valid": 36,
+  "trajectories": 40
+ },
+ {
+  "target": "9kgg",
+  "length": 267,
+  "rcv": 0.90669,
+  "given": 0.90767,
+  "similarity": 0.99873,
+  "from": "model nucleo_model1.pdb",
+  "valid": 29,
+  "trajectories": 40
+ },
+ {
+  "target": "9m6cmono",
+  "length": 32,
+  "rcv": 0.51253,
+  "given": 0.52769,
+  "similarity": 0.90333,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "9m6dmono",
+  "length": 42,
+  "rcv": 0.58794,
+  "given": 0.57595,
+  "similarity": 0.98643,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "9nam",
+  "length": 129,
+  "rcv": 0.53532,
+  "given": 0.53086,
+  "similarity": 0.9971,
+  "from": "model nucleo_model1.pdb",
+  "valid": 38,
+  "trajectories": 40
+ },
+ {
+  "target": "mol13",
+  "length": 100,
+  "rcv": 0.24563,
+  "given": 0.24524,
+  "similarity": 0.99358,
+  "from": "model nucleo_model1.pdb",
+  "valid": 39,
+  "trajectories": 40
+ },
+ {
+  "target": "mol14",
+  "length": 100,
+  "rcv": 0.40527,
+  "given": 0.406,
+  "similarity": 0.99687,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "mol9",
+  "length": 100,
+  "rcv": 0.51444,
+  "given": 0.51265,
+  "similarity": 0.99524,
+  "from": "model nucleo_model1.pdb",
+  "valid": 40,
+  "trajectories": 40
+ },
+ {
+  "target": "tc19z",
+  "length": 198,
+  "rcv": 0.46191,
+  "given": 0.46286,
+  "similarity": 0.99827,
+  "from": "model nucleo_model1.pdb",
+  "valid": 36,
+  "trajectories": 40
+ }
+]

@@ -649,6 +649,136 @@ def fit_restraints(model: FoldModel, scorer: Scorer, iters=40, lam=1.0, max_step
     return stats
 
 
+def _fit_linkers(model: FoldModel, scorer: Scorer, dofs, mask, iters=40, max_step_deg=20.0):
+    """Levenberg-Marquardt on the torsions `dofs` for the distance restraints selected by `mask`, by the restraint
+    violations alone (no clashes, no torsion prior). Returns the RMS violation in A before and after."""
+    dr = scorer.dr
+    ia, ib, d0, tol = dr['ia'][mask], dr['ib'][mask], dr['d'][mask], dr['tol'][mask]
+    atoms = np.unique(np.concatenate([ia, ib]))
+    col = {int(a): c for c, a in enumerate(atoms)}
+    ca = np.array([col[int(a)] for a in ia])
+    cb = np.array([col[int(b)] for b in ib])
+    moved = np.zeros((len(dofs), len(atoms)), bool)
+    for r, k in enumerate(dofs):
+        ms = model._moved_sets[k]
+        moved[r] = [int(a) in ms for a in atoms]
+
+    def violations():
+        x = model.xyz
+        diff = x[ia] - x[ib]
+        d = np.linalg.norm(diff, axis=1) + 1e-9
+        dev = d - d0
+        return np.sign(dev) * np.maximum(0.0, np.abs(dev) - tol), diff / d[:, None]
+    viol, u = violations()
+    first = float(np.sqrt(np.mean(viol ** 2)))
+    e = float(np.sum(viol ** 2))
+    lam = 1.0
+    for _ in range(iters):
+        if e < 1e-6:
+            break
+        x = model.xyz
+        axes = np.array([x[model.dofs[k].v] - x[model.dofs[k].u] for k in dofs])
+        axes /= np.linalg.norm(axes, axis=1)[:, None]
+        piv = np.array([x[model.dofs[k].v] for k in dofs])
+        G = np.cross(axes[:, None, :], x[atoms][None, :, :] - piv[:, None, :]) * moved[:, :, None]
+        J = np.einsum('kaj,aj->ak', G[:, ca], u) - np.einsum('kaj,aj->ak', G[:, cb], u)
+        JtJ, g = J.T @ J, J.T @ viol
+        improved = False
+        for _try in range(6):
+            try:
+                step = -np.linalg.solve(JtJ + lam * (np.diag(np.diag(JtJ)) + 1e-3 * np.eye(len(dofs))), g)
+            except np.linalg.LinAlgError:
+                lam *= 10
+                continue
+            step = np.degrees(step)
+            mx = np.max(np.abs(step))
+            if mx > max_step_deg:
+                step *= max_step_deg / mx
+            old_xyz, old_tor = model.xyz.copy(), model.tor.copy()
+            for k, s in zip(dofs, step):
+                if abs(s) > 1e-3:
+                    model.rotate(k, float(s))
+            v2, u2 = violations()
+            e2 = float(np.sum(v2 ** 2))
+            if e2 < e:
+                e, viol, u = e2, v2, u2
+                lam = max(lam / 3.0, 1e-4)
+                improved = True
+                break
+            model.xyz[:] = old_xyz
+            model.tor[:] = old_tor
+            lam *= 4.0
+        if not improved:
+            break
+    return first, float(np.sqrt(e / max(len(viol), 1)))
+
+
+def place_on_template(model: FoldModel, scorer: Scorer, rng, known, restarts=6, good=2.0):
+    """Place the helices of a template one after the other, in the order of the kinematic tree.
+
+    fit_restraints moves every torsion at once from wherever the template torsions and the drawn torsions of the
+    residues without a template have put the helices. In a large RNA that start can be tens of angstrom away, and
+    the fit then ends far from the template (a 378-nucleotide rRNA: 50 A before, 25 A after). Here each body is
+    placed by itself: the torsions of the linker that carries it (and of linkers above it that nothing has fixed
+    yet) are fitted to the restraints between this body and the part already placed, a problem of a few torsions
+    with a clear answer. When that leaves more than `good` A, the residues of the linker that have no template
+    (all of them, if the template covers the linker) are drawn again from the conformer library, up to `restarts`
+    times, and the best is kept. The global fit follows as before.
+    Returns {'bodies', 'above', 'redrawn', 'rms_before_A', 'rms_after_A'}."""
+    dr = scorer.dr
+    if dr is None or not getattr(model, 'tree_order', None):
+        return None
+    known = {int(r) for r in known or ()}
+    ra, rb = model.atom_res[dr['ia']], model.atom_res[dr['ib']]
+    pres = model.present[dr['ia']] & model.present[dr['ib']]
+    before = (scorer.distance_restraint_stats() or {}).get('rms_deviation_A')
+    done = np.zeros(model.n, bool)
+    done[list(model.bodies[model.root].residues)] = True
+    pending = {}                       # body -> linkers above it that no restraint has fixed yet
+    touched, n_bodies, n_above, n_redrawn = [], 0, 0, 0
+    for L in model.tree_order:
+        new = np.zeros(model.n, bool)
+        new[list(model.bodies[L.child].residues)] = True
+        new[list(L.loop)] = True
+        mask = pres & ((new[ra] & done[rb]) | (new[rb] & done[ra]))
+        path = pending.get(L.parent, []) + [L]
+        done |= new
+        if int(mask.sum()) < 6:        # nothing says where this body belongs: its linker stays open for what follows
+            pending[L.child] = path
+            continue
+        ids = {x.id for x in path}
+        dofs = [k for k in model.active_dofs
+                if model.dofs[k].linker in ids and model.dofs[k].name != 'chi' and len(model.dofs[k].moved)]
+        if not dofs:
+            continue
+        _first, last = _fit_linkers(model, scorer, dofs, mask)
+        best = (last, model.xyz.copy(), model.tor.copy())
+        on_path = sorted({r for x in path for r in (*x.loop, x.a, x.b) if r is not None and r in model.active_dof_by_res})
+        free = [r for r in on_path if r not in known] or on_path       # redraw what has no template; else the linker
+        tries = 0
+        while best[0] > good and free and tries < restarts:
+            tries += 1
+            for r in free:             # another conformation of the residues without a template
+                row = model.draw_row(rng, r)
+                for k in model.active_dof_by_res[r]:
+                    if model.dofs[k].linker in ids and model.dofs[k].name != 'chi':
+                        nm = model.dofs[k].name
+                        model.rotate(k, ((row[LIB_COLS.index(nm)] - model.tor[r, TOR[nm]]) + 180) % 360 - 180)
+            _f, last = _fit_linkers(model, scorer, dofs, mask)
+            if last < best[0]:
+                best = (last, model.xyz.copy(), model.tor.copy())
+        model.xyz[:], model.tor[:] = best[1], best[2]
+        touched += dofs
+        pending[L.parent] = []
+        n_bodies += 1
+        n_above += best[0] > good
+        n_redrawn += tries
+    if model.dof_loops and touched:
+        reclose(model, sorted(set(touched)))
+    after = (scorer.distance_restraint_stats() or {}).get('rms_deviation_A')
+    return {'bodies': n_bodies, 'above': int(n_above), 'redrawn': int(n_redrawn), 'rms_before_A': before, 'rms_after_A': after}
+
+
 def relax_modified(model: FoldModel, scorer: Scorer, rng, radius=5.0, max_moved=150):
     """Short local relaxation around the modified nucleotides once their atoms are in the model: annealing at full
     steric weight restricted to the torsions of the modified residues, their sequence neighbours and the residues

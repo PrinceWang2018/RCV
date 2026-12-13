@@ -14,6 +14,8 @@ actually for), prepared libraries, and the speed the hundred-thousand-compound t
 marked **experimental** in the interface and shows the numbers below next to its results. Nothing in RCV
 reports an affinity, nothing is in kcal/mol, and nothing claims a compound will bind or block anything.
 
+The [0.7.8 paired-site results](#4a-paired-site-screening-in-078) cover false selectivity and ligand pose recovery across two conformations.
+
 ---
 
 ## 1. What exists
@@ -231,6 +233,86 @@ Compounds known to stabilise one state of a switch (ribocil on the FMN riboswitc
 riboswitch ligands, risdiplam-type SMN2 modifiers) should rank in the top percent by selectivity against
 the alternative state. There are fewer than twenty such cases: this will be an anecdote, not a benchmark,
 and the manual has to say so.
+
+## 4a. Paired-site screening in 0.7.8
+
+The automatic screen previously rebuilt B's box from the bounding box of the lining nucleotides. Even on
+two copies of one structure this displaced the search centre by 1.60 to 3.85 Å on the four RNAs below.
+The updated screen fits the common lining atoms, carries A's box centre, orientation and edge length into
+B, and scores the retained in-box poses from both searches against each receptor. Saved poses use the
+original coordinate frame of the requested state. The CLI also tracks the site of a named ligand through
+its contacting residues when the ligand is absent from B. An explicit fixed box uses the common input
+coordinates. Selecting independent pockets with `--own-pocket` still runs independent searches.
+
+### Identical-structure controls
+
+The expected score difference is zero for a structure compared with itself in any rigid coordinate frame.
+Each implementation used automatic pocket 1, the four compounds in the distributed demo SDF, the default
+quick search, seed 1, three retained poses and 0.375 Å grid spacing. Each compound was screened against
+both an exact copy and a rotated and translated copy of the same RNA. Values below are the median
+absolute score differences across compounds. A score unit is the program's ranking unit.
+
+| RNA | Exact copy, previous | Exact copy, updated | Rigid copy, previous | Rigid copy, updated |
+|---|---:|---:|---:|---:|
+| 1F1T, dye aptamer | 2.510 | 0 | 1.834 | <10⁻¹² |
+| 1Y26, adenine riboswitch | 0.233 | 0 | 0.482 | <10⁻¹² |
+| 2GDI, TPP riboswitch | 0.918 | 0 | 1.837 | <10⁻¹² |
+| 1EHZ, yeast tRNA | 0.477 | 0 | 0.358 | <10⁻¹² |
+
+Across all 32 comparisons the median absolute difference fell from 0.918 to 0 and the maximum from
+4.049 to 1.6 × 10⁻¹⁴. At the screen's displayed precision, the previous version reported zero preference
+in 0/32 cases and the update in 32/32. After accounting for the known rigid motion, median ligand pose
+RMSD between states fell from 9.32 Å to below 10⁻¹² Å. A second CLI control used an arbitrary rotation
+of the 1Y26 PDB, coordinates rounded to 0.001 Å, and the reference ligand removed from B. The maximum
+displayed absolute difference over four compounds fell from 2.55 to 0.00.
+
+### Two experimentally observed aptamer conformations
+
+The two inputs were chain A of the theophylline aptamer with theophylline (8D28) and with TAL2 (8D2B).
+Both compounds were removed from the receptors and screened against both structures. The box was defined
+from the deposited theophylline in A using `--site-of TEP`. Each row gives the top-ranked pose error in
+the structure containing that compound, in Å, using the project's element-matched RMSD. The three quick
+searches used seeds 1, 11 and 37 in that order.
+
+| Compound and reference state | Previous pose RMSDs | Updated pose RMSDs | Median before → after |
+|---|---|---|---|
+| Theophylline in 8D28 | 0.34, 1.99, 1.34 | 0.34, 1.99, 1.34 | 1.34 → 1.34 Å |
+| TAL2 in 8D2B | 21.42, 23.90, 21.62 | 5.12, 4.83, 2.97 | 21.62 → 4.83 Å |
+
+All three TAL2 poses remain above the 2.5 Å redocking criterion. These structures supply ligand locations.
+Experimentally measured state preferences are still needed to establish whether the two-state screen
+ranks switch-stabilising compounds correctly.
+
+### Regression and timing checks
+
+- On predicted yeast tRNA conformations 2 and 4, all four demo compounds scored in both states for
+  seeds 5, 21, 49 and 83. Mean per-compound standard deviation of the displayed score difference
+  across seeds fell from 0.413 to 0.332. Two compounds became more variable and two less variable.
+- Independent single-state redocking on 1F1T, 1O15, 1Y26, 1U8D, 3Q50 and 4FE5 reproduced the scores
+  and RMSDs of all 21 retained poses at report precision. Both versions recovered an acceptable top pose
+  in 5/6 cases, with median RMSD 1.14 Å. This check used the quick search and seed 1.
+- Ligand ring normals are now evaluated for a batch of poses in one NumPy operation. On the
+  1Y26 exact-copy control, three interleaved one-core runs had median library docking times of
+  26.32 s before and 20.18 s after. With grid construction included the medians were 36.08 s and
+  32.58 s. Timings are for four compounds on this machine.
+
+The [paired-site benchmark](../benchmark/screening/paired_sites.py) emits JSON. Run the same benchmark
+script with each implementation's `src` on `PYTHONPATH`. The null controls use the distributed samples.
+The crystal pair uses the deposited mmCIF files `8D28.cif` and `8D2B.cif` in `benchmark/data/raw/`.
+
+```bash
+export PYTHONPATH="$PWD/src"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for target in 1F1T_A 1Y26_A 2GDI_A 1EHZ_A
+do
+    python benchmark/screening/paired_sites.py --target "$target"
+    python benchmark/screening/paired_sites.py --target "$target" --moved
+done
+for seed in 1 11 37
+do
+    python benchmark/screening/paired_sites.py --crystal-pair --seed "$seed"
+done
+```
 
 ## 5. What the weights are, and that they are not fitted
 

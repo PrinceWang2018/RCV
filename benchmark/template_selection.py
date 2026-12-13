@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src'))
 
 SEARCH = {}          # extra arguments of templates.search (set by --collinear)
+FAMILY = {}          # {query chain index: alignments of benchmark/rfam_bridge.py library} (set by --family)
+GIVEN = {}           # PredictConfig fields of the family search (set by --below)
 FEATURES = ('pdb', 'chain', 'evalue', 'identity', 'coverage', 'pairs_mapped', 'pairs_compatible', 'template_pairs',
             'found_by', 'resolution', 'method', 'template_length', 'consensus', 'rank_score')
 
@@ -79,6 +81,24 @@ def one(k):
                     row[name + '_ppv'] = round(tp / len(got), 4) if got else 0.0
             rows.append(row)
         out[label] = rows
+        if structure and FAMILY:
+            # the same search with the alignments of a covariance model of the query's family beside it
+            from rnafold3d.predict import PredictConfig, given_alignments
+            given = FAMILY.get(str(k)) or []
+            fam = hits
+            if given:
+                cfg = PredictConfig(template_cutoff=m['release'], template_exclude=(m['pdb'],),
+                                    template_alignments=tuple(given), **GIVEN)
+                fam = given_alignments(q, cfg, lib, list(hits), lambda _msg: None)
+                fam = T.rank_templates(q, fam, lib, n=len(fam)) if fam else []
+            rows = []
+            for h in fam:
+                Y = lib.chain_xyz(h['chain_index'])
+                aln = [(a, b) for a, b in h['aligned'] if not np.isnan(X[a, 0])]
+                tm = tm_aligned(np.array([X[a] for a, _ in aln]), np.array([Y[b] for _, b in aln]), len(q)) if aln else 0.0
+                rows.append({**{f: h.get(f) for f in FEATURES}, 'tm': round(tm, 4), 'rearranged': h.get('rearranged', 0)})
+            out['family'] = rows
+            out['family_given'] = len(given)
     return out
 
 
@@ -93,6 +113,11 @@ def cmd_run(a):
         cur = getattr(T, k)
         setattr(T, k, bool(int(v)) if isinstance(cur, bool) else type(cur)(v))
         print(f'templates.{k} = {getattr(T, k)!r}', flush=True)
+    if a.below is not None:
+        GIVEN['template_alignments_below'] = a.below
+    if a.family:
+        FAMILY.update(json.loads(Path(a.family).read_text()))
+        print(f'{len(FAMILY)} queries with family alignments', flush=True)
     lib = load_library()
     ks = [k for k, m in enumerate(lib.meta) if (m['release'] or '') >= a.since and a.min_len <= m['length'] <= a.max_len
           and np.isnan(lib.chain_xyz(k)[:, 0]).mean() < 0.2]
@@ -111,7 +136,7 @@ def summary(rows, key=None):
     """Mean value of the first-ranked template and of the best hit; queries without a hit count as 0."""
     n = len(rows)
     print(f"{'search':10s} {'with hit':>9s} {'top-1 TM':>9s} {'best TM':>8s} {'top-1 TM (hit)':>15s} {'top-1 >= 0.45':>14s}")
-    for label in ('sequence', 'structure'):
+    for label in ('sequence', 'structure') + (('family',) if rows and 'family' in rows[0] else ()):
         top, best, hit = [], [], 0
         for r in rows:
             h = r[label]
@@ -125,11 +150,38 @@ def summary(rows, key=None):
               f"{sum(t >= 0.45 for t in top):9d}")
 
 
+def paired(rows, a='structure', b='family', n_boot=20000, seed=1):
+    """Value of the first-ranked template under two searches, query by query."""
+    rng = np.random.default_rng(seed)
+
+    def top(r, label):
+        return r[label][0]['tm'] if r[label] else 0.0
+
+    def first(r, label):
+        return (r[label][0]['pdb'], r[label][0]['chain'], r[label][0]['found_by']) if r[label] else None
+    sets = {'all queries': rows,
+            'queries in a family with a structure': [r for r in rows if r.get('family_given')],
+            'first template or its alignment changed': [r for r in rows if first(r, a) != first(r, b)],
+            'no template before': [r for r in rows if not r[a] and r[b]]}
+    for name, rs in sets.items():
+        if not rs:
+            continue
+        x = np.array([top(r, a) for r in rs])
+        y = np.array([top(r, b) for r in rs])
+        d = y - x
+        boot = np.sort(d[rng.integers(0, len(d), (n_boot, len(d)))].mean(axis=1))
+        print(f"{name} ({len(rs)}): {x.mean():.3f} -> {y.mean():.3f} ({d.mean():+.3f}, 95% interval "
+              f"{boot[int(0.025 * n_boot)]:+.3f} to {boot[int(0.975 * n_boot)]:+.3f}; {int((d > 0.02).sum())} better, "
+              f"{int((d < -0.02).sum())} worse); first template worth >= 0.45: {int((x >= 0.45).sum())} -> {int((y >= 0.45).sum())}")
+
+
 def cmd_report(a):
     for f in a.files:
         d = json.loads(Path(f).read_text())
         print(f, d['library'], 'since', d['since'])
         summary(d['queries'])
+        if d['queries'] and 'family' in d['queries'][0]:
+            paired(d['queries'])
 
 
 def main():
@@ -143,6 +195,10 @@ def main():
     r.add_argument('--workers', type=int, default=14)
     r.add_argument('--set', default='', help='switches of rnafold3d.templates, NAME=value,... (e.g. SNAP_HELICES=1)')
     r.add_argument('--collinear', action='store_true', help='search(rearranged=False): as engine 2.5.0')
+    r.add_argument('--family', default='', help='library_alignments.json of benchmark/rfam_bridge.py: a third search, '
+                   'the structure search with the alignments of covariance models beside it')
+    r.add_argument('--below', type=float, default=None, help='--family: PredictConfig.template_alignments_below '
+                   '(default: the engine setting; 1.01 = always)')
     r.add_argument('--out', default=str(ROOT / 'benchmark' / 'runs' / 'template_selection' / 'run.json'))
     r.set_defaults(fn=cmd_run)
     p = sub.add_parser('report')

@@ -201,6 +201,7 @@ export function toolsMenuItems(app) {
     { sep: true },
     { label: 'Pathway A → B (barriers, bottleneck, motions)', action: () => app.showTab('pathway'), disabled: !has || app.ens.n < 2 },
     { label: 'Compound screening (experimental)…', action: () => app.openScreening(), disabled: !has || !online },
+    { label: 'RNA–protein docking (experimental)…', action: () => app.openRnpDock(), disabled: !has || !online },
     { label: 'Conditions (temperature, Na⁺, ligand)…', action: () => app.conditionsDialog(), disabled: !has },
     { label: 'Load probing data (SHAPE / DMS)…', action: () => app.probing.dialog(), disabled: !has || !online },
     { label: 'Load SAXS, FRET or cryo-EM data…', action: () => app.expdata.dialog(), disabled: !has || !online },

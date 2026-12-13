@@ -11,7 +11,7 @@
     rcv html INPUT -o page.html              interactive single-file web page (.rcv or structures as input)
     rcv pathway INPUT --a A --b B [--scan]   transition A -> B: barriers, routes, bottleneck, rigid modules, phi values
     rcv probing INPUT --data FILE [--dms]    agreement with SHAPE/DMS reactivities, maximum-entropy reweighting
-    rcv confidence INPUT                     predicted per-nucleotide accuracy (confidence model)
+    rcv confidence INPUT                     reliability index per nucleotide (0-100, predicted lDDT)
 
 Options: --shell auto|webview|window|browser|none, --port, --demo, --projects-dir, --chain, --separate, --verbose.
 """
@@ -394,8 +394,9 @@ def _probing(argv):
 
 
 def _confidence(argv):
-    ap = argparse.ArgumentParser(prog='rcv confidence', description='Predicted per-nucleotide accuracy (lDDT) of every '
-                                 'conformation from the RCV confidence model (a small neural network; coordinates only).')
+    ap = argparse.ArgumentParser(prog='rcv confidence', description='Reliability index of every nucleotide of every '
+                                 'conformation (predicted lDDT on the 0-100 pLDDT scale): from the RCV confidence model, '
+                                 'or the file\'s own pLDDT when it has one.')
     ap.add_argument('paths', nargs='+', help='an .rcv file, or structures / a prediction folder')
     ap.add_argument('-o', '--out', help='write per-nucleotide values as JSON')
     a = ap.parse_args(argv)
@@ -406,7 +407,7 @@ def _confidence(argv):
     doc, _ = _load_any(a.paths)
     r = confidence_of(doc)
     for c, v in zip(doc['conformations'], r['conformations']):
-        print(f"  {c.get('id'):12s} {v['global']:.3f}")
+        print(f"  {c.get('id'):12s} {v['global']:.1f}")
     if a.out:
         with open(a.out, 'w', encoding='utf-8') as f:
             json.dump({c.get('id'): v for c, v in zip(doc['conformations'], r['conformations'])}, f, indent=1)
@@ -425,7 +426,7 @@ def parser():
                                         '  rcv html x.rcv -o page.html      interactive single-file web page\n'
                                         '  rcv pathway x.rcv --a 1 --b 5    barriers, routes, bottleneck, modules (--scan: phi values)\n'
                                         '  rcv probing x.rcv --data r.shape agreement with SHAPE/DMS data, reweighting\n'
-                                        '  rcv confidence x.rcv             predicted per-nucleotide accuracy\n'
+                                        '  rcv confidence x.rcv             reliability index per nucleotide\n'
                                         '  rcv engine predict|ss|validate   the rnafold3d prediction engine\n'
                                         '  rcv export-document PATH --out doc.json')
     ap.add_argument('paths', nargs='*', help='PDB/mmCIF files of one RNA (given together they open as one ensemble; '

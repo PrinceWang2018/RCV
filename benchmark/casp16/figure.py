@@ -32,7 +32,7 @@ FONTS = HERE.parents[1] / 'src' / 'rcv' / 'static' / 'fonts'
 # its full-accuracy (MSA) mode, as stated in its documentation. Python/CUDA/PyTorch/JAX environments are not
 # counted for the other tools, so their numbers are lower bounds. Checked 2026-11-07.
 FOOTPRINT = [
-    {'tool': 'RCV 0.7.7', 'kind': 'physics + templates · CPU', 'model': None, 'full': None,
+    {'tool': 'RCV 0.7.8', 'kind': 'physics + templates · CPU', 'model': None, 'full': None,
      'note': 'complete installer: Python, engine, ViennaRNA, viewer and the 21.5 MB structure library'},
     {'tool': 'trRosettaRNA2', 'kind': 'deep learning', 'model': 108, 'full': 108 + 32_000, 'full_label': '32 GB',
      'note': 'weights params_trRNA2.tar.bz2 108 MB (measured); RNAcentral database ~32 GB uncompressed (README, optional)',
@@ -47,30 +47,38 @@ FOOTPRINT = [
     {'tool': 'AlphaFold 3', 'kind': 'deep learning · GPU', 'model': 1021, 'full': 1021 + 630_000, 'full_label': '631 GB',
      'note': 'af3.bin.zst 1.02 GB (measured); genetic databases 630 GB unpacked, 252 GB download (installation.md)',
      'src': 'github.com/google-deepmind/alphafold3'},
+    # Nucleo (Das lab, first in CASP17 RNA; checked 2026-12-11). One checkpoint; the CASP fleet of five is 7.7 GB.
+    {'tool': 'Nucleo', 'kind': 'deep learning · GPU', 'model': 1600, 'full': 1600 + 554 + 16_000, 'full_label': '≥ 18 GB',
+     'note': 'nucleo_post_casp.pt 1.60 GB (measured; the five checkpoints of its CASP fleet 7.7 GB); chemical component '
+             'dictionary 0.55 GB (measured); template database about 16 GB when built (docs/inference.md); the sequence '
+             'databases of rMSA (RNAcentral, NCBI nt) for alignments of new sequences are not counted, their size is '
+             'not stated: a lower bound', 'src': 'github.com/RNA-Structure-AI-HHMI/nucleo'},
 ]
 
 # what each tool gives for an RNA with several states (documented outputs; '–' = not part of the documented output)
-TOOLS = ['RCV 0.7.7', 'AlphaFold 3', 'trRosettaRNA2', 'RhoFold+', 'RoseTTAFold2NA']
-HEAD = {'RCV 0.7.7': ('RCV', '0.7.7'), 'AlphaFold 3': ('AlphaFold', '3'), 'trRosettaRNA2': ('trRosetta-', 'RNA2'),
-        'RhoFold+': ('RhoFold+', ''), 'RoseTTAFold2NA': ('RoseTTA-', 'Fold2NA')}
+TOOLS = ['RCV 0.7.8', 'AlphaFold 3', 'Nucleo', 'trRosettaRNA2', 'RhoFold+', 'RoseTTAFold2NA']
+HEAD = {'RCV 0.7.8': ('RCV', '0.7.8'), 'AlphaFold 3': ('AlphaFold', '3'), 'Nucleo': ('Nucleo', ''),
+        'trRosettaRNA2': ('trRosetta-', 'RNA2'), 'RhoFold+': ('RhoFold+', ''), 'RoseTTAFold2NA': ('RoseTTA-', 'Fold2NA')}
 CAPABILITIES = [
-    ('Conformations per run', ['ensemble¹', '5 per seed²', '1³', '1', '1']),
-    ('Alternative 2D states, populations', ['✓', '–', '–', '–', '–']),
-    ('Temperature, salt, ligand', ['✓', '–', '–', '–', '–']),
-    ('Switching paths, barriers, rates', ['✓', '–', '–', '–', '–']),
-    ('Fit to SHAPE/DMS probing data', ['✓', '–', '–', '–', '–']),
-    ('Interactive ensemble viewer', ['✓', '–⁴', '–', '–', '–']),
-    ('Runs without a GPU', ['✓', '–', 'not stated', '✓', 'not stated']),
-    ('Sequence databases needed', ['none', '630 GB', '32 GB⁵', '~900 GB⁵', '≥ 481 GB']),
+    ('Conformations per run', ['ensemble¹', '5 a seed²', '5 a seed²', '1³', '1', '1']),
+    ('Alternative 2D states, populations', ['✓', '–', '–', '–', '–', '–']),
+    ('Temperature, salt, ligand', ['✓', '–', '–', '–', '–', '–']),
+    ('Switching paths, barriers, rates', ['✓', '–', '–', '–', '–', '–']),
+    ('Fit to SHAPE/DMS probing data', ['✓', '–', 'input⁶', '–', '–', '–']),
+    ('Interactive ensemble viewer', ['✓', '–⁴', '–⁴', '–', '–', '–']),
+    ('Runs without a GPU', ['✓', '–', '✓⁷', 'not stated', '✓', 'not stated']),
+    ('Sequence databases needed', ['none', '630 GB', 'rMSA⁵', '32 GB⁵', '~900 GB⁵', '≥ 481 GB']),
 ]
 CAP_NOTES = ['¹ structurally distinct conformations from different 2D/template hypotheses (1–30, default 8)',
              '² diffusion samples of one prediction; more seeds give more samples',
              '³ the trRosettaRNA2 paper describes conformers; the default output is one model',
-             '⁴ AlphaFold 3 results open in RCV (0.7.3), so RCV\'s analyses apply to them',
-             '⁵ optional: single-sequence mode without databases is less accurate']
+             '⁴ AlphaFold 3 results open in RCV (0.7.3) and a Nucleo model can guide an RCV prediction (0.7.8)',
+             '⁵ optional: single-sequence mode without databases is less accurate',
+             '⁶ chemical-mapping profiles are an optional input; the model also predicts a reactivity profile',
+             '⁷ not in its documentation; measured here on 12 threads of a laptop CPU: 3–9 min for 50–165 nt, one seed']
 
 # ---------------------------------------------------------------------------------------------- style
-W, H = 1240, 1010
+W, H = 1240, 1080
 CSS = """
 .bg{fill:#fcfcfb}.t1{fill:#0b0b0b}.t2{fill:#52514e}.t3{fill:#898781}
 .grid{stroke:#e1e0d9;stroke-width:1}.axis{stroke:#c3c2b7;stroke-width:1}.span{stroke:#c3c2b7;stroke-width:2}
@@ -149,7 +157,7 @@ def panel_size(o, x, y, w, installer):
             mid = (lo_mb + hi_mb) / 2
             if hi_mb > lo_mb:
                 o.append(f'<line class="span" x1="{X(lo_mb):.1f}" x2="{X(hi_mb):.1f}" y1="{cy:.1f}" y2="{cy:.1f}"/>')
-            o.append(dot(X(mid), cy, 's1 ring', 6.5, f"RCV 0.7.7 installer: {lo_mb:.0f}–{hi_mb:.0f} MB, {f['note']}"))
+            o.append(dot(X(mid), cy, 's1 ring', 6.5, f"RCV 0.7.8 installer: {lo_mb:.0f}–{hi_mb:.0f} MB, {f['note']}"))
             lab = f'{lo_mb:.0f}–{hi_mb:.0f} MB, everything included' if hi_mb > lo_mb else f'{mid:.0f} MB, everything included'
             o.append(T(X(hi_mb) + 12, cy + 4, lab, 't1', 11.5))
             continue
@@ -162,7 +170,7 @@ def panel_size(o, x, y, w, installer):
 
 def panel_speed(o, x, y, w, rows, timing):
     panel_title(o, x, y, 'b', 'Time per RNA on a laptop CPU, no GPU',
-                f"RCV 0.7.7, 5 models from 40 trajectories, CASP16 targets. {timing.get('cpu_short', 'Laptop CPU')}.")
+                f"RCV 0.7.8, 5 models from 40 trajectories, CASP16 targets. {timing.get('cpu_short', 'Laptop CPU')}.")
     left, right, top, bottom = x + 56, x + w - 24, y + 62, y + 300
     pts = [(int(r['length']), float(r['rcv_wall_time_s']) / 60, r['target']) for r in rows]
     for t in timing.get('extra16', []):
@@ -196,7 +204,9 @@ def panel_speed(o, x, y, w, rows, timing):
         o.append(T(lx + 15, ly + 24, f'{timing.get("cores", 4)} cores, same settings' + (f' ({timing["version"]})' if timing.get('version') else ''), 't2', 11.5))
     notes = ['Hardware the others need (documentation):',
              'AlphaFold 3 — NVIDIA GPU, compute capability ≥ 8.0',
-             '(A100/H100 tested), ≥ 64 GB RAM; genetic search on CPU.']
+             '(A100/H100 tested), ≥ 64 GB RAM; genetic search on CPU.',
+             'Nucleo — NVIDIA GPU. Measured on this CPU (12 threads, one seed of',
+             '5 models): 3 min at 50 nt, 5 min at 100 nt, 8.5 min at 165 nt.']
     if timing.get('peak_memory_gb'):
         notes.insert(0, f'RCV peak memory: {timing["peak_memory_gb"]:.1f} GB (247 nt, all {timing.get("peak_workers", 16)} '
                         'workers together).')
@@ -219,7 +229,7 @@ def panel_states(o, x, y, w, ens):
         o.append(T(X(v), bottom + 16, f'{v:.1f}', 't3', 11, 'middle'))
     o.append(T((left + right) / 2, bottom + 34, 'Coverage of the experimental conformations (TM-score)', 't2', 11.5, 'middle'))
     lx, ly = x + 20, y + 62
-    for cls, shape, lab in [('s1 ring', 'circle', 'RCV 0.7.7'), ('s2 ring', 'diamond', 'AlphaFold 3'),
+    for cls, shape, lab in [('s1 ring', 'circle', 'RCV 0.7.8'), ('s2 ring', 'diamond', 'AlphaFold 3'),
                             ('oth ring', 'triangle', 'trRosettaRNA, Vfold, GuangzhouRNA (CASP16)')]:
         o.append(dot(lx + 6, ly - 4, cls, 5, shape=shape))
         o.append(T(lx + 16, ly, lab, 't2', 11.5))
@@ -241,7 +251,7 @@ def panel_states(o, x, y, w, ens):
             o.append(dot(X(m['304']['coverage']), cy, 's2 ring', 5.5, f"{r['target']} AlphaFold 3: coverage "
                          f"{m['304']['coverage']:.2f}, spread {m['304']['spread']:.2f}", 'diamond'))
         if 'rcv' in m:
-            o.append(dot(X(m['rcv']['coverage']), cy, 's1 ring', 6, f"{r['target']} RCV 0.7.7: coverage "
+            o.append(dot(X(m['rcv']['coverage']), cy, 's1 ring', 6, f"{r['target']} RCV 0.7.8: coverage "
                          f"{m['rcv']['coverage']:.2f}, spread {m['rcv']['spread']:.2f}"))
             o.append(T(X(m['rcv']['coverage']), cy - 11, f"{m['rcv']['coverage']:.2f}", 't2', 10.5, 'middle'))
 
@@ -284,9 +294,9 @@ def build(installer):
            't2', 12.5)]
     panel_size(o, 24, 100, 590, installer)
     panel_speed(o, 636, 100, 580, rows, timing)
-    panel_states(o, 24, 560, 590, ens)
-    panel_capabilities(o, 636, 560, 580)
-    o.append(T(24, H - 16, 'Sizes and requirements as documented by each tool (checked 7 Nov 2026); weight files measured on the '
+    panel_states(o, 24, 592, 590, ens)
+    panel_capabilities(o, 636, 592, 580)
+    o.append(T(24, H - 16, 'Sizes and requirements as documented by each tool (checked 7 Nov 2026; Nucleo 11 Dec 2026); weight files measured on the '
                'download servers. Accuracy on the 15 CASP16 targets: benchmark/casp16/results.', 't3', 10.5))
     o.append('</svg>')
     return '\n'.join(o) + '\n'

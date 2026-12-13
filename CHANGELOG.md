@@ -1,5 +1,246 @@
 # Changelog
 
+## Package 0.7.8 — 2026-12-13 — RCV · RNA Conformation Viewer (engine rnafold3d 2.7.0)
+
+RCV holds what a docking program is not given: several 3D conformations of one RNA with the secondary
+structure of each one annotated. 0.7.8 is built on the consequence — **an RNA is not one rigid body.** Its
+helices are rigid and are the part a prediction gets right; its loops, bulges, junction linkers and free
+ends move, are the part a prediction gets wrong, and are where an RNA-binding protein reads the bases. The
+new RNA–protein docking treats the two differently at every step, the reliability index now reports them
+apart, and both say which half of a model a number belongs to.
+
+### Added
+- **RNA–protein docking** (`rnafold3d.rnp`, *Tools ▸ RNA–protein docking…*, `rnafold3d rnpdock`,
+  experimental). A protein structure the user supplies is docked against the conformations RCV holds for
+  one RNA. The question it answers is the one an ensemble makes possible: *which shape of this RNA does the
+  protein bind, where, and what does that do to the RNA?*
+  - **The search** (`rnp/fftdock.py`): both molecules on a 1 Å grid, the correlation of the two grids
+    scoring every translation of one orientation in a single FFT pair (Katchalski-Katzir, as FTDock and
+    ZDOCK do it), 900 / 2,600 / 6,000 orientations for quick / standard / thorough. Two departures from the
+    standard recipe, both from the RNA: **the interior penalty is −15 inside a helix and −3.5 inside a loop
+    or a free end**, because a loop can swing out of the way and a helix cannot; and the RNA's Coulomb
+    potential is correlated with the protein's charges in the same transform, which keeps the protein's
+    positive face towards the backbone.
+  - **Refinement before ranking** (`rnp/dock.py`): a placement from a grid is 10–20° out, and at 15° out
+    the exact score of a *correct* pose is already a wall of overlap, so ranking the grid's output
+    atomistically throws the right answer away (measured: a correct pose 10° out scores +7 to +67 raw, and
+    −18 to −24 after refinement). Every start is refined first — a soft pass at a quarter of the overlap
+    penalty, then a hard one.
+  - **The loops move** (`rnp/flexloop.py`): the flexible nucleotides the protein touches are re-sampled in
+    torsion space (α, β, γ of a residue, ε of the one before it; ring torsions and sugar puckers untouched,
+    so bond lengths and angles stay exact) with the helices held fixed, and a loop with a helix on both
+    sides is closed again by cyclic coordinate descent, so the rest of the RNA does not move.
+  - **The score** (`rnp/score.py`): the shape and contact terms of the compound docking, plus the terms a
+    protein–RNA interface needs — explicit **salt bridges** to the phosphate, **stacking** of an aromatic
+    side chain or an arginine guanidinium on a base face, screened electrostatics, desolvation and metal
+    coordination. Weights are set, not fitted.
+  - **The knowledge-based contact potential** (`rnp/potential.py`, `data/rnp_contacts_v1.npz`,
+    `tools/build_rnp_potential.py`): log-odds of every (amino acid, nucleotide group) pair in six distance
+    shells, counted from **385 protein–RNA complexes of the PDB at 3.0 Å or better, one per 30 %-identity
+    protein family, with the benchmark's families excluded** (415,904 pairs). It reproduces what the
+    literature describes: Arg and Lys favourable against the phosphate at 4.5–7.5 Å, Phe and Tyr strongly
+    favourable against a base face and unfavourable against the phosphate, Asp and Glu unfavourable
+    throughout. A second table holds each residue's measured preference for helical or single-stranded RNA
+    (aromatics read unpaired bases; the basic residues grip the backbone wherever it is).
+  - **What is reported**, and always for the two halves apart: buried surface area, atom contacts, hydrogen
+    bonds, salt bridges, the single-stranded share of the interface, the score of the stem half and of the
+    loop half, how many starting points ended in each pose, the **footprint** (how often each nucleotide is
+    touched among the kept poses) and the **mapping score** (the F1 of that footprint against an expected
+    IUPAC motif or site). On U1A–U1 snRNA a blind run lands on the AUUGCAC loop with a mapping score of 0.88.
+  - **Which conformation binds**: every conformation with its docking score next to the rank the RNA-only
+    prediction gave it, and whether the protein prefers a shape other than the most likely free one.
+  - **Does the protein make the RNA more defined?** What the fold pays to keep the bound site
+    single-stranded (ViennaRNA, with and without that site forced open), how far the pinned nucleotides
+    move across the ensemble against how far the helices move, and what the reliability index says about
+    the part the protein covers.
+  - **Benchmark** (`benchmark/rnp/`, `docs/RNP_DOCKING.md`, `benchmark/rnp/results/README.md`): fifteen
+    complexes of splicing factors with the intron elements they read (U1A, U2B″, U1-70K, Nova-2,
+    Sex-lethal, U2AF65, HuD, SF1, PTBP1, SRSF1, SRSF2, hnRNP A1, hnRNP C, TDP-43, MBNL1), scored as the
+    field scores (fnat, interface RMSD, ligand RMSD, DockQ, CAPRI classes). Bound docking, search depth
+    *standard*: **acceptable or better at rank 1 for 11 of 15 targets, 10 of them *high* (DockQ ≥ 0.8), and
+    13 of 15 among the ten kept poses**; median 57 s per target on 8 cores. It fails on MBNL1 (five
+    nucleotides, no shape of its own) and U2AF65, and has the right answer at rank 3 and rank 5 for SF1 and
+    Nova-2.
+  - **What each half of the stem/loop treatment is worth**, measured by switching them off separately.
+    Nearly all of it is the **soft core in the search**: without it 11 → 7 targets acceptable at rank 1,
+    13 → 9 among the kept poses, and the median DockQ falls from 0.92 to 0.05. Four targets change class
+    with it, U1A on U1 snRNA stem-loop II most plainly (0.031 → 0.915): the protein has to press into the
+    loop it reads, and a search that forbids that puts it elsewhere. **Re-sampling the loops afterwards
+    adds one target** — 4PKD, the largest, 0.019 → 0.443 — and on its own, against a hard core, it changes
+    nothing, because a search that never touches a loop leaves nothing to refine. No target is worse with
+    either half.
+  - **With the RNA predicted from its sequence instead** (the case a user is in), all fifteen: **3 of 15
+    acceptable at rank 1, 4 of 15 among the kept poses**, and the reason is measured rather than guessed.
+    A *ceiling* is computed per target — what the best possible pose on that predicted RNA would score —
+    and its median is 0.55: a predicted RNA caps DockQ before any docking begins. Where the RNA comes out
+    within 0.3 Å the docking follows (U2B″ 0.945, U1-70K 0.487); single strands of 5–12 nucleotides come
+    out 2–8 Å from their bound shape, since a free single strand has no one bound shape until a protein
+    gives it one. **The footprint, however, lands on the experimental interface anyway: site F1 0.97
+    (median), 0.8 or better for 12 of 15**, which is the output to use on a predicted RNA. And the weak
+    step is named: given several models, the docking picked the one nearest the bound RNA in only 4 of 14
+    — for U1A it chose a 6.0 Å model over a 1.7 Å one in the same ensemble, and its own best kept pose
+    (DockQ 0.889) sits on that better model (`benchmark/rnp/results/README.md` §3).
+- **The reliability index, split into helices and loops** (*Details ▸ Reliability*, `/api/reliability`,
+  `src/rcv/reliability.py`). The confidence model of 0.7.6 reported one number for a whole RNA, which hides
+  what matters: measured on the held-out benchmark, **paired nucleotides reach a true lDDT of 0.56–0.63 and
+  unpaired ones 0.30–0.32** — the helices of an engine model are about twice as accurate as its loops. The
+  new section reports the index for the helices and for the loops and free ends separately, with a row per
+  region (stem, hairpin, internal loop, bulge, junction, exterior), how many nucleotides fall in each band,
+  and the weakest stretches with the element they belong to.
+- `tests/test_v078.py`: the protein reader and its typing, the stem/loop split, the contact table's signs,
+  the interface descriptors and their halves, the FFT (rotations are rotations; what the transform reports
+  is what the grids say point by point), the loop mover (a torsion keeps every bond length, the stems do
+  not move) and its closure, the mapping score and the footprint, a whole small run twice for the same
+  answer, the reliability report, and the tab bar.
+
+### Changed
+- **The reliability index is on the 0–100 scale the field reads as pLDDT**, and so is its colour scheme,
+  now in the four colours of the AlphaFold convention (dark blue, light blue, yellow, orange). It is the
+  same quantity from two sources — a structure from AlphaFold 3 carries its own per-nucleotide pLDDT, and
+  anything else is scored by the RCV confidence model, whose output is a predicted lDDT — so one number,
+  one scale and one legend now cover both. The band edges are those of whichever produced the number: 90 /
+  70 / 50 for an AlphaFold pLDDT, 80 / 65 / 50 for the RCV model, which are the edges it was checked at.
+  Before 0.7.8 the RCV values were shown as 0 to 1 with RCV's own colours.
+  - **No recalibration was applied, and that is a measurement**: on the held-out split the index is already
+    nearly unbiased for models (mean predicted 0.47 against a true 0.46), and a monotone calibration fitted
+    on the development split made it worse, not better (mean absolute error 0.117 → 0.121). It stays biased
+    in one place and the guide says so: an experimental structure scores about 86 rather than 100.
+
+### Fixed
+- **A tab name in the right panel was cut off when the tabs did not fit** (the bug visible in the
+  screenshot on the website's first page, where a plugin tab read "Dista…"). The bar no longer scrolls
+  sideways behind a fade-out: tabs that do not fit **wrap onto a second row**, so every name is readable at
+  any panel width, in any interface language and with any number of plugin tabs.
+
+### Prediction engine rnafold3d 2.7.0: large RNAs follow their template
+
+Nucleo, the deep-learning method of the Das lab that came first in the RNA category of CASP17, became public on
+9–10 December 2026. `docs/NUCLEO.md` is the full account: what Nucleo is on a computer without a GPU, a benchmark
+that is blind for both programs, four ways of carrying its knowledge over into RCV, each tried and measured,
+and what the comparison exposed in RCV itself. The parts that changed the engine:
+
+- **Fixed: models built on a template were thrown away when one loop could not be closed**
+  (`loops.joint_close`, `PredictConfig.closure_rescue`, on by default). The engine closes every loop exactly. A
+  template can place two helix ends where the loop between them only just reaches; the search then leaves that
+  loop open by a few tenths of an ångström, and the whole model was rejected. On the 21 RNAs of the Nucleo
+  evaluation set this cost 200 of 308 template trajectories, and two RNAs lost their template altogether
+  (9KGG, 9LEL). Now the rest of the chain gives way by the smallest motion that closes the loop (a
+  Gauss–Newton step over the torsions that move one end of the loop against the other, in the metric of atomic
+  displacement; 2 to 6 steps, a few seconds).
+- **Fixed: the end of a template trajectory undid the fit to the template** (`PredictConfig.template_loops`,
+  `'keep'` by default; `loops.relax_loop`, `loops.final_relief`, `loops.finish_closure`). The search ends with
+  the template's distance restraints met to 2–3 Å. The steps after it did not look at the template: a loop with
+  a close contact was grown again from the loop library (73% of the loops of seven or more nucleotides), and
+  the clash relief moved loops and chain ends by their clashes and torsions alone. In a large RNA this left the
+  model 10–30 Å away from its template, and the Cartesian refinement had to pull the atoms back by as much.
+  Now these steps count the template restraints. A model that keeps its shape also keeps overlaps the old
+  relief removed by moving things away: the Cartesian regularisation is therefore repeated up to three times
+  for it, and a trajectory whose model still fails validation is finished once more the old way from the same
+  state of the search.
+- **Fixed: two parts of a template could be joined only through helices that have none**
+  (`fold.FoldModel(known=)`, `PredictConfig.template_tree`, on by default). The engine builds the chain as a
+  tree of rigid helices and opens every multiloop at one linker, which is closed afterwards. It chose the
+  longest linker, whatever the template covers. In the 476-nucleotide GOLLD RNA 9LEL the linker it opened lies
+  inside the template, and the two halves of the template were left connected through four hairpins without a
+  template; the fit to the template bent these onto each other, and 27 of 28 template trajectories ended with
+  800 to 2,500 overlapping atoms. Now the helices a template places stay joined to each other directly and the
+  multiloop is opened next to a helix without a template. Where this opens the same linkers the tree is kept
+  exactly, so few predictions change: 19 of 648 library chains of 40–250 nt with a template and 6 of 23 of 251–450 nt
+  (`benchmark/template_tree.py scan`), three targets of the Nucleo evaluation set, one of CASP17, none of
+  CASP16. On the 19 library chains, old tree against new: first model 0.520 → 0.536 (95% interval of the
+  difference −0.001 to +0.038; 3 better, 1 worse by more than 0.02), best of five 0.598 → 0.601, template models
+  whose fit failed 15 of 79 → 8 of 81, run time −5%. Four longer library chains (264–393 nt): the same accuracy
+  where both trees give models (first model within 0.004), valid trajectories 26 → 31 of 64, and one chain that
+  had no valid model gets one. Nucleo evaluation set: 9LEL keeps 19 of 28 template trajectories instead of 1
+  (first model 0.69 → 0.68, five template models among the five instead of one), 9KGG 25 instead of 15
+  (0.62 → 0.59), 9G4J unchanged (0.77).
+- **A rescue for the first fit to a template** (`search.place_on_template`, `PredictConfig.template_placement`,
+  `'rescue'` by default). A template trajectory begins by fitting all torsions at once to the distances of the
+  template. For a 378-nucleotide rRNA of the template library that fit ended 15–36 Å (RMS) from them in every
+  trajectory, and no model came of it. When the fit ends more than 10 Å away, the helices are now placed one
+  after the other along the kinematic tree, each by the torsions of its own linker, and the fit is repeated:
+  1.8–5.0 Å. The first model of that chain goes from 0.30 to 0.45; ten of its eleven template trajectories are
+  still rejected later for overlaps (left for later). None of the 1,008 template trajectories of the three
+  blind sets comes near the limit (largest distance after the fit 8.0 Å), so their predictions are unchanged.
+- **Ranking of template models**: within a template, models that kept their shape come before those finished
+  the old way, and models whose loops closed by themselves before the rescued ones.
+- **Measured.** 16 library chains of 152–210 nt, each predicted from structures released before it: first model
+  0.648 → 0.724 (TM-score; 95% interval of the difference +0.027 to +0.136; 8 better, 1 worse), valid template
+  trajectories 91 → 159 of 176. Nucleo evaluation set, 21 RNAs: 0.394 → 0.471 (9KGG 0.18 → 0.59, 9LEL 0.12 →
+  0.68, 9NAM 0.46 → 0.63, 9E74 0.47 → 0.60 through the three fixes, and 9EBP 0.20 → 0.51 through its family,
+  below; the faults and the family step were worked out on these RNAs, so this is not a blind gain).
+  CASP16 (15 RNAs of 58–247 nt, for which none of the faults mattered): 0.501 → 0.504, best of five 0.530 → 0.530,
+  the six targets without a template identical, none of the nine with a template worse.
+  CASP17 (13 scorable targets): 0.565 → 0.568; the eight scored against a stand-in 0.776 → 0.779, the four
+  *Tetrahymena* ribozymes of 389–394 nt each 0.001–0.004 higher. 48 library chains of 40–140 nt: first model
+  0.607 → 0.608, best of five 0.624 → 0.629 (six better, none worse), valid template trajectories 488 → 527 of
+  528. Run time: +12% on the longer library chains, +17% on the shorter ones, +24% on the template targets of
+  the Nucleo set, −10% on CASP16 (38 minutes for the 15 targets, 42 before).
+- The fixes act on template trajectories only. A prediction for which no template is found, by the
+  built-in search or through the family (below), gives the files of 2.6.0, byte for byte;
+  `closure_rescue=False`, `template_loops='regrow'`, `template_tree=False`, `template_placement='off'` and
+  `family='off'` together give 2.6.0 for every prediction. Checked: the CASP17 target R2428, whose tree
+  changes, gives the five models of 0.7.7 atom for atom with the five switches off; and with the engine as it
+  comes, a target with built-in templates (CASP16 R1211) and one without any (R1209) give the files they gave
+  before the tree, the family step and the fit rescue existed.
+- **A 3D model of another program as a template** (`rnafold3d predict --template-model FILE`,
+  `PredictConfig.template_models`, `extmodel.py`; command line only). A Nucleo or AlphaFold 3 prediction, a
+  homology model or an earlier run enters the search as a library template does: base pairs, C4′–C4′ distance
+  restraints, starting torsions, atoms for the final fit, crossing pairs as restraints. The first conformation
+  then has the fold of the given model with RCV's exact bond geometry and validation, and the ensemble keeps the
+  alternatives of the other hypotheses. Given the first model that Nucleo makes on this laptop CPU, on 19 RNAs:
+  RCV's first model follows it (TM-score 0.985 between the two), scores what it scores against the experiment
+  (0.591; RCV by itself 0.441), and 80 of 80 models pass the all-atom validation (Nucleo's as written: 1 of 80;
+  after its own minimisation: 61).
+- **Templates of remote relatives through the RNA family** (`PredictConfig.family`,
+  `--family profiles | infernal | auto | off`). *On by default:* family profiles that come with RCV
+  (`profiles.py`; data file `rfam_profiles_v1.npz`, 0.21 MB, made by `tools/build_family_profiles.py` from the
+  seed alignments of Rfam 15.1, CC0, for the 172 families with a chain in the template library). They act only
+  where the built-in search finds no template, and only with a solved member that covers 60% of the sequence
+  (`family_profiles_below`, `family_profiles_min_coverage`); the step takes 0.1 s. Leave-one-out over 916
+  library chains: four of the 255 without a template get one and no other chain changes; in 3D the first model
+  of those four goes from 0.25 to 0.52 on average (TM-score: 0.29 → 0.61, 0.38 → 0.60, 0.19 → 0.52,
+  0.13 → 0.36). The yjdF riboswitch 9EBP of the Nucleo evaluation set: 0.20 → 0.51. The two limits come from
+  what the profiles did without them: beside a good template of the built-in search a 5S rRNA lost (template
+  value 0.92 → 0.82), and where the solved relative is one stem-loop of the RNA the first model got worse (a
+  viral cloverleaf 0.28 → 0.25; the CASP16 targets R1209 and R1296, 0.34 → 0.23 and 0.31 → 0.27).
+  *Options:* `infernal`, the covariance models of Rfam through Infernal (`family.py`; both installed by the
+  user), used when the built-in search found no template or a first template below 70% identity (leave-one-out:
+  12 chains better, none worse, eight of them without a template before; in 3D on the five targets of the
+  blind sets it acts on: 9K9G 0.15 → 0.43, 9EBP 0.51 → 0.56, 9KGG 0.59 → 0.61, CASP17 R2317 0.55 → 0.58,
+  9K9J unchanged; the Nucleo evaluation set as a whole 0.471 → 0.488); `auto`, both; `off`.
+- **Fixed: mmCIF files without label numbering could not be read** (`structure_io._mmcif_model`). OpenMM writes
+  `label_seq_id` as "." in every row and the residue numbers into `auth_seq_id`; RCV took such a file for a set
+  of ligands and found no RNA chain. Every model relaxed with OpenMM is written this way (all relaxed Nucleo
+  models, many relaxed AlphaFold 3 models). A file without any label number now takes its residue numbers from
+  the author column; files with label numbers are read as before.
+
+### Benchmarks and analyses added
+- **`benchmark/nucleo_eval/`**: the 21 single-chain RNA targets among the 32 public targets of Nucleo's
+  evaluation set (structures released after its training cutoff, so blind for both programs), scored exactly as
+  the Nucleo paper scores (US-align on C1′, checked against its scorer to 0.0001 on 80 models). RCV 0.7.8: mean
+  TM-score of the first model 0.471 (Nucleo, published: 0.600); 0.634 against 0.700 on the 12 RNAs for which
+  RCV finds a template, 0.253 against 0.466 on the other 9. All 80 RCV models of the 16 targets checked pass
+  RCV's all-atom validation; of Nucleo's, 1 as written and 61 after its own energy minimisation.
+- **A dated supplement of the template library for benchmarks** (`tools/build_template_library.py
+  --dated-supplement`, `Library.extend`, `RNAFOLD3D_TEMPLATE_SUPPLEMENT`; not shipped): the earlier structures
+  of molecules whose library chain was released after a benchmark's cutoff date. None on CASP16 and CASP17;
+  four targets of the Nucleo set get the template that existed before them. For the two GOLLD RNAs (9LEC,
+  9LEL) it is their only template; for the two raiA RNAs it changes nothing measurable (first model 0.60 and
+  0.78 without it, 0.60 and 0.77 with it).
+- `benchmark/pair_sources.py`, `benchmark/nucleo_eval/distance_maps.py`, `benchmark/nucleo_eval/validity.py`,
+  `benchmark/shape_descriptors.py`, `benchmark/junction_stacks.py`, `benchmark/family_profiles.py`,
+  `benchmark/rfam_bridge.py`, `benchmark/template_tree.py`: the measurements behind `docs/NUCLEO.md`.
+
+### Tested and not adopted (the numbers are in `docs/NUCLEO.md`)
+- Nucleo's predicted distance maps as restraints (what they know beyond the local structure comes from the
+  alignment: 11% of the long-range contacts from the sequence alone, 54% with it), its diffusion model as an
+  energy, a stronger compaction term (the more compact candidates are not the more accurate ones, rank
+  correlation −0.16), a rule that stacks helices which continue each other (60% stacked in experiments, 24–43%
+  in RCV's template-free models, but candidates with the experiment's stacks score −0.003 against those
+  without), the consensus structure of the family as a secondary-structure hypothesis (pair F1 0.56 → 0.75 on
+  nine targets; not wired into the engine).
+
 ## Package 0.7.7 — 2026-12-05 — RCV · RNA Conformation Viewer (engine rnafold3d 2.6.0)
 
 What CASP17 (results of 30 November 2026) showed about RNA structure prediction, and what RCV takes from it:

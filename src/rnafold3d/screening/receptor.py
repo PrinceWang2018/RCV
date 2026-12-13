@@ -186,6 +186,19 @@ class Receptor:
             raise ValueError('no receptor atoms found in the file')
         return cls(xyz, el, res, name, resname)
 
+    def with_coordinates(self, xyz):
+        """The same receptor with the atoms moved: the typing is kept, the base planes are recomputed.
+
+        Used by the RNA-protein docking, which moves loop residues against a bound protein and has to
+        rescore after every move; building a Receptor from scratch each time would be the cost of the
+        search (0.7.8).
+        """
+        new = object.__new__(Receptor)
+        new.__dict__.update(self.__dict__)
+        new.xyz = np.asarray(xyz, float)
+        new._planes()
+        return new
+
     def within(self, centre, radius):
         """Indices of the atoms within `radius` of a point: the receptor a pocket actually sees."""
         d = np.linalg.norm(self.xyz - np.asarray(centre, float), axis=1)
@@ -290,5 +303,7 @@ def read_complex(path_or_text, chain=None, min_atoms=6):
         res_index.append(seen.setdefault((rows[k]['chain'], rows[k]['num']), len(seen)))
     rec = Receptor(xyz[rec_atoms], [rows[k]['el'] for k in rec_atoms], res_index,
                    [rows[k]['name'] for k in rec_atoms], [rows[k]['res'] for k in rec_atoms])
+    # Preserve chain, residue number and insertion code for correspondence between separate PDB files.
+    rec.residue_keys = tuple(seen)
     ligands.sort(key=lambda m: -len(m))
     return rec, ligands
