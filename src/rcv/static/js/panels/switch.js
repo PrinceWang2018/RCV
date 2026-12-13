@@ -131,7 +131,7 @@ export class SwitchPanel {
           el('td', { class: 'num', text: pct(x.frac_a) }), el('td', { class: 'num', text: pct(x.p_a) }), el('td', { class: 'num', text: pct(x.p_b) })); tr.addEventListener('click', () => this.pick(x.pos, x.to)); return tr; })))
         : el('div', { class: 'desc', text: 'none' }));
     scanSec.append(list('Strongest shifts towards A', sc.towards_a), list('Strongest shifts towards B', sc.towards_b),
-      el('div', { class: 'row', style: { marginTop: '10px', gap: '8px', flexWrap: 'wrap' } },
+      el('div', { class: 'row wrap', style: { marginTop: '10px', gap: '8px' } },
         el('button', { class: 'btn small', onclick: () => this.colorBySensitivity() }, icon('layers'), 'Colour 3D by mutation sensitivity'),
         el('button', { class: 'btn small ghost', onclick: () => this.copyTable() }, icon('copy'), 'Copy scan as table'),
         el('button', { class: 'btn small ghost', title: 'Screen a compound library against these two conformations (its own window)', onclick: () => app.openScreening() }, icon('flask'), 'Compound screening…')),
@@ -243,7 +243,7 @@ export class SwitchPanel {
     const name = `${ens.sequence[pos]}${ens.residues[pos].num}${to}`;
     box.replaceChildren(el('div', { class: 'sw-card' },
       el('div', {}, el('b', { text: name }), ` · ΔΔG ${fmtSigned(v.ddg, 1)} kcal/mol · A share ${pct(sc.frac_a_wt)} → ${pct(v.frac_a)}`),
-      el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '6px' } },
+      el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '6px' } },
         el('button', { class: 'btn small primary', onclick: () => app.predictSequence(seq, `${slugName(ens.name)}_${name}`) , title: 'Open the start page with the mutant sequence, ready to predict' }, icon('flask'), 'Predict in 3D'),
         el('button', { class: 'btn small', onclick: () => { app.select([pos], 'set'); app.centerOnSelection(); } }, icon('target'), 'Show residue'),
         el('button', { class: 'btn small ghost', onclick: () => navigator.clipboard?.writeText(`>${name}\n${seq}\n`).then(() => toast('Mutant sequence copied (FASTA).', 'ok')) }, icon('copy'), 'Copy FASTA'))));

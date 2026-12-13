@@ -488,7 +488,7 @@ export function panelsDialog(app) {
       return el('label', { class: 'check pn-item' }, cb, el('b', { text: ens.shortId(k) }), el('span', { class: 'muted', text: `${v !== null ? fmt(v) : ''} · ${ens.conformations[k].dbn}` }));
     }));
   };
-  const quick = el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginBottom: '6px' } },
+  const quick = el('div', { class: 'row wrap', style: { gap: '6px', marginBottom: '6px' } },
     el('button', { class: 'btn small', onclick: () => { chosen = defaultPanelConfs(app, 6); renderList(); refresh(); } }, 'One per 2D state'),
     el('button', { class: 'btn small', onclick: () => { chosen = app.order.slice(0, 4); renderList(); refresh(); } }, 'First 4'),
     el('button', { class: 'btn small', onclick: () => { chosen = [app.state.prev ?? app.order[0], app.state.conf].filter((x, i, a) => a.indexOf(x) === i); renderList(); refresh(); } }, 'Previous + current'),

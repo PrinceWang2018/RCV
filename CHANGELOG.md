@@ -111,6 +111,13 @@ apart, and both say which half of a model a number belongs to.
   screenshot on the website's first page, where a plugin tab read "Dista…"). The bar no longer scrolls
   sideways behind a fade-out: tabs that do not fit **wrap onto a second row**, so every name is readable at
   any panel width, in any interface language and with any number of plugin tabs.
+- **Labels stood out of their buttons in the side panels** (visible in the screenshot of the Switch tab on
+  the website, where "Predict in 3D" ran over the button next to it). A row of buttons gave every button
+  the same share of the width, however long its label, and could not break although it was meant to.
+  These rows now **wrap, and a button is never narrower than its label**: fifteen labels in the Switch
+  tab, the Pathway tab and the *Probing data* section of the Details tab were affected ("Colour 3D by
+  mutation sensitivity" needed 222 px and had 103). In the mutation card *Copy FASTA* moves to a second
+  line. The GUI test now fails when any label is wider than its button.
 
 ### Prediction engine rnafold3d 2.7.0: large RNAs follow their template
 

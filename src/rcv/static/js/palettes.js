@@ -73,7 +73,7 @@ export function paletteDialog(app) {
       el('div', { class: 'flabel', text: 'Categorical colours (helices, structure elements, annotations, plots)' }), colorsRow,
       el('div', { class: 'flabel', style: { marginTop: '8px' }, text: 'Nucleotide colours' }), ntRow,
       el('div', { class: 'pal-check' }, fmtChk('normal', 'Normal vision'), fmtChk('deutan', 'Deuteranopia'), fmtChk('protan', 'Protanopia'), fmtChk('tritan', 'Tritanopia')),
-      el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '10px' } },
+      el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '10px' } },
         el('button', { class: 'btn small primary', onclick: () => { P.apply(p.id); render(); toast(`${p.name} is now used for all colour schemes.`, 'ok', 'Palette'); } }, icon('check'), 'Use this palette'),
         el('button', { class: 'btn small', onclick: () => { const c = { id: `user-${Date.now()}`, name: `${p.name} (copy)`, colors: [...p.colors], nucleotides: { ...(p.nucleotides || {}) } }; P.user.push(c); P.saveUser(); selId = c.id; render(); } }, icon('copy'), 'Duplicate to edit'),
         userPal ? el('button', { class: 'btn small ghost', onclick: () => { P.user = P.user.filter(x => x !== p); P.saveUser(); if (P.activeId === p.id) P.apply('rcv'); selId = P.activeId; render(); } }, icon('trash'), 'Delete') : null,

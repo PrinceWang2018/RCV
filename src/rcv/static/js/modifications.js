@@ -211,7 +211,7 @@ export async function modificationsDialog(app, { text, onApply }) {
       el('div', { class: 'mod-grid' },
         el('div', { class: 'mod-left' }, map, selInfo, quick, presets),
         el('div', { class: 'mod-right' }, search, list, detail,
-          el('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, applyBtn, removeBtn), psLabel)),
+          el('div', { class: 'row wrap', style: { gap: '8px' } }, applyBtn, removeBtn), psLabel)),
       el('div', { class: 'section-title', text: 'In this sequence' }), table,
       el('div', { class: 'section-title', text: 'Written in the sequence as' }), preview),
     actions: [{ label: 'Cancel', close: true },

@@ -380,7 +380,7 @@ export class PathwayPanel {
         const m = r.motion.modules[r.coupling.module];
         return el('div', {}, el('b', { text: 'Rate-limiting coordinated motion: ' }), `module M${m.id + 1} (${m.size} nt, ${rangesText(ens, m.residues)}) turns ${fmt(m.rotation, 0)}° and shifts ${fmt(m.translation, 1)} Å relative to M1; it carries ${r.coupling.unit_residues.length} nucleotide${r.coupling.unit_residues.length === 1 ? '' : 's'} of the cooperative unit.`);
       })() : null),
-      el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '8px' } },
+      el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '8px' } },
         el('button', { class: 'btn small', onclick: () => { app.select([...new Set(b.unit.flat())], 'set'); app.centerOnSelection?.(); } }, icon('target'), 'Select the unit'),
         el('button', { class: 'btn small', onclick: () => this.colorBy('role') }, icon('layers'), 'Colour by mechanism'),
         el('button', { class: 'btn small ghost', onclick: () => this.colorBy('order') }, 'Colour by event order')));
@@ -413,7 +413,7 @@ export class PathwayPanel {
     sec.append(el('table', { class: 'table' }, el('thead', {}, el('tr', {}, el('th', { text: '' }), el('th', { text: 'Residues' }), el('th', { class: 'num', text: 'nt' }),
       el('th', { class: 'num', text: 'Turn' }), el('th', { class: 'num', text: 'Shift' }), el('th', { class: 'num', text: 'When', title: 'Time window of the base-pair events of the module along the route (0 = A, 1 = B)' }))), tb),
       el('div', { class: 'desc', text: mo.modules.length === 1 ? `1 module moves as a rigid body. Hinges (largest backbone change): ${hinges || '–'}.` : `${mo.modules.length} modules move as rigid bodies (turn and shift relative to M1, the largest). Hinges (largest backbone change): ${hinges || '–'}.` }),
-      el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '6px' } },
+      el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '6px' } },
         el('button', { class: 'btn small primary', onclick: () => this.play(true) }, icon('play'), 'Play the mechanism'),
         el('button', { class: 'btn small', onclick: () => this.play(false) }, 'Rigid-module morph'),
         el('button', { class: 'btn small ghost', onclick: () => this.colorBy('modules') }, icon('layers'), 'Colour by module'),
@@ -442,7 +442,7 @@ export class PathwayPanel {
           el('td', { class: 'num', text: `×${rateFactor(x.ddg_ts, r.kT)}` })); tr.addEventListener('click', () => { app.select([x.pos], 'set'); }); return tr; })))
         : el('div', { class: 'desc', text: 'none' }));
     sec.append(list('Speed up switching', sc.faster), list('Slow down switching', sc.slower),
-      el('div', { class: 'row', style: { marginTop: '10px', gap: '8px', flexWrap: 'wrap' } },
+      el('div', { class: 'row wrap', style: { marginTop: '10px', gap: '8px' } },
         el('button', { class: 'btn small', onclick: () => this.colorBy('kinetic') }, icon('layers'), 'Colour 3D by kinetic sensitivity'),
         el('button', { class: 'btn small ghost', onclick: () => this.copyScan() }, icon('copy'), 'Copy scan as table')),
       el('div', { class: 'desc', text: 'Route kept and its energies re-evaluated for each mutant; a mutation that makes a pair non-canonical removes it. Rate = factor on the A → B rate (exp(−ΔΔG‡/RT)).' }));

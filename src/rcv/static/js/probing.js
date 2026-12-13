@@ -154,12 +154,12 @@ export class Probing {
         rw ? el('dd', { text: `χ²/n ${fmt(rw.chi2_prior, 2)} → ${fmt(rw.chi2, 2)} · effective conformations ${fmt(rw.n_eff_conformations, 1)} of ${ens.n} · weight of ${ens.shortId(k)} ${fmt(100 * rw.weights[k], 1)} %` }) : null));
       if (rw) {
         const th = el('input', { class: 'input', type: 'number', min: 0.1, step: 'any', value: rw.theta, style: { width: '90px' }, 'aria-label': 'theta' });
-        box.append(el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '6px', alignItems: 'center' } },
+        box.append(el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '6px', alignItems: 'center' } },
           el('span', { class: 'muted', text: 'θ (how far the data may move the weights; smaller = more):' }), th,
           el('button', { class: 'btn small ghost', onclick: () => this.refit(+th.value || null) }, 'Refit')));
       }
     }
-    box.append(el('div', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', marginTop: '8px' } },
+    box.append(el('div', { class: 'row wrap', style: { gap: '6px', marginTop: '8px' } },
       el('button', { class: 'btn small', onclick: () => app.setColorScheme('reactivity') }, icon('palette'), 'Colour by reactivity'),
       fit ? el('button', { class: 'btn small', onclick: () => app.setMetric('probe_auc') }, icon('chart'), 'Plot agreement') : null,
       fit?.reweighting ? el('button', { class: 'btn small', onclick: () => app.setMetric('probe_weight') }, icon('chart'), 'Plot data weights') : null,
