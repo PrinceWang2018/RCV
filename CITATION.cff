@@ -9,6 +9,10 @@ version: 0.7.9
 date-released: 2026-12-19
 doi: 10.5281/zenodo.24163503
 url: "https://doi.org/10.5281/zenodo.24163503"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25411125"
+    description: "Archived software release RCV 0.7.9"
 repository-code: "https://github.com/PrinceWang2018/RCV"
 license: GPL-3.0-only
 keywords:

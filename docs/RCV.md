@@ -16,6 +16,9 @@ only when you ask for it). RCV does not check for updates and never downloads or
 Version 0.7.9 (engine 2.7.1). Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
 software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
+When reporting results from RCV 0.7.9, cite the [archived release on Zenodo](https://doi.org/10.5281/zenodo.25411125).
+The [citation page](https://www.rnaconfviewer.com/about#cite) provides BibTeX and RIS files.
+
 ![Viewer: TAR ensemble with the sequence bar, the 2D window and the Switch tab](images/rcv_viewer.png)
 
 ---

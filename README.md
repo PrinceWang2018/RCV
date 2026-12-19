@@ -363,26 +363,30 @@ python tools/viewer_smoketest.py                          # 83 GUI scenarios in 
 
 ## How to cite
 
-If you use RCV in your work, please cite it through its Zenodo DOI
-([10.5281/zenodo.24163503](https://doi.org/10.5281/zenodo.24163503), which always resolves to the latest release):
+For work done with **RCV 0.7.9**, cite the archived version on [Zenodo](https://zenodo.org/records/25411125).
 
 ```text
-Wang Z. RCV: RNA Conformation Viewer (2026). Zenodo. https://doi.org/10.5281/zenodo.24163503
+Wang Z. RCV: RNA Conformation Viewer, version 0.7.9 (2026). Zenodo. https://doi.org/10.5281/zenodo.25411125
 ```
 
 ```bibtex
 @software{wang_rcv_2026,
   author    = {Wang, Zixiang},
   title     = {{RCV: RNA Conformation Viewer}},
+  version   = {0.7.9},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24163503},
-  url       = {https://doi.org/10.5281/zenodo.24163503}
+  doi       = {10.5281/zenodo.25411125},
+  url       = {https://zenodo.org/records/25411125}
 }
 ```
 
-GitHub's *Cite this repository* button (from [CITATION.cff](CITATION.cff)) gives the same reference in APA and
-BibTeX. Please also cite ViennaRNA when you use predictions from sequence: Lorenz R. et al. ViennaRNA Package 2.0.
+Download the citation as [BibTeX](https://www.rnaconfviewer.com/cite/RCV.bib) or
+[RIS](https://www.rnaconfviewer.com/cite/RCV.ris). For another release, select the version you used
+under *Versions* on [Zenodo](https://doi.org/10.5281/zenodo.24163503). The project DOI in
+[CITATION.cff](CITATION.cff) covers all versions.
+
+For predictions from sequence, also cite Lorenz R. et al. ViennaRNA Package 2.0.
 *Algorithms for Molecular Biology* 6, 26 (2011).
 
 ## Layout

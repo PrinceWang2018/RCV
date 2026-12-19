@@ -4,6 +4,8 @@
 
 RCV 0.7.9 connects RNA prediction, structural comparison, experimental checks and reproducible reporting.
 
+Released 19 December 2026 · [Zenodo DOI 10.5281/zenodo.25411125](https://doi.org/10.5281/zenodo.25411125) · [Installers and checksums](https://github.com/PrinceWang2018/RNAconfViewer_website/releases/tag/v0.7.9)
+
 ## What changed
 
 | Requirement | Where to use it | Result |
