@@ -21,15 +21,46 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+    branches: ['rebuild/v*']  # retry a failed release from its unchanged tag using newer CI
 
 permissions:
   contents: read
 
 jobs:
+  source:
+    runs-on: ubuntu-latest
+    if: github.event.deleted != true
+    outputs:
+      revision: ${{ steps.resolve.outputs.revision }}
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - id: resolve
+        run: |
+          revision=$GITHUB_SHA
+          tag=
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag=$GITHUB_REF_NAME
+          elif [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/rebuild/v* ]]; then
+            tag=${GITHUB_REF_NAME#rebuild/}
+            [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            # Pin every build to the tagged commit. Only the workflow comes from the retry branch.
+            revision="refs/tags/$tag"
+            # A retry must never overwrite published files.
+            for repo in "$GITHUB_REPOSITORY" PrinceWang2018/RNAconfViewer_website; do
+              status=$(curl -sS -o /dev/null -w '%{http_code}' "$GITHUB_API_URL/repos/$repo/releases/tags/$tag")
+              [[ "$status" == 404 ]] || { echo "Cannot retry $repo $tag (HTTP $status)"; exit 1; }
+            done
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   tests:
+    needs: source
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.source.outputs.revision }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,6 +70,7 @@ jobs:
           PYTHONPATH: src
 
   build:
+    needs: source
     strategy:
       fail-fast: false
       matrix:
@@ -52,6 +84,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.source.outputs.revision }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -98,10 +132,13 @@ jobs:
           if-no-files-found: error
 
   linux:
+    needs: source
     runs-on: ubuntu-latest
     container: python:3.12-bullseye
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.source.outputs.revision }}
       - name: rpmbuild
         # Debian 11 is past its end of life and its security archive no longer has every file it lists; a
         # packaging tool does not need it, so rpm comes from the main archive.
@@ -122,7 +159,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['ubuntu:20.04', 'ubuntu:24.04', 'debian:12', 'fedora:latest', 'almalinux:9', 'opensuse/leap:15.6']
+        image: ['ubuntu:20.04', 'ubuntu:24.04', 'debian:12', 'fedora:latest', 'almalinux:9', 'opensuse/leap:16.0']
     runs-on: ubuntu-latest
     container: ${{ matrix.image }}
     steps:
@@ -135,7 +172,17 @@ jobs:
           if command -v apt-get >/dev/null; then
             apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y ./pkgs/*.deb
           elif command -v zypper >/dev/null; then
-            zypper --non-interactive install --allow-unsigned-rpm ./pkgs/*.rpm
+            # A failed mirror refresh (106) must not mask an installation failure.
+            for attempt in 1 2 3; do
+              if zypper --non-interactive refresh; then break; else rc=$?; fi
+              if [ "$rc" -ne 106 ] || [ "$attempt" -eq 3 ]; then
+                zypper repos --uri || true
+                exit "$rc"
+              fi
+              sleep "$((attempt * 10))"
+            done
+            zypper --non-interactive --no-refresh install --allow-unsigned-rpm ./pkgs/*.rpm
+            rpm -q rcv
           else
             dnf install -y ./pkgs/*.rpm
           fi
@@ -149,13 +196,13 @@ jobs:
       - name: Uninstall
         run: |
           if command -v apt-get >/dev/null; then apt-get remove -y rcv
-          elif command -v zypper >/dev/null; then zypper --non-interactive remove rcv
+          elif command -v zypper >/dev/null; then zypper --non-interactive --no-refresh remove rcv
           else dnf remove -y rcv; fi
           test ! -e /opt/rcv && test ! -e /usr/bin/rcv
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build, linux, linux-install-test]
+    if: needs.source.outputs.tag != ''
+    needs: [source, tests, build, linux, linux-install-test]
     runs-on: ubuntu-latest
     env:
       TOKEN: ${{ secrets.WEBSITE_RELEASE_TOKEN }}
@@ -177,25 +224,25 @@ jobs:
         with:
           repository: PrinceWang2018/RNAconfViewer_website
           token: ${{ env.TOKEN }}
-          tag_name: ${{ github.ref_name }}
-          name: RCV ${{ github.ref_name }}
+          tag_name: ${{ needs.source.outputs.tag }}
+          name: RCV ${{ needs.source.outputs.tag }}
           files: installers/*
 
   source-release:
     # The release of this repository that Zenodo archives (citation DOI). Runs after the installers are built
     # and tested, so a version that fails to build gets no DOI.
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [release]
+    if: needs.source.outputs.tag != ''
+    needs: [source, release]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: RCV ${{ github.ref_name }}
+          tag_name: ${{ needs.source.outputs.tag }}
+          name: RCV ${{ needs.source.outputs.tag }}
           body: |
-            RCV (RNA Conformation Viewer) ${{ github.ref_name }}, source code.
+            RCV (RNA Conformation Viewer) ${{ needs.source.outputs.tag }}, source code.
 
             Installers for Windows, macOS and Linux, release notes and checksums: https://www.rnaconfviewer.com/download
             Changelog: https://github.com/PrinceWang2018/RCV/blob/master/CHANGELOG.md

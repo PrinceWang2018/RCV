@@ -123,10 +123,16 @@ browser, and quits when that window is closed.
 `.github/workflows/installers.yml` builds the Windows installer, the macOS disk images for Apple Silicon
 (`macos-15` runner) and Intel (`macos-15-intel`; GitHub keeps Intel Macs until autumn 2027) and the Linux
 packages (Debian 11 container; then installed, run and removed on Ubuntu 20.04 and 24.04, Debian 12, Fedora,
-AlmaLinux 9 and openSUSE Leap 15.6) on GitHub's machines. *Actions ▸ Build installers ▸ Run workflow* puts the installers on the run page as downloads; pushing
+AlmaLinux 9 and openSUSE Leap 16.0) on GitHub's machines. *Actions ▸ Build installers ▸ Run workflow* puts the installers on the run page as downloads; pushing
 a version tag (`git tag v0.7.1 && git push origin v0.7.1`) also attaches them to the release of the website
 repository when the secret `WEBSITE_RELEASE_TOKEN` (fine-grained token, *Contents: read and write* on
 `PrinceWang2018/RNAconfViewer_website`) is set.
+
+If a release failed before either repository published it, push the corrected workflow to a
+branch named for the existing tag, for example `git push origin HEAD:refs/heads/rebuild/v0.7.9`.
+The workflow builds and tests the tagged source with the updated CI configuration. It checks
+both release pages before starting and leaves the tag in place. For a transient failure of the
+same workflow, use the GitHub Actions rerun button instead.
 
 ## Where the installers are published
 
