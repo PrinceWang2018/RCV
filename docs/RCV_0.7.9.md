@@ -2,7 +2,7 @@
 
 **An integrated platform for end-to-end RNA conformational switching analysis**
 
-This source update connects RNA prediction, structural comparison, experimental checks and reproducible reporting. The website keeps the published 0.7.8 installers and their original benchmark and citation records until 0.7.9 binaries are available.
+RCV 0.7.9 connects RNA prediction, structural comparison, experimental checks and reproducible reporting.
 
 ## What changed
 
@@ -35,7 +35,7 @@ Model-specific 2D energies describe nested base pairs. MFE and ensemble free ene
 
 ## Acceptance checklist
 
-The desktop downloads still provide 0.7.8. The website tutorial in the companion RNAconfViewer_website repository marks features in the source preview separately. The following checks cover the requested workflows and distinguish the available measurements from stronger claims.
+The following checks cover the requested workflows and distinguish the available measurements from stronger claims.
 
 | Request | How to verify it | Scope |
 | --- | --- | --- |

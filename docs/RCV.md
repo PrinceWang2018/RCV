@@ -13,7 +13,7 @@ data**, and read a per-nucleotide **confidence** from a small optional neural ne
 cores, the 3D view uses your GPU; no data leave the machine (except *Fetch from the PDB*, which downloads an entry
 only when you ask for it). RCV does not check for updates and never downloads or installs programs.
 
-Version 0.7.9 (source preview, engine 2.7.1). Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
+Version 0.7.9 (engine 2.7.1). Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
 software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
 ![Viewer: TAR ensemble with the sequence bar, the 2D window and the Switch tab](images/rcv_viewer.png)

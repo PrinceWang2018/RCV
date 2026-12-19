@@ -6,6 +6,7 @@ authors:
   - family-names: Wang
     given-names: Zixiang
 version: 0.7.9
+date-released: 2026-12-19
 doi: 10.5281/zenodo.24163503
 url: "https://doi.org/10.5281/zenodo.24163503"
 repository-code: "https://github.com/PrinceWang2018/RCV"

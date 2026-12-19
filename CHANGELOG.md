@@ -1,6 +1,6 @@
 # Changelog
 
-## Package 0.7.9 — Unreleased — RCV · RNA Conformation Viewer (engine rnafold3d 2.7.1)
+## Package 0.7.9 — 2026-12-19 — RCV · RNA Conformation Viewer (engine rnafold3d 2.7.1)
 
 ### Added
 - **Compare conformations and quality** aligns models by nucleotide position. Inspect them side by side,
