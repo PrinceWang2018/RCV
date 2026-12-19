@@ -130,8 +130,9 @@ repository when the secret `WEBSITE_RELEASE_TOKEN` (fine-grained token, *Content
 
 If a release failed before either repository published it, push the corrected workflow to a
 branch named for the existing tag, for example `git push origin HEAD:refs/heads/rebuild/v0.7.9`.
-The workflow builds and tests the tagged source with the updated CI configuration. It checks
-both release pages before starting and leaves the tag in place. For a transient failure of the
+The workflow builds and tests the tagged source with the updated CI configuration. It leaves the
+tag in place and uses each repository’s release credentials to check for existing releases
+before publishing. For a transient failure of the
 same workflow, use the GitHub Actions rerun button instead.
 
 ## Where the installers are published

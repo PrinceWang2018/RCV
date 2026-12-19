@@ -45,11 +45,6 @@ jobs:
             [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
             # Pin every build to the tagged commit. Only the workflow comes from the retry branch.
             revision="refs/tags/$tag"
-            # A retry must never overwrite published files.
-            for repo in "$GITHUB_REPOSITORY" PrinceWang2018/RNAconfViewer_website; do
-              status=$(curl -sS -o /dev/null -w '%{http_code}' "$GITHUB_API_URL/repos/$repo/releases/tags/$tag")
-              [[ "$status" == 404 ]] || { echo "Cannot retry $repo $tag (HTTP $status)"; exit 1; }
-            done
           fi
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -218,6 +213,33 @@ jobs:
         run: |
           sha256sum RCV-* > SHA256SUMS.txt
           cat SHA256SUMS.txt
+      # Check only at publication time. The source job needs no API access or secrets.
+      - name: Protect existing releases on retry
+        if: startsWith(github.ref, 'refs/heads/rebuild/')
+        env:
+          SOURCE_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.source.outputs.tag }}
+        run: |
+          set -eu
+          check_unpublished() {
+            local repo="$1" token="$2" status
+            if [[ -z "$token" ]]; then
+              echo "::error::Missing release credentials for $repo"
+              exit 1
+            fi
+            status=$(curl --silent --show-error --retry 3 --output "$RUNNER_TEMP/release.json" --write-out '%{http_code}' \
+              -H "Authorization: Bearer $token" -H 'Accept: application/vnd.github+json' \
+              "$GITHUB_API_URL/repos/$repo/releases/tags/$TAG")
+            case "$status" in
+              404) return 0 ;;
+              200) echo "::error::$repo already published $TAG. Leaving its files intact." ;;
+              *) echo "::error::Unable to check $repo $TAG (HTTP $status)"
+                 jq -r '.message // empty' "$RUNNER_TEMP/release.json" || true ;;
+            esac
+            exit 1
+          }
+          check_unpublished "$GITHUB_REPOSITORY" "$SOURCE_TOKEN"
+          check_unpublished PrinceWang2018/RNAconfViewer_website "$TOKEN"
       - name: Attach to the website release
         if: env.TOKEN != ''
         uses: softprops/action-gh-release@v2
