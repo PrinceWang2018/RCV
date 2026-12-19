@@ -12,6 +12,20 @@ const [docPath, outDir] = process.argv.slice(2);
 let failures = 0;
 const ok = (cond, msg) => { if (!cond) { failures++; console.error('FAIL', msg); } else console.log('ok', msg); };
 
+const { parseRegion, comparisonCSV } = await imp('comparison.js');
+ok(parseRegion('3-5, 2, 4', 5).join(',') === '2,3,4,5', 'comparison selection is sorted, unique and one-based');
+for (const text of ['0', '6', '1.5', '2-1', 'bad']) {
+  let refused = false;
+  try { parseRegion(text, 5); } catch { refused = true; }
+  ok(refused, 'reject invalid region ' + text);
+}
+const csv = comparisonCSV({ reference: { model: 2 }, models: [{ model: 1, structure_quality: {
+  global_rmsd_A: 0, local_rmsd_A: null, gained: [], lost: [], h_bond_candidates: [] },
+  experimental_consistency: { DMS_AUC: 0.75 } }] });
+const [header, row] = csv.trim().split(/\r?\n/).map(s => s.split(','));
+ok(row.length === header.length && row[2] === '0' && row[3] === '' && row[header.indexOf('DMS_AUC')] === '0.75',
+  'CSV preserves zero and distinguishes unavailable results');
+
 const { Ensemble, kabsch, applyTransform, toPDB } = await imp('ensemble.js');
 const { residueColors, legend, SCHEMES } = await imp('colors.js');
 const { encodeTIFF, pngWithDpi, ZipWriter, PDFDoc, crc32, toWinAnsi } = await imp('export/encoders.js');

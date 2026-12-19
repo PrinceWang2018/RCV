@@ -13,7 +13,7 @@ data**, and read a per-nucleotide **confidence** from a small optional neural ne
 cores, the 3D view uses your GPU; no data leave the machine (except *Fetch from the PDB*, which downloads an entry
 only when you ask for it). RCV does not check for updates and never downloads or installs programs.
 
-Version 0.7.8, 2026-12-13. Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
+Version 0.7.9 (source preview, engine 2.7.1). Earlier names: RNAconfSwitch (0.4), RNAconformer Viewer (0.3). Free and open-source
 software (GPL-3.0). **Author:** Zixiang Wang (princewang2018@gmail.com).
 
 ![Viewer: TAR ensemble with the sequence bar, the 2D window and the Switch tab](images/rcv_viewer.png)
@@ -160,6 +160,16 @@ runs).
 
 ## 3. Prediction progress and batch results
 
+Choose **Run in background** to use the viewer or start another prediction. Open **Jobs** on the start
+page or **File ▸ Jobs** to check progress, cancel a job, save its log or open a result. Keep RCV open
+while jobs run. After restarting RCV, use **Project library** to reopen saved results.
+
+**Predict WT and variant** accepts a wild type and substitutions such as `G3C+A6U`, or a complete
+variant of the same length. Use brackets for modified nucleotides. With two FASTA records on the start
+page, RCV fills the wild type from the first and the variant from the second. Check both sequences before
+choosing **Predict both**. RCV runs them in order with the same settings. In **Jobs**, choose
+**Compare WT and variant**. The batch folder contains both projects and a report against WT model 1.
+
 A prediction shows its stages (secondary structures → 3D sampling → validation and selection → opening the
 viewer) with live details, a progress bar with the time left, and plain-language **notes** (ViennaRNA
 hypotheses and energies, cores used, rejected trajectories and why, conformations kept). The notes follow the
@@ -298,7 +308,9 @@ separately and assembles them. `--fragments off` switches the loop fragments off
 **Your own data in the prediction** *(0.7.4, Advanced settings)*. *Probing data*: a file with SHAPE or DMS
 reactivities (one value per nucleotide, or "position value" lines; negative or `NA` = no data) guides the 2D
 structures as pseudo-energies (Deigan et al. 2009), so the 3D models start from structures that agree with
-the experiment. *Alignment of homologs*: aligned sequences that include yours (FASTA with gaps, Stockholm or
+the experiment. Choose the reagent before prediction. DMS uses A and C only. RCV carries the profile
+into the viewer. Agreement with a profile that guided the prediction can reflect that input.
+*Alignment of homologs*: aligned sequences that include yours (FASTA with gaps, Stockholm or
 Clustal); the consensus structure supported by covariation (RNAalifold) becomes the first 2D structure. Both are
 ignored when you give a dot-bracket yourself. Command line: `rnafold3d predict --shape FILE --alignment FILE`.
 
@@ -350,15 +362,10 @@ notation works in FASTA files, in batches and on the command line (`rnafold3d pr
 
 * *Measured*: m6A, pseudouridine (Ψ, and m1Ψ), inosine (pairs with C and U, weaker than G), dihydrouridine,
   purine and 7-deaza-A use the nearest-neighbour parameters shipped with ViennaRNA 2.7.
-* *Estimated*: the others that keep or change pairing use the Turner stacks of a reference pair with a
-  correction per stack from the literature — e.g. **8-oxo-G** pairs with C (weaker) and, in its *syn* form,
-  with **A** (the G·A mismatch that makes it mutagenic). The pair with A is the strongest pair of 8-oxo-G in
-  the model: it has the energies of a U–A pair, the lesion is read as U (a model choice). The pair with C is
-  fitted to the duplex melting temperatures of Choi et al. (*Nucleic Acids Res.* 2017, 45:2099): +1.5 kcal/mol
-  per stack, so one lesion lowers the stability of a helix by about 3 kcal/mol (the melting temperature of a
-  12-mer by 10 °C). In that duplex the pair with A melted 2 °C below the pair with C; the model deliberately
-  ranks them the other way round. The wobble pair with U is weakened like the pair with C (assumed, no
-  measurement) and is the weakest of the three; m2,2G pairs with U and A but not C; 2-thio-U
+* *Calculated*: **8-oxo-G** uses stacking and terminal parameters for C, U and A from the bundled
+  `rna_mod_8oxoG_parameters.json` table. These values are estimates derived from duplex data.
+* *Estimated*: other modifications that keep or change pairing use Turner stacks of a reference pair
+  with a correction per stack. For example, m2,2G pairs with U and A but not C; 2-thio-U
   stabilises U–A and weakens U·G; 2′-O-methyl, 2′-F and LNA stabilise the pairs they are in.
 * *Blocks pairing*: modifications on the Watson-Crick edge (m1A, m1G, m3C, m3U, m1I, t6A, yW …) are kept
   unpaired in every 2D structure; a known 2D (dot-bracket) that pairs them is corrected, with a warning.
@@ -554,6 +561,24 @@ menu bar, with large residue labels, title and legend. The keys keep working (ar
 conformations, `R`, `L`, `S` …); `Esc` or `F5` leaves it, and moving the mouse shows an *Exit presentation* button. The layout is remembered between
 sessions.
 
+### 4.4 Compare conformations and quality
+
+Select residues of interest, then open **Conformation ▸ Compare conformations and quality**. Choose a
+reference model in A and a second model in B. B can be another open RNA of equal length. Verify that
+the sequences correspond position by position. Region numbers start at 1, regardless of file numbering.
+Enter a range such as `2-8,13-17` and choose **Apply**. Drag to rotate both traces. The morph interpolates
+between aligned coordinates and has no physical time scale.
+
+Global RMSD fits all matching C4′ atoms. Local RMSD refits the region separately. Each fit requires at
+least three matches. A low local RMSD with a large centroid shift suggests the region moved as a unit.
+Choose a displacement to inspect that position in A. Pair F1 measures agreement with A, which may itself
+be a prediction. The C3′ TM-score estimate uses fixed correspondence.
+
+**Export ▸ Structure quality report** opens the same comparison. Save JSON for per-position results or
+CSV for the model table. The report separates structural agreement, prediction confidence on a 0–100
+scale and agreement with loaded experiments. Saving a viewer project includes a `quality.json` report
+for that ensemble, using the current model and selection.
+
 ## 5. The 2D structure window
 
 A small window in a corner of the 3D view (`D`, View ▸ 2D structure window) draws the secondary structure of the
@@ -562,7 +587,8 @@ otherwise), 5′/3′ ends at the bottom, tall hairpins turned sideways — with
 
 * nucleotides **coloured exactly like the 3D structure** (any scheme, custom colours included);
 * **linked highlighting**: hover a nucleotide in 2D to highlight it in 3D and in the sequence bar, and the other
-  way round; click selects (Shift adds), double-click centres the 3D view on it;
+  way round. Hover text distinguishes Watson–Crick and G–U wobble pairs. Click to select (Shift adds),
+  or double-click to select and zoom to the nucleotide and its partner in 3D.
 * **switching in step with 3D**: when the conformation changes, the drawing morphs to the new structure as the
   3D model morphs; pairs that break fade out during the first half, new pairs fade in during the second half,
   and new pairs (versus the previous conformation) stay orange; pseudoknotted pairs are purple arcs;
@@ -587,6 +613,9 @@ the dragged residue 2.3–3.2 Å from the cursor (screen plane) versus about 6 �
 For RNA switches the question is often *which state dominates, and what would change that?* The Switch tab
 answers it at the secondary-structure level with ViennaRNA (Turner 2004 energies):
 
+* **2D free-energy landscape** appears for two or more states. The axes show base-pair distance and
+  energy relative to the lowest displayed state. A larger point means a greater share among the displayed
+  states. Select a point to view a model. A plot using probing data is labelled as data-informed.
 * **2D states** — the distinct secondary structures of the ensemble's conformations (the engine's hypothesis,
   or the canonical nested pairs annotated in 3D), each with its free energy, its probability in the full
   ViennaRNA ensemble, its **share of the population among these states** (Boltzmann) and the number of models
@@ -1235,7 +1264,7 @@ simulating it).
 ## 15. Keyboard and mouse
 
 Tools: `V` select · `G` pull (`Alt`+drag) · `B` paint · `T` label · `M` measure · `Delete` remove the selected label.
-View: `U` surface · `D` 2D window · `` ` `` console · `1–5` representations · `C` colour scheme · `E` overlay ·
+View: `U` surface · `D` 2D window · `` ` `` console · `1–5` representations · `6` backbone tube · `C` colour scheme · `E` overlay ·
 `P` putty · `L` labels · `F` centre on selection · `R` reset · `A` auto-rotate · `S` snapshot · `Ctrl++ / Ctrl+− /
 Ctrl+0` zoom. Conformations: `←/→` previous/next · `Home/End` · `Space` play. Edit: `Ctrl+Z` undo · `Ctrl+Y` redo
 · `Ctrl+A` select all · `Ctrl+F` select (console) · `Esc` cancel / clear. Files: `Ctrl+N` new prediction ·

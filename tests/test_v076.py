@@ -94,44 +94,38 @@ class TestEnergies(unittest.TestCase):
         self.assertEqual(info['measured'], [5, 6])
         self.assertLess(e1, e0)                          # pseudouridine stabilises the stem
 
-    def test_8oxoG_energies_follow_the_melting_data(self):
-        """Choi et al., Nucleic Acids Res. 2017, 45:2099, Table 1: the 12-mer duplex AAGAGGGAUGAC with 8-oxoG at G6,
-        G6+G7 and G5+G6+G7, and with A opposite the lesion. Free-energy differences to the unmodified duplex from
-        the melting temperatures (two-state model, nearest-neighbour enthalpy): +3.0, +6.1, +10.4 and +3.8 kcal/mol.
-        The pair with C follows these numbers. The pair with A does not: by the author's decision it is the
-        strongest pair of 8-oxoG (energies of a U-A pair); the wobble pair with U is the weakest."""
+    def test_8oxoG_calculated_table(self):
+        row = next(r for r in M.catalogue()['entries'] if r['code'] == '8oxoG')
+        self.assertEqual(row['evidence'], 'calculated')
+        self.assertEqual(row['pairing'], 'calculated')
+        self.assertEqual(row['partners'], ['A', 'C', 'U'])
+        self.assertIsNone(row['ddg'])
         full = '(' * 12 + ')' * 12
 
         def energy(seq, sites):
-            fc, _ = M.fold_compound(seq, [{'pos': k, 'code': '8oxoG'} for k in sites])
+            fc, info = M.fold_compound(seq, [{'pos': k, 'code': '8oxoG'} for k in sites])
+            if sites:
+                self.assertEqual(info['calculated'], sites)
             return fc.eval_structure(full)
+
         c, a = 'AAGAGGGAUGAC&GUCAUCCCUCUU', 'AAGAGGGAUGAC&GUCAUCACUCUU'
-        ref = energy(c, [])
-        for seq, sites, measured, tol in ((c, [6], 3.0, 0.5), (c, [6, 7], 6.1, 0.5), (c, [5, 6, 7], 10.4, 1.5)):
-            self.assertAlmostEqual(energy(seq, sites) - ref, measured, delta=tol, msg=f'{sites} in {seq}')
         u = 'AAGAGGGAUGAC&GUCAUCUCUCUU'
-        with_c, with_a, with_u = energy(c, [6]), energy(a, [6]), energy(u, [6])
-        self.assertLess(with_a, with_c - 0.4)                # A is the dominant partner ...
-        self.assertLess(with_c, with_u - 1.0)                # ... and U the weakest
-        self.assertAlmostEqual(with_u - energy(u, []), 3.0, delta=0.05)      # the wobble is weakened like the pair with C
-        e = M.BY_CODE['8oxoG']['energy'][1]
-        for up in M.CANON:                                   # in every neighbour context
-            for down in M.CANON:
-                two = {p: M._stack(up, ref) + M._stack(ref, down) + 2 * d for p, (ref, d) in e.items()}
-                self.assertLess(two['A'], two['C'], (up, down))
-                self.assertLess(two['C'], two['U'], (up, down))
-        # the stack shared by two lesions carries both corrections, whichever strands the lesions are in
+        ref = energy(c, [])
+        for sites in ([6], [6, 7], [5, 6, 7]):
+            self.assertAlmostEqual(energy(c, sites) - ref, 4.36 * len(sites), delta=0.02)
+        self.assertAlmostEqual(energy(a, [6]) - ref, 5.56, delta=0.02)
+        self.assertAlmostEqual(energy(u, [6]) - energy(u, []), 3.84, delta=0.02)
         for seq, sites in (('GGAGCGUCC&GGACGCUCC', [4, 14]), ('GGACGAUCC&GGAUCGUCC', [5, 15])):
             fc, _ = M.fold_compound(seq, [{'pos': k, 'code': '8oxoG'} for k in sites])
             fc0, _ = M.fold_compound(seq, [])
-            s9 = '(' * 9 + ')' * 9
-            self.assertAlmostEqual(fc.eval_structure(s9) - fc0.eval_structure(s9), 6.0, delta=0.05)
+            dbn = '(' * 9 + ')' * 9
+            self.assertAlmostEqual(fc.eval_structure(dbn) - fc0.eval_structure(dbn), 8.72, delta=0.02)
 
     def test_8oxoG_pairs_with_A(self):
         seq = 'GGGAGCUUCGGAUCCC'                         # G5 faces A12: a mismatch for G
         mods = [{'pos': 5, 'code': '8oxoG'}]
         info = M.fold_compound(seq, mods)[1]
-        self.assertEqual(info['estimated'], [5])
+        self.assertEqual(info['calculated'], [5])
         _, e_g, _ = self._mfe(seq, [])
         _, e_ox, _ = self._mfe(seq, mods)
         self.assertNotEqual(e_g, e_ox)

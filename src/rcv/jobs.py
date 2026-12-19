@@ -219,6 +219,27 @@ class Job:
         with self._lock:
             self.notes.append(n)
 
+    def log(self):
+        with self._lock:
+            return {'notes': list(self.notes), 'lines': list(self.lines)}
+
+    def diagnosis(self):
+        if self.status != 'failed':
+            return None
+        # A parent job may only say that a pair of predictions could not finish.
+        errors = [str(it['error']) for it in self.result.get('items', []) if it.get('error')]
+        message = ' '.join([str(self.error), *errors, *self.lines[-15:]]).lower()
+        for pattern, advice in (
+            ('no space left|disk full', 'Free space in the projects folder and retry.'),
+            ('permission denied|read.only file', 'Check write access to the projects folder.'),
+            ('out of memory|memoryerror|cannot allocate', 'Reduce the CPU core count and close other jobs.'),
+            ('no module named|viennarna', 'Check the local engine installation and ViennaRNA.'),
+            ('validation|no valid model', 'Check the secondary structure or try more sampling and a new seed.'),
+        ):
+            if re.search(pattern, message):
+                return advice
+        return 'Review the last active stage and the compute log before retrying.'
+
     def notes_from(self, start):
         """The notes from number `start` on, and how many there are now. info() carries only the newest 60 for the
         progress page; a reader that prints every note (`rcv batch`) follows them by their number."""
@@ -240,7 +261,7 @@ class Job:
                     'stages': [dict(s) for s in self.stages], 'progress': round(self.progress, 3),
                     'eta_s': None if self.eta_s is None else round(self.eta_s), 'notes': list(self.notes[-60:]),
                     'elapsed_s': round((self.finished or time.time()) - self.started, 1), 'document': self.document,
-                    'result': self.result, 'error': self.error, 'log_tail': self.lines[-15:],
+                    'result': self.result, 'error': self.error, 'diagnosis': self.diagnosis(), 'log_tail': self.lines[-15:],
                     'cancelling': bool(self.cancelled and self.status in ('queued', 'running'))}
 
     # ---------------------------------------------------------------- lifecycle
@@ -430,6 +451,10 @@ class PredictJob(Job):
                 raise ValueError(problem)
         name = safe_name(params.get('name'), 'rna')
         super().__init__(state, f'{name} · {len(seq)} nt' + (f' · {len(self.modifications)} modified' if self.modifications else ''))
+        self.raw_sequence = str(params['sequence'])
+        self.probing_kind = str(params.get('probing_kind') or 'SHAPE').upper()
+        if self.probing_kind not in ('DMS', 'SHAPE'):
+            raise ValueError('Choose SHAPE or DMS.')
         self.sequence, self.name, self.structure, self.n_nt = seq, name, structure, len(seq)
         self.models = whole_number(params, 'models', 8, 1, 50, 'the number of conformations to keep')
         per, low = SAMPLING.get(params.get('sampling') or 'standard', SAMPLING['standard'])
@@ -444,20 +469,24 @@ class PredictJob(Job):
         # file is reported before the run starts)
         self.probing_text = str(params.get('probing_text') or '')[:4_000_000]
         self.alignment_text = str(params.get('alignment_text') or '')[:4_000_000]
-        if self.probing_text.strip():
+        if not structure and self.probing_text.strip():
             from rnafold3d.ss import parse_reactivities
-            parse_reactivities(self.probing_text, len(seq))
-        if self.alignment_text.strip():
+            self.profile = parse_reactivities(self.probing_text, len(seq))
+            if self.probing_kind == 'DMS':
+                self.profile = [v if base in 'AC' else None for base, v in zip(seq, self.profile)]
+                self.probing_text = '\n'.join(str(v) if v is not None else '-999' for v in self.profile)
+                parse_reactivities(self.probing_text, len(seq))
+        if not structure and self.alignment_text.strip():
             from rnafold3d.ss import parse_alignment
             parse_alignment(self.alignment_text, seq)
         self.cores = cores_of(params)
-        self.out = Path(state.projects_dir) / f'{name}_{time.strftime("%Y%m%d-%H%M%S")}'
+        self.out = Path(state.projects_dir) / f'{name}_{time.strftime("%Y%m%d-%H%M%S")}_{self.id}'
         per_traj = estimate_trajectory_seconds(len(seq))
         z_extra = max(2, round(0.25 * self.trajectories)) if self.zrna == 'auto' else 0
         self.eta_s = per_traj * -(-(self.trajectories + z_extra) // self.cores) + 15 + (10 if z_extra else 0)
         self.result = {'out': str(self.out), 'trajectories': self.trajectories, 'cores': self.cores}
 
-    def run(self):
+    def run(self, *, register=True):
         self.out.parent.mkdir(parents=True, exist_ok=True)
         self.stage('ss', 'active', 'ViennaRNA' if not self.structure else 'from your dot-bracket')
         self.note(f'Prediction of {self.n_nt} nt started on this computer with {plural(self.cores, "CPU core")}; '
@@ -492,22 +521,43 @@ class PredictJob(Job):
         if not (self.out / 'metadata' / 'manifest.json').exists():
             raise RuntimeError('the engine finished without producing an ensemble')
         self.stage('load', 'active', 'computing energies and ensemble statistics')
-        summary = self.state.open_paths([self.out])
-        self.document = summary
-        entry = self.state.entries.get(summary['id'])
-        if entry is not None:
-            try:
-                from .server import vienna_version
-                target = self.out / f'{self.name}.rcv'
-                size = rcvfile.write(target, entry.doc, methods=methods_text(entry.doc, vienna_version()),
-                                     provenance_manifest=entry.manifest, app_version=__version__)
-                entry.rcv_path = str(target)
-                self.result.update(rcv=str(target), rcv_bytes=size)
-                self.note(f'Saved {target.name} ({size / 1e6:.2f} MB): all conformations, energies and 2D structures '
-                          'in one file.', keep=[target.name])
-            except Exception as exc:                     # the ensemble is open anyway; saving can be repeated
-                self.note(f'Could not write the .rcv file: {exc}', 'warning', keep=[exc])
-        self.stage('load', 'done', plural(summary['n_conformations'], 'conformation'))
+        # IDs are derived from coordinates. A batch may reproduce an already open
+        # ensemble, so keep its entry local instead of registering and deleting it.
+        entry = self.state.read_structures([self.out])
+        try:
+            from .server import vienna_version
+            target = self.out / f'{self.name}.rcv'
+            entry.doc['run'] = {
+                'raw_sequence': self.raw_sequence, 'app_version': __version__,
+                'elapsed_s': round(time.time() - self.started, 2),
+                'settings': {k: getattr(self, k) for k in ('models', 'trajectories', 'seed', 'cores',
+                    'templates', 'zrna', 'zrna_salt', 'zrna_binder', 'structure', 'modifications')}}
+            session = None
+            if self.probing_text.strip() and not self.structure:
+                from .probing import agreement, reweight
+                entry.doc['run']['settings']['probing_kind'] = self.probing_kind
+                profile = {'kind': self.probing_kind, 'values': self.profile, 'name': 'Prediction input',
+                           'fit': {'agreement': agreement(entry.doc, self.profile, self.probing_kind)}}
+                if len(entry.doc['conformations']) > 1:
+                    profile['fit']['reweighting'] = reweight(entry.doc, self.profile, self.probing_kind)
+                session = {'format': 'rcv.view/1', 'view': {'parts': {'probing': profile}}}
+                entry.session = session
+            size = rcvfile.write(target, entry.doc, session=session, methods=methods_text(entry.doc, vienna_version()),
+                                 provenance_manifest=entry.manifest, app_version=__version__)
+            entry.rcv_path = str(target)
+            self.result.update(rcv=str(target), rcv_bytes=size)
+            self.note(f'Saved {target.name} ({size / 1e6:.2f} MB): all conformations, energies and 2D structures '
+                      'in one file.', keep=[target.name])
+        except Exception as exc:                     # the ensemble is open anyway; saving can be repeated
+            self.note(f'Could not write the .rcv file: {exc}', 'warning', keep=[exc])
+            if not register:
+                # There is no viewer entry to fall back on for a batch item.
+                raise
+        self.document = self.state._store(entry, register=register)
+        if entry.session:
+            self.document['session'] = entry.session
+        self.stage('load', 'done', plural(self.document['n_conformations'], 'conformation'))
+        return entry
 
 
 # ------------------------------------------------------------------------------------------- pull
@@ -603,7 +653,7 @@ class ExploreJob(Job):
         self.cores = cores_of(params)
         self.trajectories = whole_number(params, 'trajectories', 8, 2, 64, 'the number of trajectories')
         self.models = whole_number(params, 'models', 4, 1, self.trajectories, 'the number of conformations to keep')
-        self.out = Path(state.projects_dir) / 'explorations' / f'{safe_name(entry.name)}_pull_{time.strftime("%Y%m%d-%H%M%S")}'
+        self.out = Path(state.projects_dir) / 'explorations' / f'{safe_name(entry.name)}_pull_{time.strftime("%Y%m%d-%H%M%S")}_{self.id}'
         self.eta_s = estimate_trajectory_seconds(n) * 1.15 * -(-self.trajectories // self.cores) + 20
         self.result = {'out': str(self.out), 'pull': info, 'restraints': len(restraints)}
 
@@ -716,7 +766,7 @@ class BatchJob(Job):
                        if str(params.get(k) or '').strip()]
         self.cores = cores_of(params)
         a_seed(params)
-        self.out = Path(state.projects_dir) / f'batch_{time.strftime("%Y%m%d-%H%M%S")}'
+        self.out = Path(state.projects_dir) / f'batch_{time.strftime("%Y%m%d-%H%M%S")}_{self.id}'
         models = whole_number(params, 'models', 8, 1, 50, 'the number of conformations to keep')
         per, low = SAMPLING.get(params.get('sampling') or 'standard', SAMPLING['standard'])
         traj = max(low, per * models)
@@ -730,10 +780,19 @@ class BatchJob(Job):
         self.result = {'out': str(self.out), 'items': self.items, 'cores': self.cores}
         self.current = None
 
+    def log(self):
+        log = super().log()
+        current = self.current
+        if current is not None:
+            live = [f'{current.name} · {line}' for line in current.log()['lines']]
+            log['lines'] = (log['lines'] + live)[-400:]
+        return log
+
     def cancel(self):
         self.cancelled = True
-        if self.current is not None:
-            self.current.cancel()
+        current = self.current
+        if current is not None:
+            current.cancel()
 
     def info(self):
         cur = self.current
@@ -784,20 +843,16 @@ class BatchJob(Job):
             t0 = time.time()
             try:
                 job.status = 'running'
-                job.run()
+                entry = job.run(register=False)
                 doc_summary = job.document
-                entry = self.state.entries.pop(doc_summary['id'], None) if doc_summary else None
-                self.state.invalidate_library()
-                best = None
-                if entry is not None:
-                    scores = [c['values'].get('score') for c in entry.doc['conformations'] if c['values'].get('score') is not None]
-                    best = min(scores) if scores else None
-                    item['mfe_dbn'] = next((s.get('dbn') for s in (entry.doc.get('provenance') or {}).get('secondary_structures', [])
-                                            if s.get('source') == 'vienna_mfe'), None)
-                    item['dg_mfe'] = next((s.get('energy_kcal_mol') for s in (entry.doc.get('provenance') or {}).get('secondary_structures', [])
-                                           if s.get('source') == 'vienna_mfe'), None)
-                    item['distinct_2d'] = len({c['dbn'] for c in entry.doc['conformations']})
-                    item['rmsd_max'] = round(max((v for row in entry.doc['ensemble']['rmsd_c4'] for v in row), default=0.0), 2)
+                scores = [c['values'].get('score') for c in entry.doc['conformations'] if c['values'].get('score') is not None]
+                best = min(scores) if scores else None
+                item['mfe_dbn'] = next((s.get('dbn') for s in (entry.doc.get('provenance') or {}).get('secondary_structures', [])
+                                        if s.get('source') == 'vienna_mfe'), None)
+                item['dg_mfe'] = next((s.get('energy_kcal_mol') for s in (entry.doc.get('provenance') or {}).get('secondary_structures', [])
+                                       if s.get('source') == 'vienna_mfe'), None)
+                item['distinct_2d'] = len({c['dbn'] for c in entry.doc['conformations']})
+                item['rmsd_max'] = round(max((v for row in entry.doc['ensemble']['rmsd_c4'] for v in row), default=0.0), 2)
                 item.update(status='done', n_conformations=(doc_summary or {}).get('n_conformations'), best_score=best,
                             rcv=job.result.get('rcv'), out=str(job.out), valid=job.result.get('valid'),
                             trajectories=job.result.get('trajectories'))
@@ -813,6 +868,8 @@ class BatchJob(Job):
                 self.stage(f'item{k}', 'error', str(exc)[:120])
                 self.note(f'failed: {exc}', 'error', lead=f'{rec["name"]} ')
             finally:
+                with self._lock:
+                    self.lines = (self.lines + [f"{rec['name']} · {line}" for line in job.lines])[-400:]
                 item['elapsed_s'] = round(time.time() - t0, 1)
                 self.current = None
         self._write_summary()
@@ -844,6 +901,44 @@ class BatchJob(Job):
             self.note(f'Could not write the batch summary: {exc}', 'warning', keep=[exc])
 
 
+class VariantJob(BatchJob):
+    """Two independent predictions with the same settings, folded sequentially like a FASTA batch."""
+    kind = 'variant'
+
+    def __init__(self, state, params):
+        from .insight import parse_variants
+        from rnafold3d.modifications import format_sequence
+        wt = params.get('sequence', '')
+        seq, mods = sequence_with_modifications(wt)
+        if params.get('sites'):
+            _, mutant, changed = parse_variants(params['sites'], seq, limit=1)[0]
+            if any(m['pos'] - 1 in changed for m in mods):
+                raise ValueError('For edits at modified positions, enter the full variant sequence.')
+            variant = format_sequence(mutant, mods)
+        else:
+            variant = params.get('variant', '')
+        target, newmods = sequence_with_modifications(variant)
+        if len(target) != len(seq):
+            raise ValueError('WT and variant must have the same length. Insertions and deletions are unsupported.')
+        if target == seq and newmods == mods:
+            raise ValueError('WT and variant are identical.')
+        super().__init__(state, dict(params, records=[{'name': 'WT', 'sequence': wt},
+                                                       {'name': 'Variant', 'sequence': variant}]))
+        self.title = f'WT and variant · {len(seq)} nt'
+
+    def run(self):
+        from .comparison import report
+        super().run()
+        if not all(it.get('rcv') for it in self.items):
+            raise RuntimeError('Both predictions are required for comparison. Check the individual results.')
+        wt, variant = (rcvfile.read(it['rcv'])[0] for it in self.items)
+        result = report(wt, other=variant)
+        path = self.out / 'comparison.json'
+        path.write_text(json.dumps(result, indent=2, allow_nan=False), encoding='utf-8')
+        self.result['report'] = str(path)
+        self.note('Saved the WT and variant comparison.')
+
+
 # ------------------------------------------------------------------------------------- AlphaFold 3
 class AlphaFold3Job(Job):
     """Runs a local AlphaFold 3 installation (configured in the AlphaFold 3 settings) on one RNA sequence and opens
@@ -863,10 +958,11 @@ class AlphaFold3Job(Job):
         name = safe_name(params.get('name'), 'rna')
         super().__init__(state, f'{name} · {len(seq)} nt · AlphaFold 3')
         self.sequence, self.name, self.n_nt = seq, name, len(seq)
+        self.raw_sequence = str(params['sequence'])
         self.settings = {**alphafold.load_settings(), **(params.get('af3') or {})}
         self.seeds = whole_number({'seeds': params.get('af3_seeds') or self.settings.get('seeds')}, 'seeds', 1, 1, 20,
                                   'the number of AlphaFold 3 seeds')
-        self.out = Path(state.projects_dir) / f'{name}_af3_{time.strftime("%Y%m%d-%H%M%S")}'
+        self.out = Path(state.projects_dir) / f'{name}_af3_{time.strftime("%Y%m%d-%H%M%S")}_{self.id}'
         self.eta_s = None
         self.result = {'out': str(self.out), 'engine': 'alphafold3', 'seeds': self.seeds}
 
@@ -945,6 +1041,10 @@ class AlphaFold3Job(Job):
         nm, confs, warnings, info = alphafold.collect_dir(dirs[0])
         doc = build_document(self.name, confs, None, warnings, {**info, 'path': str(dirs[0].resolve())},
                              self.state.py_plugins)
+        doc['run'] = {'raw_sequence': self.raw_sequence, 'app_version': __version__,
+                      'elapsed_s': round(time.time() - self.started, 2),
+                      'settings': {'engine': 'AlphaFold 3', 'seeds': self.seeds, 'msa_free': msa_free,
+                                   'modifications': self.modifications}}
         summary = self.state._store(Entry(doc, confs, None, set(warnings), doc['source'], self.name))
         self.document = summary
         entry = self.state.entries.get(summary['id'])

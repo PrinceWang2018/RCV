@@ -28,7 +28,7 @@ from . import APP_NAME, WEBSITE, __version__
 from . import paths as P
 from . import rcvfile
 from .data import STRUCT_EXT, build_document, collect_paths, collect_uploads, _package_confs
-from .jobs import AlphaFold3Job, BatchJob, ExploreJob, PredictJob
+from .jobs import AlphaFold3Job, BatchJob, ExploreJob, PredictJob, VariantJob
 from .methods import methods_text
 
 MAX_BODY = 512 * 1024 * 1024
@@ -132,10 +132,11 @@ class AppState:
     def invalidate_library(self):
         self._library_cache = None
 
-    def _store(self, entry):
+    def _store(self, entry, *, register=True):
         self.invalidate_library()
-        with self.lock:
-            self.entries[entry.doc['id']] = entry
+        if register:
+            with self.lock:
+                self.entries[entry.doc['id']] = entry
         try:                                    # File > Project library remembers everything opened from a file
             from . import library
             library.record(entry.doc, entry.manifest)
@@ -154,9 +155,13 @@ class AppState:
             cached = self._cached_rcv(paths[0])
             if cached:
                 return cached
+        return self._store(self.read_structures(paths, chain, name))
+
+    def read_structures(self, paths, chain=None, name=None):
+        """Build an entry without exposing it to other jobs or the viewer."""
         nm, confs, manifest, warnings, source = collect_paths(paths, chain)
         doc = build_document(name or nm, confs, manifest, warnings, source, self.py_plugins)
-        return self._store(Entry(doc, confs, manifest, set(warnings), source, name or nm))
+        return Entry(doc, confs, manifest, set(warnings), source, name or nm)
 
     def _cached_rcv(self, pkg):
         """A prediction folder saved by RCV also holds <name>.rcv: open that (instant) instead of re-evaluating."""
@@ -224,6 +229,8 @@ class AppState:
             added.append(cid)
         confs = entry.confs + new
         doc = build_document(entry.name, confs, entry.manifest, entry.warnings | warnings, entry.source, self.py_plugins)
+        if 'run' in entry.doc:
+            doc['run'] = entry.doc['run']
         old_id = entry.doc['id']
         entry.doc, entry.confs = doc, confs
         with self.lock:
@@ -583,7 +590,7 @@ class Handler(BaseHTTPRequestHandler):
                                  'native_dialogs': st.shell == 'webview'},
                 'system': system_info(st),
                 'documents': [entry_summary(e) for e in st.entries.values()],
-                'jobs': [j.info() for j in st.jobs.values()],
+                'jobs': [j.info() for j in list(st.jobs.values())],
                 'plugins': st.js_plugins(),
                 'python_plugins': [{'id': p.id, 'name': p.name, 'path': p.path} for p in st.py_plugins],
                 'plugin_errors': st.plugin_errors,
@@ -761,7 +768,21 @@ class Handler(BaseHTTPRequestHandler):
                 nm, confs, warnings, info = alphafold.collect_zip(data)
                 doc = build_document(nm, confs, None, warnings, {**info, 'file': name}, st.py_plugins)
                 return self._json(st._store(Entry(doc, confs, None, set(warnings), doc['source'], nm)))
-        if method == 'POST' and parts in (['predict'], ['explore'], ['batch']):
+        if method == 'POST' and parts == ['comparison']:
+            from .comparison import report
+            body, doc = self._doc_body()
+            other = body.get('other_doc')
+            if body.get('other'):
+                entry = st.entries.get(body['other'])
+                if not entry:
+                    raise ValueError('Open the second ensemble again.')
+                other = entry.doc
+            region = body.get('region', [])
+            if not isinstance(region, list):
+                raise ValueError('Supply the region as a list of positions.')
+            return self._json(report(doc, body.get('reference', 0), region,
+                                     other, body.get('parts'), body.get('other_parts'), traces=True))
+        if method == 'POST' and parts in (['predict'], ['explore'], ['batch'], ['variant']):
             body = self._body()
             if parts == ['predict'] and body.get('engine') == 'alphafold3':
                 job = AlphaFold3Job(st, body)
@@ -769,17 +790,19 @@ class Handler(BaseHTTPRequestHandler):
                     st.jobs[job.id] = job
                 job.start()
                 return self._json(job.info())
-            job = {'predict': PredictJob, 'explore': ExploreJob, 'batch': BatchJob}[parts[0]](st, body)
+            job = {'predict': PredictJob, 'explore': ExploreJob, 'batch': BatchJob, 'variant': VariantJob}[parts[0]](st, body)
             with st.lock:
                 st.jobs[job.id] = job
             job.start()
             return self._json(job.info())
         if parts and parts[0] == 'jobs':
             if method == 'GET' and len(parts) == 1:
-                return self._json([j.info() for j in st.jobs.values()])
+                return self._json([j.info() for j in list(st.jobs.values())])
             job = st.jobs.get(parts[1]) if len(parts) >= 2 else None
             if job is None:
                 return self._error(404, 'unknown job')
+            if method == 'GET' and parts[2:] == ['log']:
+                return self._json(job.log())
             if method == 'GET' and len(parts) == 2:
                 return self._json(job.info())
             if method == 'POST' and len(parts) == 3 and parts[2] == 'cancel':

@@ -409,7 +409,7 @@ export function shortcutsDialog() {
     ['Drag', 'Rotate'], ['Right-drag / Shift+drag', 'Pan'], ['Wheel / pinch', 'Zoom'], ['Ctrl+drag', 'Roll'],
     ['Click', 'Select residue (Shift: add)'], ['Double-click', 'Centre on residue'], ['Right-click', 'Residue menu: select, show, colour, label, zoom, measure'], ['Esc', 'Clear selection / stop playback'],
     ['← →', 'Previous / next conformation (morph)'], ['Home / End', 'First / last conformation'], ['Space', 'Play / pause conformation tour'],
-    ['1 – 5', 'Cartoon, cartoon + atoms, sticks, ball & stick, spheres'], ['C', 'Next colour scheme'], ['E', 'Ensemble overlay'], ['P', 'Flexibility putty'],
+    ['1 – 5', 'Cartoon, cartoon + atoms, sticks, ball & stick, spheres'], ['6', 'Backbone tube'], ['C', 'Next colour scheme'], ['E', 'Ensemble overlay'], ['P', 'Flexibility putty'],
     ['L', 'Cycle residue labels'], ['F', 'Centre on selection'], ['R', 'Reset view'], ['A', 'Auto-rotate'], ['S', 'Quick PNG snapshot'],
     ['V', 'Select tool'], ['G / Alt+drag', 'Pull tool: drag a residue to switch conformation'], ['B', 'Paint tool: click or drag over residues to colour them'],
     ['T', 'Label tool: click a residue to label it; drag labels; double-click to edit'], ['M', 'Measure: click two atoms'], ['Delete', 'Remove the selected label or note'],

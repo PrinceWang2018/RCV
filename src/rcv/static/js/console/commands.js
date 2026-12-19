@@ -15,7 +15,7 @@ export const COLOR_NAMES = {
   gold: '#e8b800', purple: '#6250d6', violet: '#8e6bd8', magenta: '#d43d9b', pink: '#e87ba4', cyan: '#19a6c4', teal: '#14857a',
   brown: '#a1522c', white: '#ffffff', black: '#141414', gray: '#8f8d86', grey: '#8f8d86', lightgray: '#c4c2ba', lightgrey: '#c4c2ba', salmon: '#f08a6c', wheat: '#e8d3a5',
 };
-const REPS = { cartoon: 'cartoon', 'cartoon+atoms': 'cartoon+sticks', sticks: 'sticks', ballstick: 'ballstick', 'ball+stick': 'ballstick', spheres: 'spacefill', spacefill: 'spacefill' };
+const REPS = { tube: 'tube', cartoon: 'cartoon', 'cartoon+atoms': 'cartoon+sticks', sticks: 'sticks', ballstick: 'ballstick', 'ball+stick': 'ballstick', spheres: 'spacefill', spacefill: 'spacefill' };
 
 export class CommandError extends Error {}
 
@@ -162,7 +162,7 @@ export class CommandSet {
         if (show) { for (const r of target) d.hidden.delete(r); }
         else { for (const r of target) d.hidden.add(r); for (const r of target) { d.sticks.delete(r); d.spheres.delete(r); } }
       } else if (['cartoon', 'tube', 'backbone'].includes(what)) {
-        if (!s && show) { app.setRepresentation(REPS.cartoon); d.hidden.clear(); }
+        if (!s && show) { app.setRepresentation(what === 'cartoon' ? REPS.cartoon : REPS.tube); d.hidden.clear(); }
         else for (const r of target) (show ? d.hidden.delete(r) : d.hidden.add(r));
       } else if (['sticks', 'atoms', 'lines'].includes(what)) {
         if (!s) app.setRepresentation(show ? 'sticks' : 'cartoon');
@@ -196,9 +196,9 @@ export class CommandSet {
     };
     this.def(['show'], { args: 'what[, selection]', help: 'Show cartoon / sticks / spheres / ballstick / labels / everything (for a selection, or globally); also ensemble, putty, 2d, sequence.', run: showHide(true) });
     this.def(['hide'], { args: 'what[, selection]', help: 'Hide a representation (for a selection, or globally).', run: showHide(false) });
-    this.def(['rep', 'representation'], { args: 'cartoon | cartoon+atoms | sticks | ballstick | spheres', help: 'Set the representation of the whole molecule.', run: args => {
+    this.def(['rep', 'representation'], { args: 'cartoon | tube | cartoon+atoms | sticks | ballstick | spheres', help: 'Set the representation of the whole molecule.', run: args => {
       const r = REPS[(args[0] || '').toLowerCase()];
-      if (!r) throw new CommandError('representations: cartoon, cartoon+atoms, sticks, ballstick, spheres');
+      if (!r) throw new CommandError('representations: cartoon, tube, cartoon+atoms, sticks, ballstick, spheres');
       app.setRepresentation(r);
       return say(`representation ${args[0]}`);
     } });

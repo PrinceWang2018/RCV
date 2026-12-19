@@ -4,13 +4,17 @@
 
 ![RCV](docs/images/rcv-wordmark.svg)
 
-**Conformation Switching Predicts Function**
+**An integrated platform for end-to-end RNA conformational switching analysis**
 
 RCV is a free, open-source desktop application that predicts the 3D conformations an RNA can adopt, shows how
 it switches between them, and turns the result into publication-ready figures. It combines a physics- and
 template-based structure engine, ensemble and switching analysis, and an interactive 3D/2D viewer in one
 program. Everything runs locally on a laptop CPU: no GPU, no cloud service, no account, and no data leave the
 computer.
+
+**[New in the 0.7.9 source](docs/RCV_0.7.9.md)** · Predict a wild type and variant together, compare
+aligned conformations over a selected region, and export model quality, confidence and agreement with
+experimental data. The [published installers](https://www.rnaconfviewer.com/download) are still 0.7.8.
 
 ### Why RCV
 
@@ -418,6 +422,7 @@ benchmark/  manifest, dataset builder, runner, legacy baseline, data/ (raw mmCIF
 schemas/    ensemble manifest JSON schema (viewer contract)
 tests/      legacy suite + test_v2_engine.py + test_app.py + test_pull_engine.py + test_rcv05.py + test_rcv06*.py
             + test_rcv07.py + test_v072.py … test_v077.py + test_v076_audit.py (0.7.6 audit fixes)
+            + test_v079.py (comparison reports, projects and background predictions)
             + test_v078_engine.py (engine 2.7.0: template models, family templates, closure rescue, kinematic tree)
             + test_components.py (PDB chemical components) + test_zrna.py + test_screening.py
             (+ js/*.mjs: unit tests of the browser modules, run under Node.js)

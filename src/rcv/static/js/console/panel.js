@@ -117,7 +117,7 @@ export class ConsolePanel {
     let pool;
     if (isCmd) pool = this.cmds.names();
     else {
-      pool = [...SELECTION_KEYWORDS, ...Object.keys(COLOR_NAMES), ...SCHEMES.map(s => s.id), 'cartoon', 'sticks', 'spheres', 'ballstick', 'labels', 'everything', 'ensemble', 'putty', 'sequence', '2d'];
+      pool = [...SELECTION_KEYWORDS, ...Object.keys(COLOR_NAMES), ...SCHEMES.map(s => s.id), 'cartoon', 'tube', 'sticks', 'spheres', 'ballstick', 'labels', 'everything', 'ensemble', 'putty', 'sequence', '2d'];
       if (ens) pool.push(...ens.conformations.map(c => c.id), ...[...app.displayOf().named.keys()], ...app.scenes.list().map(s => s.name), ...(ens.doc.helix_families || []).map(f => f.name));
     }
     const cand = [...new Set(pool)].filter(p => p.toLowerCase().startsWith(word.toLowerCase())).sort();

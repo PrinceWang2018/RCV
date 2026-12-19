@@ -11,6 +11,7 @@ import threading
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from rcv import __author__, __version__, rcvfile
 from rcv import paths as P
@@ -159,11 +160,16 @@ class TestDesktop06(unittest.TestCase):
             self.assertTrue(any(a.startswith('--user-data-dir=') and 'rcv' in a.lower() for a in cmd), cmd)   # RCV (Windows), rcv (Linux)
             self.assertIn('--disable-extensions', cmd)
 
+    def test_window_without_a_usable_profile(self):
+        with patch('rcv.desktop.find_browser', return_value='edge'), patch('rcv.desktop.window_profile_dir', return_value=None):
+            self.assertIsNone(app_window_command('http://localhost:1'))
+            self.assertIn('--app=http://localhost:1', app_window_command('http://localhost:1', profile=False))
+
     def test_author_and_citation(self):
         self.assertEqual(__author__, 'Zixiang Wang')
         self.assertIn('Zixiang Wang', citation_text())
         self.assertIn(__version__, citation_text())
-        self.assertIn('https://zenodo.org/records/25156699', citation_text())      # the Zenodo record of version 0.7.8
+        self.assertIn('https://doi.org/10.5281/zenodo.24163503', citation_text())
         self.assertNotIn('deep learning', (P.static_dir() / 'js' / 'welcome.js').read_text())
 
 

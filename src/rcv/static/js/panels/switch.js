@@ -104,6 +104,8 @@ export class SwitchPanel {
       el('thead', {}, el('tr', {}, el('th', { text: '' }), el('th', { text: '2D' }), el('th', { class: 'num', text: 'ΔG kcal/mol' }), el('th', { class: 'num', text: 'P ensemble' }), el('th', { text: 'Share' }), el('th', { class: 'num', text: 'Models', title: 'Conformations with this 2D structure (click to step through them)' }))), tb)),
       el('div', { class: 'desc', text: `MFE ${fmt(r.mfe.energy, 1)} kcal/mol (P ${pct(r.mfe_probability)})${r.states.some(s => s.dbn === r.mfe.dbn) ? ' — present in the ensemble' : ' — not among the ensemble’s states'} · ensemble free energy ${fmt(r.ensemble_energy, 1)} kcal/mol · ${r.temperature} °C · ViennaRNA ${r.vienna || ''}` }));
     if (r.probing_used) head.append(el('div', { class: 'desc', text: 'Populations include the probing data as pseudo-energies (Deigan et al. 2009): data-informed estimates, not free energies.' }));
+    if (r.states.length > 1) head.append(this._landscape(r));
+    if (ens.doc.modifications?.length) head.append(el('div', { class: 'desc', text: 'Switch estimates use the parent sequence.' }));
     if (this.dose) root.append(this._doseSection(r, this.dose));
     // ---- mutation scan
     const scanSec = el('div', { class: 'section' }, el('div', { class: 'section-title' }, 'Mutations that shift the switch'));
@@ -137,6 +139,35 @@ export class SwitchPanel {
         el('button', { class: 'btn small ghost', title: 'Screen a compound library against these two conformations (its own window)', onclick: () => app.openScreening() }, icon('flask'), 'Compound screening…')),
       el('div', { class: 'desc', text: 'P(A), P(B): probabilities of the two structures in the full ViennaRNA ensemble of the mutant (other structures can dominate). A share: two-state A/B equilibrium only. A mutation that breaks a pair removes it from that state.' }));
     root.append(experimentsSection(app, ens, r), variantsSection(app, ens, r));
+  }
+
+  _landscape(result) {
+    const states = result.states;
+    const w = Math.max(260, this.root.clientWidth - 32), h = 184;
+    const chart = svg('svg', { class: 'chart', width: '100%', height: h, viewBox: `0 0 ${w} ${h}`,
+      'aria-label': 'Relative state energy against base-pair distance' });
+    const maxDist = Math.max(1, ...states.map(s => s.pair_distance));
+    const x = linear(0, maxDist, 55, w - 22);
+    const y = linear(0, Math.max(1, ...states.map(s => s.delta_energy)), h - 44, 22);
+    yAxis(chart, y, 48, w - 12, { title: 'ΔΔG (kcal/mol)' });
+    const ticks = [];
+    for (let t = 0; t <= maxDist; t += Math.ceil(maxDist / 5)) ticks.push([x(t), String(t)]);
+    xAxis(chart, 48, w - 12, h - 36, ticks, { title: 'Base-pair distance from lowest state' });
+    states.forEach((s, i) => {
+      const label = `S${i + 1} · +${fmt(s.delta_energy, 2)} kcal/mol · ${pct(s.relative)}`;
+      const show = () => this.app.goTo(s.conformations[0]);
+      const point = svg('g', { role: 'button', tabindex: 0, 'aria-label': label,
+        transform: `translate(${x(s.pair_distance)} ${y(s.delta_energy)})` });
+      point.style.cursor = 'pointer';
+      point.append(svg('title', { text: label }), svg('circle', { 'data-energy-state': i, r: 4 + 5 * Math.sqrt(s.relative),
+        fill: s.conformations.includes(this.app.state.conf) ? '#e08830' : '#327bcd', stroke: 'var(--surface)' }));
+      if (states.length <= 8) point.append(svg('text', { y: -10, fill: 'var(--text)', 'text-anchor': 'middle', text: `S${i + 1}` }));
+      point.addEventListener('click', show);
+      point.addEventListener('keydown', e => { if (e.key === 'Enter') show(); });
+      chart.append(point);
+    });
+    return el('div', {}, el('div', { class: 'section-title', text: result.probing_used ? 'Data-informed state energies' : '2D free-energy landscape' }),
+      chart, el('div', { class: 'desc', text: 'Larger points indicate greater share. Choose a state to view it. See Pathway for barriers, traps and estimated switching times.' }));
   }
 
   _heatmap(sc) {
@@ -251,6 +282,10 @@ export class SwitchPanel {
 
   _markCurrent() {
     const k = this.app.state.conf;
+    for (const dot of this.root.querySelectorAll('[data-energy-state]')) {
+      const current = this.result?.states[+dot.dataset.energyState]?.conformations.includes(k);
+      dot.setAttribute('fill', current ? '#e08830' : '#327bcd');
+    }
     for (const tr of this.root.querySelectorAll('.sw-state')) tr.classList.toggle('on', !!this.result?.states[+tr.dataset.s]?.conformations.includes(k));
   }
 

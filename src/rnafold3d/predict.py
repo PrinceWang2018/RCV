@@ -36,7 +36,7 @@ from .search import Scorer, ScoreWeights, AnnealConfig, anneal, fit_restraints, 
 from .structure_io import write_pdb, write_mmcif
 
 ENGINE = 'rnafold3d-v2-foldtree'
-ENGINE_VERSION = '2.7.0'
+ENGINE_VERSION = '2.7.1'
 KCAL_TO_KT_37C = 1.0 / (0.0019872 * 310.15)
 
 
@@ -1150,7 +1150,7 @@ def predict(sequence, out_dir, name='query', dbn=None, config: PredictConfig = P
                                'parent': modmod.BY_CODE[m['code']]['parent']} for m in mods],
                     'sequence': modmod.format_sequence(seq, mods), 'summary': modmod.summary(mods),
                     'pairs_as_restraints': n_special, 'pairs_dropped_blocked': n_dropped,
-                    'method': '2D: ViennaRNA soft constraints (measured parameters where ViennaRNA has them, otherwise '
+                    'method': '2D: ViennaRNA soft constraints (measured parameters, calculated tables or '
                               'Turner 2004 stacks of a reference pair plus an estimated correction) and hard constraints '
                               'for blocked Watson-Crick edges; 3D: modifications inside the search — sugar pucker '
                               'and syn/anti preferences in the conformers drawn for non-helical residues and in the '

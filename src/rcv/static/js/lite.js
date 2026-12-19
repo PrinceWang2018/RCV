@@ -19,7 +19,7 @@ const hexToLin = hex => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
 };
 const SCHEMES = [['nucleotide', 'Nucleotide'], ['helix', 'Helices'], ['elements', 'Structure elements'], ['pairing', 'Base pairing'], ['pairfreq', 'Pairing frequency'], ['switching', 'Switching residues'], ['flexibility', 'Flexibility (RMSF)'], ['position', 'Position 5′→3′']];
-const REPS = [['cartoon', 'Cartoon'], ['cartoon+sticks', 'Cartoon + atoms'], ['sticks', 'Sticks'], ['ballstick', 'Ball & stick'], ['spacefill', 'Spheres']];
+const REPS = [['cartoon', 'Cartoon'], ['cartoon+sticks', 'Cartoon + atoms'], ['sticks', 'Sticks'], ['ballstick', 'Ball & stick'], ['spacefill', 'Spheres'], ['tube', 'Backbone tube']];
 
 const state = { conf: view.conf ?? 0, prev: null, scheme: SCHEMES.some(s => s[0] === view.colorScheme) ? view.colorScheme : 'pairing', playing: false, morph: null, metric: doc.metrics.some(m => m.key === view.metric) ? view.metric : doc.default_metric };
 const order = [...Array(ens.n).keys()].sort((a, b) => (ens.conformations[a].rank ?? a) - (ens.conformations[b].rank ?? b));

@@ -8,6 +8,7 @@ import * as modseq from './modseq.js';
 
 const PAIRING = {
   measured: ['measured', 'Pairing from measured nearest-neighbour parameters (ViennaRNA)'],
+  calculated: ['calculated', 'Calculated stacking and terminal parameters from duplex data'],
   estimated: ['estimated', 'Pairing from Turner parameters of a reference pair with an estimated correction'],
   blocked: ['blocks pairing', 'Watson-Crick edge blocked: kept unpaired in the 2D structures'],
   unchanged: ['no change', 'No known effect on base pairing'],
@@ -25,7 +26,7 @@ function splitFasta(text) {
 }
 
 // The pair whose stacking energies a correction is added to, when it is not the parent base with this partner
-// (8-oxoG with A: the energies of a U-A pair).
+// for entries expressed as per-stack corrections.
 function refPair(e, partner) {
   const ref = e.ddg_ref?.[partner];
   return ref && ref !== e.parent + partner ? ` (on ${ref[0]}–${ref[1]})` : '';
@@ -207,7 +208,7 @@ export async function modificationsDialog(app, { text, onApply }) {
   const d = dialog({
     title: 'Modified nucleotides', width: 940,
     body: b => b.append(
-      el('p', { class: 'help', text: 'Click nucleotides, then choose a modification for them. Measured parameters (ViennaRNA) or estimated corrections change base pairing in the 2D structures; Watson-Crick-blocking modifications stay unpaired; the modification\'s atoms are built into every 3D model.' }),
+      el('p', { class: 'help', text: 'Click nucleotides, then choose a modification for them. Measured parameters, calculated tables and estimated corrections affect base pairing in the 2D structures; Watson-Crick-blocking modifications stay unpaired; the modification\'s atoms are built into every 3D model.' }),
       el('div', { class: 'mod-grid' },
         el('div', { class: 'mod-left' }, map, selInfo, quick, presets),
         el('div', { class: 'mod-right' }, search, list, detail,

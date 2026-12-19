@@ -27,6 +27,7 @@ function makeMaterial(style, opts = {}) {
 }
 
 const REP = {
+  'tube': { tube: true, slabs: false, glyco: false, atoms: false },
   'cartoon': { tube: true, slabs: true, glyco: true, atoms: false },
   'cartoon+sticks': { tube: true, slabs: false, glyco: false, atoms: 'thin' },
   'sticks': { tube: false, slabs: false, glyco: false, atoms: 'sticks' },
@@ -805,6 +806,9 @@ export class Viewer {
     const radiusPx = Math.max(6, (R.atoms === 'spacefill' ? 1.6 : R.atoms ? 0.5 : 1.3) / unit);
     let best = null;
     for (let a = 0; a < ens.nAtoms; a++) {
+      const residue = ens.atomRes[a];
+      if (this.settings.representation === 'tube' && (this.hidden.has(residue) ||
+          (a !== ens.trace[residue] && !this.extraSticks.has(residue) && !this.extraSpheres.has(residue)))) continue;
       const [px, py, pz] = proj(c[3 * a], c[3 * a + 1], c[3 * a + 2]);
       const d = Math.hypot(px - x, py - y);
       if (d > radiusPx) continue;

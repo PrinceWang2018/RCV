@@ -171,7 +171,7 @@ const RULES = [
     if (/\b(cartoon|backbone)\b/.test(c)) return `${v} cartoon${forSel}`;
     return null;
   }],
-  [/\b(?:as|use|switch to|change to|draw|in)\b.*?\b(cartoon|sticks|spheres|space ?fill|ball[- ]and[- ]stick|ballstick|ball\+stick)\b/, m => {
+  [/\b(?:as|use|switch to|change to|draw|in)\b.*?\b(cartoon|tube|sticks|spheres|space ?fill|ball[- ]and[- ]stick|ballstick|ball\+stick)\b/, m => {
     const r = m[1].replace(/\s/g, '');
     return `rep ${{ spacefill: 'spheres', 'ball-and-stick': 'ballstick', ballandstick: 'ballstick', 'ball+stick': 'ballstick' }[r] || r}`;
   }],

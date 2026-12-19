@@ -1,5 +1,24 @@
 # Changelog
 
+## Package 0.7.9 — Unreleased — RCV · RNA Conformation Viewer (engine rnafold3d 2.7.1)
+
+### Added
+- **Compare conformations and quality** aligns models by nucleotide position. Inspect them side by side,
+  superpose their backbones or interpolate between them. Select a region for a separate local fit.
+- **Predict WT and variant** runs both predictions with shared settings and saves two projects and
+  `comparison.json`. **Jobs** tracks active predictions, cancellations, results and logs for this session.
+- **Switch** plots relative 2D energy and base-pair distance. In the 2D inset, double-click a nucleotide
+  to zoom to it and its partner. Press **6** for the backbone tube.
+- Export the comparison as JSON or CSV. Saved viewer projects include `quality.json` and retain the
+  latest 500 edit summaries when available.
+
+### Changed
+- Prediction accepts a choice of SHAPE or DMS. DMS uses only A and C positions. The viewer retains
+  the profile used during prediction.
+- Prediction folders include a job ID. Batch and variant predictions keep existing viewer documents
+  open even when a prediction reproduces their coordinates.
+- On WSL, RCV falls back to a browser tab if it cannot locate the dedicated Windows app profile.
+
 ## Package 0.7.8 — 2026-12-13 — RCV · RNA Conformation Viewer (engine rnafold3d 2.7.0)
 
 RCV holds what a docking program is not given: several 3D conformations of one RNA with the secondary

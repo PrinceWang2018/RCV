@@ -80,6 +80,10 @@ def app_window_command(url, profile=True):
     cmd = [exe, f'--app={url}', '--window-size=1600,1000', '--no-first-run', '--no-default-browser-check',
            '--disable-extensions', '--disable-sync', '--class=RCV']
     prof = window_profile_dir(exe) if profile else None
+    if profile and not prof:
+        # A Windows browser on WSL cannot use a Linux profile path. Let open_external
+        # fall back to a normal tab instead of sharing the user's profile in app mode.
+        return None
     if prof:
         cmd.insert(1, f'--user-data-dir={prof}')
     return cmd

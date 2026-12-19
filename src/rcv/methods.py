@@ -59,7 +59,7 @@ def methods_text(doc, vienna_version=None):
             parts.append(f'The sequence carried {len(mods["sites"])} modified nucleotide'
                          f'{"s" if len(mods["sites"]) != 1 else ""} ({mods.get("summary", "")}), written as '
                          f'{mods.get("sequence", "")}. Their effect on base pairing entered the secondary structures as '
-                         'ViennaRNA soft constraints (measured nearest-neighbour parameters where available; otherwise '
+                         'ViennaRNA soft constraints (measured nearest-neighbour parameters, calculated tables or '
                          'Turner 2004 stacks of a reference pair with an estimated correction) and hard constraints for '
                          'nucleotides whose Watson-Crick edge is blocked. In the 3D search the modifications set the '
                          'sugar pucker and syn/anti preferences of non-helical residues (conformer draws and torsion '
@@ -113,4 +113,4 @@ def methods_text(doc, vienna_version=None):
 def citation_text():
     return (f'{__author__}. RCV — RNA Conformation Viewer, version {__version__} (software). Open-source software '
             '(GPL-3.0) for predicting, exploring and presenting RNA conformational ensembles with the physics-inspired '
-            'rnafold3d engine. Zenodo. https://zenodo.org/records/25156699')
+            'rnafold3d engine. Zenodo. https://doi.org/10.5281/zenodo.24163503')

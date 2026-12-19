@@ -43,13 +43,28 @@ export class History {
     this.timer = setTimeout(() => this.commit(), 260);
   }
 
+  record(action, fields = []) {
+    const ens = this.app.ens;
+    if (!ens) return;
+    const log = ens.editLog ??= [];
+    log.push({ time: new Date().toISOString(), model: this.app.state.conf + 1, action, fields,
+      selection: [...this.app.state.selection].map(i => i + 1) });
+    if (log.length > 500) log.shift();
+  }
+
   commit() {
     clearTimeout(this.timer);
     const S = this.stack;
     if (!S || this.restoring) return;
     const now = this.capture();
     if (now === S.current) return;
-    if (S.current !== null) S.undo.push(S.current);
+    if (S.current !== null) {
+      const before = JSON.parse(S.current), after = JSON.parse(now);
+      const changes = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])]
+        .filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      this.record('edit', [...changes(before, after).filter(k => k !== 'parts'), ...changes(before.parts, after.parts)]);
+      S.undo.push(S.current);
+    }
     if (S.undo.length > MAX) S.undo.shift();
     S.current = now;
     S.redo = [];
@@ -62,6 +77,7 @@ export class History {
     if (!S || !S.undo.length) { toast('Nothing to undo.', 'info', '', 1500); return; }
     S.redo.push(S.current);
     S.current = S.undo.pop();
+    this.record('undo');
     this.restore(S.current);
   }
 
@@ -71,6 +87,7 @@ export class History {
     if (!S || !S.redo.length) { toast('Nothing to redo.', 'info', '', 1500); return; }
     S.undo.push(S.current);
     S.current = S.redo.pop();
+    this.record('redo');
     this.restore(S.current);
   }
 

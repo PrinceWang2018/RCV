@@ -54,7 +54,11 @@ export class SecondaryInset {
       if (r === null) return;
       app.select([r], e.shiftKey || e.ctrlKey || e.metaKey ? 'toggle' : 'set');
     });
-    this.svg.addEventListener('dblclick', e => { const r = this._residueAt(e); if (r !== null && app.ens) app.viewer.centerOn(app.viewer.labelAnchor(r)); });
+    this.svg.addEventListener('dblclick', e => { const r = this._residueAt(e); if (r !== null && app.ens) {
+      const pair = app.ens.pairInfo(app.state.conf, r);
+      app.select(pair ? [r, pair.partner] : [r]);
+      app.console.run('zoom sele', { echo: false });
+    } });
     app.on('ensemble', () => { this.shown = null; this.anim = null; this.render(); });
     app.on('conformation', ev => this._onConformation(ev));
     app.on('morph', m => this._onMorph(m));
@@ -177,8 +181,8 @@ export class SecondaryInset {
     if (r === null) { if (this.hover.size) { this.hover.clear(); app.hoverResidues([]); tooltip.hide(); this.draw(); } return; }
     if (!this.hover.has(r) || this.hover.size !== 1) { this.hover = new Set([r]); app.hoverResidues([r], { from2d: true }); this.draw(); }
     const pi = ens.pairInfo(app.state.conf, r);
-    tooltip.show([tipRow(ens.resLabel(r), 'click to select · double-click to centre'),
-      el('div', { class: 'tl', text: pi ? `paired with ${ens.resLabel(pi.partner)}${pi.pk ? ' (pseudoknot)' : ''}` : 'unpaired in this conformation' })], e.clientX, e.clientY);
+    tooltip.show([tipRow(ens.resLabel(r), 'click to select · double-click to zoom to the nucleotide and its partner'),
+      el('div', { class: 'tl', text: pi ? `${pi.type === 'GU' ? 'G–U wobble' : 'Watson–Crick'} pair with ${ens.resLabel(pi.partner)}${pi.pk ? ' (pseudoknot)' : ''}` : 'unpaired in this conformation' })], e.clientX, e.clientY);
   }
 
   // Static rendering for figures and video frames (canvas context, box in pixels).

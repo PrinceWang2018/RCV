@@ -11,6 +11,7 @@ An .rcv file is a ZIP archive (open it with any unzip tool) containing
     bonds.bin        covalent bonds as little-endian uint32 atom-index pairs
     session.json     optional viewer state: camera, colours, representation, selections, measurements,
                      scenes, notes, command history, plugin state (e.g. tracked distances)
+    quality.json     optional model comparison, prediction confidence and experimental consistency
     thumbnail.jpg    optional preview image (or thumbnail.png)
     methods.txt      optional methods paragraph describing how the ensemble was obtained
     provenance/      optional verbatim engine manifest (manifest.json)
@@ -109,6 +110,17 @@ def pack(doc, session=None, thumbnail=None, methods=None, provenance_manifest=No
         'document': meta,
     }
     extra = []
+    if app_version:
+        # Keep project reports readable with any ZIP reader. Older readers ignore these members.
+        from .comparison import report
+        view = (session or {}).get('view') or {}
+        try:
+            quality = report(doc, reference=view.get('conf', 0),
+                             region=[r + 1 for r in view.get('selection', [])], parts=view.get('parts'))
+            encoded = json.dumps(quality, allow_nan=False, indent=1)
+        except Exception as exc:  # a failed optional analysis should never cost the user their project
+            encoded = json.dumps({'unavailable': str(exc)})
+        extra.append(('quality.json', encoded.encode('utf-8')))
     if session:
         extra.append(('session.json', json.dumps(session, separators=(',', ':'), allow_nan=False).encode('utf-8')))
     if thumbnail:

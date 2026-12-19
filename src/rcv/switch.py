@@ -88,6 +88,11 @@ def analyse(seq, states, temperature=37.0, a=None, b=None, top=8, cond=None):
     w = [math.exp(-(s['energy'] - emin) / kT) for s in out_states]
     for s, x in zip(out_states, w):
         s['relative'] = x / sum(w)
+    reference = min(out_states, key=lambda s: s['energy'])
+    reference_pairs = set(pairs_of(reference['dbn']))
+    for state in out_states:
+        state['delta_energy'] = round(state['energy'] - reference['energy'], 2)
+        state['pair_distance'] = len(set(pairs_of(state['dbn'])) ^ reference_pairs)
     result = {'temperature': temperature, 'kT': kT, 'mfe': {'dbn': mfe_dbn, 'energy': round(mfe, 2)},
               'ensemble_energy': round(G, 2), 'mfe_probability': math.exp(-(mfe - G) / kT), 'states': out_states,
               'vienna': getattr(RNA, '__version__', ''), 'conditions': cond.to_json(), 'conditions_text': cond.describe(),

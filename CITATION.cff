@@ -5,8 +5,7 @@ title: "RCV: RNA Conformation Viewer"
 authors:
   - family-names: Wang
     given-names: Zixiang
-version: 0.7.8
-date-released: 2026-12-13
+version: 0.7.9
 doi: 10.5281/zenodo.24163503
 url: "https://doi.org/10.5281/zenodo.24163503"
 repository-code: "https://github.com/PrinceWang2018/RCV"

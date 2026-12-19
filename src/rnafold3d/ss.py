@@ -7,6 +7,8 @@ temperature and are genuine nearest-neighbour model free energies (unlike the 3D
 """
 from __future__ import annotations
 
+import math
+
 from .annotate import dotbracket_to_pairs
 
 
@@ -38,8 +40,19 @@ def parse_reactivities(text, n):
             v = float(tok)
         except ValueError:
             return None
-        return None if (v != v or v < 0) else v
-    rows = [r for r in rows if r and (r[0].lstrip('-').replace('.', '', 1).isdigit() or r[0].lower() in ('na', 'nan'))]
+        return v if math.isfinite(v) and v >= 0 else None
+
+    def data_row(row):
+        # Keep missing positions and scientific notation when re-reading masked DMS values.
+        if row[0].lower() == 'na':
+            return True
+        try:
+            float(row[0])
+            return True
+        except ValueError:
+            return False
+
+    rows = [r for r in rows if r and data_row(r)]
     indexed = bool(rows) and all(len(r) >= 2 and r[0].isdigit() for r in rows)
     vals = [None] * n
     if indexed:

@@ -52,8 +52,8 @@ The Store build is the same program as the Setup.exe, packaged as MSIX: Windows 
 ```powershell
 winget install Microsoft.WindowsSDK.10.0.26100            # MakeAppx, MakePri, SignTool
 powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1 -SkipInstaller   # dist\RCV + help pages
-powershell -File packaging\windows\build_msix.ps1 -IdentityName "<Package/Identity/Name>" `
-  -Publisher "CN=<Package/Identity/Publisher>" -PublisherDisplayName "<Publisher display name>"
+powershell -File packaging\windows\build_msix.ps1 -IdentityName "ZixiangWang.RNAConformationViewer" `
+  -Publisher "CN=CF353C42-758A-4560-9C99-F4FCCF2C9A2B" -PublisherDisplayName "Zixiang Wang"
 ```
 
 Output: `dist\msix\RCV-<version>-Windows-x64.msix` (version `a.b.c.0`). The three values are on Partner Center ▸

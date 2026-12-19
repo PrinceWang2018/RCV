@@ -29,7 +29,7 @@ export class SequenceBar {
       if (r === null) { if (this._hover !== null) { this._hover = null; app.hoverResidues([]); tooltip.hide(); } return; }
       if (r !== this._hover) { this._hover = r; app.hoverResidues([r]); }
       const ens = app.ens, pi = ens.pairInfo(app.state.conf, r);
-      tooltip.show([tipRow(ens.resLabel(r), `position ${r + 1}`), el('div', { class: 'tl', text: pi ? `paired with ${ens.resLabel(pi.partner)}` : 'unpaired' })], e.clientX, e.clientY);
+      tooltip.show([tipRow(ens.resLabel(r), `position ${r + 1}`), el('div', { class: 'tl', text: pi ? `${pi.type === 'GU' ? 'G–U wobble' : 'Watson–Crick'} pair with ${ens.resLabel(pi.partner)}` : 'unpaired' })], e.clientX, e.clientY);
     });
     const end = () => { drag = null; };
     this.track.addEventListener('pointerup', end);

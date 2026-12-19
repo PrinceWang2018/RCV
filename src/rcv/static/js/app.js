@@ -15,6 +15,8 @@ import { projectLibrary, watchThumbnails } from './library.js';
 import { exportFigure, composeFigure } from './export/figure.js';
 import { Welcome } from './welcome.js';
 import { PullController } from './pullui.js';
+import { comparisonDialog } from './comparison.js';
+import { jobCenter, variantDialog } from './jobcenter.js';
 import { JobsDock } from './jobs.js';
 import { Native } from './native.js';
 import { SecondaryInset } from './panels/ss2d.js';
@@ -261,7 +263,7 @@ class App extends Emitter {
     // takes the window for gone (a crashed or killed browser cannot say goodbye) and quits
     setInterval(() => { this.api.get('/api/ping').catch(() => {}); }, 45000);
     window.addEventListener('beforeunload', e => {
-      const running = this.jobsDock?.running || (this.welcome?.job && !['done', 'failed', 'cancelled'].includes(this.welcome.job.status));
+      const running = this.backgroundJobs?.size || this.jobsDock?.running || (this.welcome?.job && !['done', 'failed', 'cancelled'].includes(this.welcome.job.status));
       if (running) { e.preventDefault(); e.returnValue = 'A computation is still running.'; }
     });
   }
@@ -298,7 +300,7 @@ class App extends Emitter {
     for (const m of this._clientMetrics || []) this._computeClientMetric(ens, m);
     ens.lastMetric = old?.lastMetric;
     // same RNA, more conformations: keep selections, colours, labels, measurements, scenes and the command log
-    for (const key of ['display', 'measurements', 'scenes', 'commandLog']) if (old && old[key] !== undefined) ens[key] = old[key];
+    for (const key of ['display', 'measurements', 'scenes', 'commandLog', 'editLog']) if (old && old[key] !== undefined) ens[key] = old[key];
     // plugin state too (e.g. tracked distances): same residues, more conformations
     if (old) for (const [id, p] of this._sessionParts || []) {
       if (!id.startsWith('plugin.')) continue;
@@ -392,6 +394,7 @@ class App extends Emitter {
         { sep: true },
         { label: 'Open .rcv file or structures…', kbd: 'Ctrl+O', action: () => openDialog(this) },
         { label: 'Open prediction run…', action: () => openDialog(this, 'library'), disabled: !this.api.online },
+        { label: 'Jobs…', action: () => jobCenter(this), disabled: !this.api.online },
         { label: 'Project library…', kbd: 'Ctrl+L', action: () => projectLibrary(this), disabled: !this.api.online },
         { label: 'Browse folders…', action: () => openDialog(this, 'server'), disabled: !this.api.online },
         { sep: true },
@@ -423,7 +426,7 @@ class App extends Emitter {
       ] },
       { label: 'View', items: () => [
         { head: 'Representation' },
-        ...[['cartoon', 'Cartoon', '1'], ['cartoon+sticks', 'Cartoon + atoms', '2'], ['sticks', 'Sticks', '3'], ['ballstick', 'Ball & stick', '4'], ['spacefill', 'Spheres', '5']]
+        ...[['cartoon', 'Cartoon', '1'], ['cartoon+sticks', 'Cartoon + atoms', '2'], ['sticks', 'Sticks', '3'], ['ballstick', 'Ball & stick', '4'], ['spacefill', 'Spheres', '5'], ['tube', 'Backbone tube', '6']]
           .map(([id, l, k]) => ({ label: l, kbd: k, checked: vs.representation === id, action: () => this.setRepresentation(id) })),
         { sep: true }, { head: 'Style' },
         ...Object.entries(STYLES).map(([id, s]) => ({ label: s.label, checked: vs.style === id, action: () => this.setStyle(id) })),
@@ -457,6 +460,10 @@ class App extends Emitter {
         { label: 'Palettes and custom colours…', action: () => this.openPalettes() },
       ] },
       { label: 'Conformation', items: () => [
+        { label: 'Compare conformations and quality…', action: () => comparisonDialog(this), disabled: !has || !this.api.online },
+        { label: 'Predict WT and variant…', action: () => variantDialog(this), disabled: !this.api.online },
+        { label: 'Zoom to selection', action: () => this.console.run('zoom sele', { echo: false }), disabled: !has || !this.state.selection.size },
+        { sep: true },
         { label: 'Previous', kbd: '←', action: () => this.prev(), disabled: !has },
         { label: 'Next', kbd: '→', action: () => this.next(), disabled: !has },
         { label: this.playing ? 'Pause tour' : 'Play tour', kbd: 'Space', action: () => this.togglePlay(), disabled: !has },
@@ -477,6 +484,7 @@ class App extends Emitter {
         { label: 'Current conformation (PDB)…', action: () => this.exportPDB(false), disabled: !has },
         { label: 'All conformations (PDB)…', action: () => this.exportPDB(true), disabled: !has },
         { label: 'Secondary structure (dot-bracket, CT, BPSEQ)…', action: () => this.exportSecondary(), disabled: !has },
+        { label: 'Structure quality report (JSON)…', action: () => comparisonDialog(this), disabled: !has || !this.api.online },
         { label: 'Energy table (CSV)…', action: () => this.exportCSV(), disabled: !has },
         { label: 'Interactive HTML page (share, supplement)…', action: () => this.exportHTML(), disabled: !has || !this.api.online },
         { sep: true },
@@ -602,6 +610,7 @@ class App extends Emitter {
   selectEnsemble(id, { keepView = false, conf = null, selection = null } = {}) {
     const ens = this.ensembles.get(id);
     if (!ens) return;
+    if (this.ens && this.ens !== ens) this.history?.commit();
     this.stop();
     this.morph = null;
     this.ens = ens;
@@ -1154,11 +1163,11 @@ class App extends Emitter {
     if (!p || !this.ens || !e) { tooltip.hide(); return; }
     const ens = this.ens, r = p.residue, k = this.state.conf;
     const pi = ens.pairInfo(k, r);
-    const atomRep = this.viewer.settings.representation !== 'cartoon';
+    const atomRep = !['tube', 'cartoon'].includes(this.viewer.settings.representation);
     tooltip.show([
       tipRow(ens.resLabel(r), atomRep ? `atom ${ens.atomNames[p.atom]}` : (ens.residues[r].comp !== ens.residues[r].name ? ens.residues[r].comp : '')),
       ...(ens.doc.modifications || []).filter(m => m.index === r).map(m => el('div', { class: 'tl', translate: 'no', text: `${m.code ? `${m.code} · ` : ''}${m.name}` })),
-      el('div', { class: 'tl', text: pi ? `paired with ${ens.resLabel(pi.partner)}${pi.pk ? ' (pseudoknot)' : ''}` : 'unpaired in this conformation' }),
+      el('div', { class: 'tl', text: pi ? `${pi.type === 'GU' ? 'G–U wobble' : 'Watson–Crick'} pair with ${ens.resLabel(pi.partner)}${pi.pk ? ' (pseudoknot)' : ''}` : 'unpaired in this conformation' }),
       el('div', { class: 'tl', text: `RMSF ${fmt(ens.rmsf[r], 1)} Å across ${ens.n} conformations` }),
     ], e.clientX, e.clientY);
   }
@@ -1381,12 +1390,14 @@ class App extends Emitter {
       conf: this.state.conf, prev: this.state.prev, metric: this.state.metric, orderMode: this.state.orderMode, colorScheme: this.state.colorScheme,
       uniformColor: this.state.uniformColor, selection: [...this.state.selection], ghosts: this.state.ghosts, putty: this.state.putty,
       camera: this.viewer.controls.state, settings: { ...this.viewer.settings }, projection: this.viewer.projection, labelMode: this.viewer.labelMode,
+      editLog: this.ens?.editLog || [],
       superposedOn: this.ens?.superposedOn || null, parts,
     };
   }
 
   applyViewState(v) {
     if (!v || !this.ens) return;
+    if (Array.isArray(v.editLog)) this.ens.editLog = v.editLog.slice(-500);
     if (v.settings) {
       const s = { ...v.settings };
       Object.assign(this.viewer.settings, s);
@@ -1422,12 +1433,14 @@ class App extends Emitter {
     this.viewer.needsRender = true;
     this.emit('order');
     this.emit('settings');
+    if (this.history?.stack && Array.isArray(v.editLog)) this.history.stack.current = this.history.capture();
   }
 
   // The current ensemble with this view as .rcv bytes (Blob) plus size statistics.
   async packRcv(ens = this.ens) {
     let thumbnail = null;
     try { thumbnail = (await composeFigure(this, { width: 400, height: 250, transparent: false, background: null, legend: false, labels: false })).toDataURL('image/jpeg', 0.8); } catch { /* optional */ }
+    this.history?.commit();
     const session = { format: 'rcv.view/1', app: 'RCV', version: this.info?.version, view: this.viewState() };
     const body = ens.serverId ? { document: ens.serverId, session, thumbnail } : { doc: ens.doc, session, thumbnail };
     const r = await this.api.raw('POST', '/api/rcv/pack', JSON.stringify(body), { 'Content-Type': 'application/json' });
@@ -1506,7 +1519,7 @@ class App extends Emitter {
       if (ctrl && k.toLowerCase() === 'z') { e.preventDefault(); this.history.undo(); return; }
       if (ctrl && k.toLowerCase() === 'a') { e.preventDefault(); if (this.ens) this.select([...Array(this.ens.nRes).keys()], 'set'); return; }
       if (ctrl || e.altKey) return;
-      const reps = ['cartoon', 'cartoon+sticks', 'sticks', 'ballstick', 'spacefill'];
+      const reps = ['cartoon', 'cartoon+sticks', 'sticks', 'ballstick', 'spacefill', 'tube'];
       switch (k) {
         case 'ArrowRight': this.next(); break;
         case 'ArrowLeft': this.prev(); break;
@@ -1542,7 +1555,7 @@ class App extends Emitter {
         }
         case '?': shortcutsDialog(); break;
         default:
-          if (k >= '1' && k <= '5') this.setRepresentation(reps[+k - 1]);
+          if (k >= '1' && k <= '6') this.setRepresentation(reps[+k - 1]);
           else return;
       }
       e.preventDefault();

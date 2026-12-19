@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rna-conformation-viewer"
-version = "0.7.8"
-description = "RCV (RNA Conformation Viewer): predict, explore and present RNA conformational ensembles locally (physics-inspired engine, no deep learning)"
+version = "0.7.9"
+description = "RCV (RNA Conformation Viewer): An integrated platform for end-to-end RNA conformational switching analysis"
 requires-python = ">=3.10"
 authors = [{name = "Zixiang Wang", email = "princewang2018@gmail.com"}]
 dependencies = ["numpy>=1.23", "scipy>=1.9"]

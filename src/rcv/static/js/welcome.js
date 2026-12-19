@@ -2,6 +2,7 @@
 // 2 view structures of one RNA, including AlphaFold Server results); progress of local predictions.
 import { el, slug, loadPref, savePref, readFileText, fmt } from './util.js';
 import { icon } from './icons.js';
+import { jobCenter, followBackground, variantDialog } from './jobcenter.js';
 import { toast } from './ui.js';
 import { watchJob, cancelJob, fmtDuration } from './jobs.js';
 import { af3SettingsDialog, af3Configured, af3Summary, loadAf3Settings, AF3_SERVER } from './af3.js';
@@ -111,8 +112,18 @@ export class Welcome {
     this.recent = el('section', { class: 'wl-recent' });
     this.sys = el('div', { class: 'wl-sys' });
     const main = el('main', { class: 'wl-main' },
-      el('div', { class: 'wl-hero' }, el('h1', { text: 'Predict, explore and present RNA conformations' }),
-        el('p', { text: 'Paste a sequence to predict its conformations, or open structures you already have.' })),
+      el('div', { class: 'wl-hero' }, el('h1', { text: 'An integrated platform for end-to-end RNA conformational switching analysis' }),
+        el('p', { text: 'Predict from sequence or open structures to compare states and explore switching pathways.' }),
+        el('div', { class: 'row wrap cmp-row' },
+          el('button', { class: 'btn small', onclick: () => jobCenter(app) }, 'Jobs'),
+          el('button', { class: 'btn small', onclick: () => {
+            const records = parseFastaRecords(this.seqIn.value);
+            if (records.length > 2) {
+              toast('Enter one wild type and at most one variant in FASTA format.', 'error');
+              return;
+            }
+            variantDialog(app, records[0]?.sequence || '', records[1]?.sequence);
+          } }, 'Predict WT and variant…'))),
       this.batchBox, this.cards, this.progress, this.recent);
     this.root.replaceChildren(top, main, el('footer', { class: 'wl-foot' }, this.sys));
     app._syncLanguage?.();
@@ -167,6 +178,8 @@ export class Welcome {
       show();
       return el('span', { class: 'wl-filepick' }, btn, input);
     };
+    this.probingKind = el('select', { class: 'select', 'aria-label': 'Probing reagent' },
+      el('option', { value: 'SHAPE', text: 'SHAPE' }), el('option', { value: 'DMS', text: 'DMS (A, C)' }));
     this.probingPick = filePick('probingFile', 'Reactivities (SHAPE, DMS): one value per nucleotide, or "position value" lines. They guide the 2D structures of the prediction as pseudo-energies. Click again to remove the file.');
     this.alignPick = filePick('alignmentFile', 'Aligned homologous sequences (FASTA with gaps, Stockholm or Clustal) that include this sequence. Base pairs supported by covariation become the first 2D structure. Click again to remove the file.');
     this.estimate = el('div', { class: 'wl-estimate' });
@@ -203,7 +216,7 @@ export class Welcome {
         el('div', { class: 'field' }, el('label', { text: 'Known secondary structure (dot-bracket)' }), this.ssIn),
         el('div', { class: 'field' }, el('label', { text: 'Random seed' }), this.seedIn)),
       el('div', { class: 'grid2' },
-        el('div', { class: 'field' }, el('span', { class: 'flabel', text: 'Probing data (SHAPE, DMS), optional' }), this.probingPick),
+        el('div', { class: 'field' }, el('span', { class: 'flabel', text: 'Probing data, optional' }), el('div', { class: 'row wrap' }, this.probingKind, this.probingPick)),
         el('div', { class: 'field' }, el('span', { class: 'flabel', text: 'Alignment of homologs, optional' }), this.alignPick)),
       el('div', { class: 'grid2' },
         el('div', { class: 'field' }, el('label', { text: 'Recipe: its steps run on the result' }),
@@ -478,7 +491,7 @@ export class Welcome {
     const params = { name: slug(name), sequence: raw, structure: this.ssIn.value.trim(), models: +this.modelsIn.value || 8,
       sampling: this.sampling, cores: +this.coresIn.value, seed: this._seed(), templates: this.templatesIn.checked ? 'auto' : 'off',
       ...(this.zrnaIn.checked && !af3 ? this._zrnaParams() : {}),
-      ...(af3 ? { engine: 'alphafold3' } : { probing_text: this.probingFile?.text || '', alignment_text: this.alignmentFile?.text || '' }) };
+      ...(af3 ? { engine: 'alphafold3' } : { probing_kind: this.probingKind.value, probing_text: this.probingFile?.text || '', alignment_text: this.alignmentFile?.text || '' }) };
     this.prefs = { ...this.prefs, models: params.models, sampling: params.sampling, cores: params.cores };
     savePref('predictForm', this.prefs);
     try {
@@ -490,7 +503,7 @@ export class Welcome {
       onUpdate: j => { this.job = j; this._render(j); },
       onDone: async j => {
         this.job = j; this._render(j);
-        try { await app.loadServerDocument(j.document.id); } catch (err) { toast(err.message, 'error'); }
+        try { await app.loadServerDocument(j.document.id, { session: j.document.session }); } catch (err) { toast(err.message, 'error'); }
         this.job = null;
         this._showProgress(false);
         app.showPage('viewer');
@@ -593,6 +606,8 @@ export class Welcome {
     const actions = el('div', { class: 'wl-row end' });
     const back = () => { this.stopWatch?.(); this.job = null; this._cancelling = null; this._showProgress(false); this._estimate(); };
     if (!finished) {
+      if (!j.lost && !this.recipe?.steps?.length) actions.append(el('button', { class: 'btn', disabled: cancelling,
+        onclick: () => { followBackground(this.app, j); back(); } }, 'Run in background'));
       if (j.lost) actions.append(el('button', { class: 'btn', onclick: back, title: 'Leave this page. A run that is still going on continues in the background.' }, 'Back to the start page'));
       actions.append(el('button', { class: 'btn', disabled: cancelling || j.lost ? true : null, onclick: async () => {
         if (await cancelJob(this.app, this.job || j)) { this._cancelling = j.id; if (this.job) this._render(this.job); }

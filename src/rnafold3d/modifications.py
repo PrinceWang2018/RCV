@@ -9,9 +9,10 @@ How a modification acts (``energy`` of a catalogue entry):
 * ``('vienna', name)`` -- measured nearest-neighbour parameters shipped with ViennaRNA >= 2.6 (m6A, pseudouridine,
   inosine, dihydrouridine, purine, 7-deaza-adenosine; Lorenz et al., Varenyk et al. 2023). Applied as soft
   constraints (``fold_compound.sc_mod_*``).
+* ``('calculated', filename)`` -- calculated stacking and terminal parameters from a packaged JSON table.
 * ``('pairs', {partner: (reference pair, ddG per stack)})`` -- parameters generated here: the Turner 2004 stacking
   energies of a reference canonical pair plus a correction per stack (kcal/mol). This also lets a modification pair
-  with a partner its parent cannot pair with (8-oxo-G with A in the syn conformation, lysidine with A). The
+  with a partner its parent cannot pair with (e.g. lysidine with A). The
   corrections are *estimates* from the literature trend (melting studies), marked as such in the catalogue.
 * ``('blocked',)`` -- the Watson-Crick edge carries a substituent (m1A, m1G, m3C, m3U, wybutosine ...): the
   nucleotide is kept unpaired in the 2D structures (hard constraint).
@@ -30,6 +31,7 @@ import json
 import math
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -259,29 +261,10 @@ ENTRIES = [
     _e('8BrG', '8-bromoguanosine', 'G', 'damage', _pairs(C=('GC', 0.6), U=('GU', 0.6)), aliases=('br8G',),
        atoms=(('ring', 'BR8', 'C8', 'N7', 'N9', 1.87),), syn=True, evidence=EST,
        note='Bulky 8-bromo group: syn guanosine, used to lock Z-DNA and Z-RNA; weakens A-form pairing.'),
-    # 8-oxoG, pairing energies (2026-11-21).
-    # Measured: melting temperatures of Choi et al., Nucleic Acids Res. 2017, 45:2099 (Table 1: 12-mer duplex
-    # AAGAGGGAUGAC, lesion at G6; 2.5 uM RNA, 5 mM MgCl2), converted here to ddG(37 C) with the nearest-neighbour dH
-    # of the unmodified duplex (-115.4 kcal/mol) in a two-state model:
-    #   oxoG-C  Tm 72.6 -> 62.4 C   ddG +3.0 (2.5 to 3.4 over three read-outs and the enthalpy/entropy limits)
-    #   oxoG-A  Tm 72.6 -> 60.3 C   ddG +3.8 (3.5 to 4.1)
-    #   two and three adjacent oxoG-C: +6.1 and +10.4, about 3 per lesion
-    # C: fitted to this, 2 stacks x +1.5; the stack shared by two lesions carries both corrections (adjacent=True).
-    # A: NOT the fit (that would be +0.4 per stack on G-U wobble stacks, which leaves oxoG-A weaker than oxoG-C in
-    #    28 of 36 neighbour contexts). By decision of the author the pair with A is the dominant one: 8-oxoG(syn)-A
-    #    has the stacking energies of a U-A pair, the lesion reads as U. In the measured duplex this makes oxoG-A
-    #    cost +2.3 instead of the +3.8 derived from its melting temperature.
-    # U: no measurement found. Assumption: the lesion weakens the wobble pair as much as the pair with C (+1.5 per
-    #    stack on G-U stacks), so 8-oxoG-U is the weakest of the three.
-    # With these values oxoG-A is more stable than oxoG-C by 0.5 to 2.2 kcal/mol in all 36 neighbour contexts.
-    _e('8oxoG', '8-oxo-7,8-dihydroguanosine', 'G', 'damage', _pairs(C=('GC', 1.5), A=('UA', 0.0), U=('GU', 1.5)), adjacent=True,
+    _e('8oxoG', '8-oxo-7,8-dihydroguanosine', 'G', 'damage', ('calculated', 'rna_mod_8oxoG_parameters.json'),
        aliases=('8-oxoG', 'oxoG', 'o8G', '8OG', '8-oxo-G'), atoms=(('ring', 'O8', 'C8', 'N7', 'N9', 1.23),), syn=True,
-       evidence=EST, note='The main oxidative RNA lesion. In syn its Hoogsteen edge pairs with A (oxoG(syn)-A), which is '
-       'why it miscodes: it is read as U. This is the strongest pair in the model, with the energies of a U-A pair (a '
-       'model choice). In anti it pairs with C, weaker than G-C by about 3 kcal/mol per lesion (fitted to the duplex '
-       'melting temperatures of Choi et al. 2017, Nucleic Acids Res. 45:2099, in which the pair with A melted 2 degrees '
-       'below the pair with C). The wobble pair with U is weakened by the same amount (assumed, not measured). oxoG-A '
-       'pairs are kept as helix distance restraints in 3D, and an unpaired 8-oxoG is turned syn.'),
+       evidence='calculated', note='Calculated stacking and terminal parameters for pairing with C, U and A. '
+       'These are model estimates derived from duplex data. Pairs with A use helix distance restraints in 3D.'),
     _e('O6mG', 'O6-methylguanosine', 'G', 'damage', _pairs(U=('GU', 0.2), C=('GC', 1.2)), aliases=('O6-meG', 'm6G', 'O6meG'),
        atoms=(('z', 'CM6', 'O6', 'C6', 'N1', 1.44, 117.0, (0.0, 180.0)),), evidence=EST,
        note='Alkylation lesion: the methyl on O6 favours pairing with U (Watson-Crick-like) over C, so it miscodes.'),
@@ -671,6 +654,12 @@ def _stack(outer, inner):
     return table[_PT[outer]][_PT[inner[1] + inner[0]]] / 100.0
 
 
+@lru_cache(maxsize=None)
+def _calculated_table(filename):
+    text = (Path(__file__).parent / 'data' / filename).read_text(encoding='utf-8')
+    return text, tuple(json.loads(text)['modified_base']['pairing_partners'])
+
+
 def generated_json(entry, code_letter, unmodified):
     """ViennaRNA modified-base JSON for an entry with ('pairs', {partner: (ref pair, ddG per stack)})."""
     spec = entry['energy'][1]
@@ -715,9 +704,9 @@ def vienna_sequence(seq, mods):
 
 def apply_to_fold_compound(fc, mods):
     """Soft and hard constraints of the modifications on a ViennaRNA fold compound (sequence from vienna_sequence).
-    Returns {'measured': [...], 'estimated': [...], 'blocked': [...], 'none': [...]} (1-based positions)."""
+    Returns {'measured': [...], 'calculated': [...], 'estimated': [...], 'blocked': [...], 'none': [...]} (1-based positions)."""
     import RNA
-    used = {'measured': [], 'estimated': [], 'blocked': [], 'none': []}
+    used = {'measured': [], 'calculated': [], 'estimated': [], 'blocked': [], 'none': []}
     groups = {}
     for m in mods:
         e = BY_CODE[m['code']]
@@ -741,6 +730,13 @@ def apply_to_fold_compound(fc, mods):
                 continue
             continue                                     # old ViennaRNA without these parameters: parent base
         e = BY_CODE[key]
+        if kind == 'calculated':
+            text, _ = _calculated_table(e['energy'][1])
+            applied = fc.sc_mod_json(text, list(sites))
+            if applied != len(sites):
+                raise ValueError(f'ViennaRNA could not apply the calculated parameters for {key} at every site')
+            used['calculated'] += sites
+            continue
         letter = _LETTERS[gen_k % len(_LETTERS)]
         gen_k += 1
         fc.sc_mod_json(generated_json(e, letter, e['build']), list(sites))
@@ -772,6 +768,8 @@ def split_pairs(seq, pairs, mods):
         e = BY_CODE[m['code']]
         if e['energy'] and e['energy'][0] == 'pairs':
             allowed[m['pos'] - 1] = set(e['energy'][1])
+        elif e['energy'] and e['energy'][0] == 'calculated':
+            allowed[m['pos'] - 1] = set(_calculated_table(e['energy'][1])[1])
         elif e['energy'] and e['energy'][0] == 'vienna' and e['code'] in ('I', 'Im'):
             allowed[m['pos'] - 1] = {'C', 'U'}
     rigid, special, dropped = [], [], []
@@ -1299,6 +1297,9 @@ def catalogue():
             pairing = 'measured'
             partners = {'m6A': ['U'], 'pseudouridine': ['A'], 'inosine': ['C', 'U'], 'dihydrouridine': ['A'],
                         'purine': ['U'], '7DA': ['U']}[en[1]]
+        elif en[0] == 'calculated':
+            pairing = 'calculated'
+            partners = sorted(_calculated_table(en[1])[1])
         else:
             pairing = 'estimated'
             partners = sorted(en[1])
