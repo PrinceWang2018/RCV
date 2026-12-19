@@ -12,9 +12,9 @@ template-based structure engine, ensemble and switching analysis, and an interac
 program. Everything runs locally on a laptop CPU: no GPU, no cloud service, no account, and no data leave the
 computer.
 
-**[New in the 0.7.9 source](docs/RCV_0.7.9.md)** · Predict a wild type and variant together, compare
+**[New in RCV 0.7.9](docs/RCV_0.7.9.md)** · Predict a wild type and variant together, compare
 aligned conformations over a selected region, and export model quality, confidence and agreement with
-experimental data. The [published installers](https://www.rnaconfviewer.com/download) are still 0.7.8.
+experimental data.
 
 ### Why RCV
 
@@ -46,21 +46,21 @@ riboswitch, modified nucleotides, Z-RNA, molecular visualization, bioinformatics
 
 ## Download
 
-Desktop installers for **RCV 0.7.8**. Python, the prediction engine, ViennaRNA, the demo data and the user guide
+Desktop installers for **RCV 0.7.9**. Python, the prediction engine, ViennaRNA, the demo data and the user guide
 are included; nothing else needs to be installed.
 
 | Platform | Installer | Notes |
 |---|---|---|
-| **Linux**: Debian, Ubuntu, Linux Mint | [RCV-0.7.8-Linux-amd64.deb](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-amd64.deb) | Ubuntu 20.04, Debian 11 or newer; adds the `rcv` command and a menu entry |
-| **Linux**: Fedora, RHEL, Rocky, AlmaLinux, openSUSE | [RCV-0.7.8-Linux-x86_64.rpm](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Linux-x86_64.rpm) | Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer |
-| **Windows** 10/11 (64-bit) | [RCV-0.7.8-Windows-x64-Setup.exe](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-Windows-x64-Setup.exe) | Start-menu entries; `.rcv` and structure files (`.pdb`, `.cif`) open with RCV (both optional) |
+| **Linux**: Debian, Ubuntu, Linux Mint | [RCV-0.7.9-Linux-amd64.deb](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-amd64.deb) | Ubuntu 20.04, Debian 11 or newer; adds the `rcv` command and a menu entry |
+| **Linux**: Fedora, RHEL, Rocky, AlmaLinux, openSUSE | [RCV-0.7.9-Linux-x86_64.rpm](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Linux-x86_64.rpm) | Fedora 32, RHEL 9, openSUSE Leap 15.6 or newer |
+| **Windows** 10/11 (64-bit) | [RCV-0.7.9-Windows-x64-Setup.exe](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-Windows-x64-Setup.exe) | Start-menu entries; `.rcv` and structure files (`.pdb`, `.cif`) open with RCV (both optional) |
 | **Windows** 10/11 (64-bit) | [Microsoft Store](https://www.rnaconfviewer.com/store) | Signed by Microsoft, installs without a SmartScreen prompt, updated by the Store |
-| **macOS** 14+ (Apple Silicon) | [RCV-0.7.8-macOS-arm64.dmg](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-arm64.dmg) | Macs with an M-series chip (M1 and later) |
-| **macOS** 14+ (Intel) | [RCV-0.7.8-macOS-x86_64.dmg](https://www.rnaconfviewer.com/download/v0.7.8/RCV-0.7.8-macOS-x86_64.dmg) | Intel-based Macs |
+| **macOS** 14+ (Apple Silicon) | [RCV-0.7.9-macOS-arm64.dmg](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-arm64.dmg) | Macs with an M-series chip (M1 and later) |
+| **macOS** 14+ (Intel) | [RCV-0.7.9-macOS-x86_64.dmg](https://www.rnaconfviewer.com/download/v0.7.9/RCV-0.7.9-macOS-x86_64.dmg) | Intel-based Macs |
 
 <a href="https://www.rnaconfviewer.com/store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get RCV from the Microsoft Store"></a>
 
-Checksums ([SHA256SUMS.txt](https://www.rnaconfviewer.com/download/v0.7.8/SHA256SUMS.txt)), release notes and
+Checksums ([SHA256SUMS.txt](https://www.rnaconfviewer.com/download/v0.7.9/SHA256SUMS.txt)), release notes and
 earlier versions: [www.rnaconfviewer.com](https://www.rnaconfviewer.com/download). To run from source instead, see
 [Install](#install).
 
